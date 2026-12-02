@@ -64,8 +64,10 @@ test('consent loads one tag: denied defaults first, only analytics_storage grant
   assert.equal(configs[0][2].allow_google_signals, false);
   assert.equal(configs[0][2].allow_ad_personalization_signals, false);
   assert.equal('page_location' in configs[0][2], false, 'gtag.js ignores page_location inside config');
-  assert.deepEqual(calls.map(c => c[0]).filter(name => name === 'set' || name === 'config'), ['set', 'config']);
+  assert.equal(configs[0][2].send_page_view, false, 'the automatic page view would carry the full address');
+  assert.deepEqual(calls.map(c => c[0]).filter(name => ['set', 'config', 'event'].includes(name)), ['set', 'config', 'event']);
   assert.deepEqual(calls.find(c => c[0] === 'set')[1], { page_location: `${SITE}/` });
+  assert.deepEqual(calls.filter(c => c[0] === 'event'), [['event', 'page_view', { page_location: `${SITE}/`, send_to: GA_MEASUREMENT_ID }]]);
   assert.equal(calls.filter(c => c[0] === 'js').length, 1);
   assert.equal(f.doc.documentElement.dataset.analyticsStatus, 'loading');
   f.scripts[0].listeners.load();
@@ -108,12 +110,14 @@ test('ad click identifiers need the separate advertising consent; without it the
     const location = f.calls().find(c => c[0] === 'set')[1];
     assert.equal(location.page_location, `${SITE}/richiesta/?utm_source=google&utm_medium=cpc`);
     assert.equal(location.page_referrer, `${SITE}/`);
+    assert.deepEqual(f.calls().find(c => c[0] === 'event'), ['event', 'page_view', { ...location, send_to: GA_MEASUREMENT_ID }]);
     assert.doesNotMatch(JSON.stringify(f.calls()), /CLICK123|Implantologia|Modena/);
   }
   const f = fixture({ ads: 'accept', pathname: '/richiesta/', search: '?trattamento=Implantologia&gclid=CLICK123' });
   saveAnalyticsConsent(true, f.browser, f.doc);
   initGoogleAnalytics(f.browser, f.doc);
   assert.equal(f.calls().find(c => c[0] === 'set')[1].page_location, `${SITE}/richiesta/?gclid=CLICK123`);
+  assert.equal(f.calls().find(c => c[0] === 'event')[2].page_location, `${SITE}/richiesta/?gclid=CLICK123`);
 });
 
 test('a later advertising choice updates the address sent with the following events, in both directions', () => {
@@ -131,6 +135,7 @@ test('a later advertising choice updates the address sent with the following eve
     `${SITE}/visita-ortodonzia/?gclid=CLICK123`,
   ]);
   assert.equal(f.calls().filter(c => c[0] === 'config').length, 1);
+  assert.equal(f.calls().filter(c => c[1] === 'page_view').length, 1);
   assert.doesNotMatch(JSON.stringify(f.calls()), /PRIVATE/);
   saveAnalyticsConsent(false, f.browser, f.doc);
   choose('reject');
@@ -148,14 +153,15 @@ test('phone and WhatsApp clicks are counted only with consent and carry no visit
   f.click('https://www.instagram.com/federzonigranatadentista/');
   f.click('mailto:PRIVATE@example.com');
   f.click(null);
-  assert.deepEqual(f.calls().filter(c => c[0] === 'event'), [
-    ['event', 'click_telefono', { link_url: 'tel:+39059345557' }],
-    ['event', 'click_whatsapp', { link_url: 'https://wa.me/' }],
+  assert.deepEqual(f.calls().filter(c => c[0] === 'event' && c[1] !== 'page_view'), [
+    ['event', 'click_telefono', { link_url: 'tel:+39059345557', send_to: GA_MEASUREMENT_ID }],
+    ['event', 'click_whatsapp', { link_url: 'https://wa.me/', send_to: GA_MEASUREMENT_ID }],
   ]);
+  assert.ok(f.calls().filter(c => c[0] === 'event').every(c => c[2].send_to === GA_MEASUREMENT_ID), 'nothing is routed to the Google Ads tag');
   assert.doesNotMatch(JSON.stringify(f.calls()), /PRIVATE/);
   saveAnalyticsConsent(false, f.browser, f.doc);
   f.click('tel:+39059345557');
-  assert.equal(f.calls().filter(c => c[0] === 'event').length, 2);
+  assert.equal(f.calls().filter(c => c[0] === 'event').length, 3);
 });
 
 test('revocation denies storage, disables the property, clears its cookies; a new consent resumes without a second tag', () => {
@@ -171,6 +177,7 @@ test('revocation denies storage, disables the property, clears its cookies; a ne
   assert.equal(f.browser['ga-disable-' + GA_MEASUREMENT_ID], false);
   assert.equal(f.scripts.length, 1);
   assert.equal(f.calls().filter(c => c[0] === 'config').length, 1);
+  assert.equal(f.calls().filter(c => c[1] === 'page_view').length, 1, 'the page is not counted twice');
   assert.equal(f.calls().filter(c => c[0] === 'consent').at(-1)[2].analytics_storage, 'granted');
 });
 
