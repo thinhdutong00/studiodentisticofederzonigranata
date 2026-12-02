@@ -84,6 +84,14 @@ export function initGoogleAnalytics(browser = window, doc = document) {
       }
     }
   }
+  // gtag.js ignores page_location inside config: the cleaned address is set globally, before config.
+  function setLocation() {
+    const referrer = measurementUrl(doc.referrer || '');
+    browser.gtag('set', {
+      page_location: measurementUrl(browser.location.href, adsGranted()),
+      ...(referrer ? { page_referrer: referrer } : {}),
+    });
+  }
   function apply(granted) {
     if (granted !== true) {
       active = false;
@@ -102,12 +110,11 @@ export function initGoogleAnalytics(browser = window, doc = document) {
     if (configured) { state(status); return; }
     configured = true;
     if (!Array.from(browser.dataLayer).some(entry => entry[0] === 'js')) browser.gtag('js', new Date());
+    setLocation();
     // No user identifiers, form values, or advertising signals are sent by this integration.
     browser.gtag('config', GA_MEASUREMENT_ID, {
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
-      page_location: measurementUrl(browser.location.href, adsGranted()),
-      page_referrer: measurementUrl(doc.referrer || ''),
     });
     const script = doc.createElement('script');
     script.async = true;
@@ -124,6 +131,9 @@ export function initGoogleAnalytics(browser = window, doc = document) {
     if (!click) return;
     browser.gtag('event', click.name, { link_url: click.link_url });
   });
+  // A later advertising choice decides whether the ad click identifier may be included; the
+  // capture phase runs this before the advertising module reacts to the same choice.
+  doc.addEventListener('fg-cookie-preference', () => { if (active) setLocation(); }, true);
   doc.addEventListener(GA_CONSENT_EVENT, event => apply(event.detail?.statistics === true));
   browser.addEventListener('storage', event => {
     if (event.key === GA_CONSENT_KEY || event.key === null) apply(readAnalyticsConsent(browser));
