@@ -10,7 +10,7 @@
       <div class="cookie-banner-copy">
         <p>
           Usiamo cookie necessari e, con il tuo consenso, cookie facoltativi
-          per valutare l’efficacia degli annunci e, nelle landing di ortodonzia e parodontologia, analizzare la navigazione con Microsoft Clarity. Le due scelte sono indipendenti.
+          per valutare l’efficacia degli annunci, misurare le visite al sito con Google Analytics e, nelle landing di ortodonzia e parodontologia, analizzare la navigazione con Microsoft Clarity. Le scelte sono indipendenti.
           Consulta la <a href="/cookie-privacy/">Cookie Policy</a>.
         </p>
       </div>
@@ -52,6 +52,13 @@
       </label>
       <label class="cookie-settings-row cookie-ads-choice">
         <span>
+          <strong>Statistiche di visita (Google Analytics)</strong>
+          <small>Facoltative. Ci aiutano a capire quali pagine vengono visitate, da dove arrivano le visite e quante persone cliccano su telefono o WhatsApp. Non inviamo i dati compilati nei moduli né le scelte fatte nei questionari; la personalizzazione degli annunci resta disattivata. Dettagli nella <a href="/cookie-privacy/">Cookie Policy</a>.</small>
+        </span>
+        <input type="checkbox" data-cookie-statistics aria-label="Consenti le statistiche di visita con Google Analytics" />
+      </label>
+      <label class="cookie-settings-row cookie-ads-choice">
+        <span>
           <strong>Analisi della navigazione (Microsoft Clarity)</strong>
           <small>Facoltativa. Mappe di calore e registrazioni delle interazioni nelle landing di ortodonzia e parodontologia. Moduli e questionari sono mascherati. Il consenso pubblicitario verso Microsoft resta disattivato.</small>
         </span>
@@ -69,12 +76,14 @@
 <script>
   import { COOKIE_PREFERENCE_KEY, initGoogleAds } from '../utils/googleAds';
   import { initClarity, isClarityLanding, readClarityConsent, saveClarityConsent, CLARITY_CONSENT_KEY } from '../utils/clarity';
+  import { initGoogleAnalytics, isAnalyticsHost, readAnalyticsConsent, saveAnalyticsConsent, GA_CONSENT_KEY } from '../utils/googleAnalytics';
   const banner = document.querySelector('[data-cookie-banner]');
   const settingsToggle = banner?.querySelector('[data-cookie-settings-toggle]');
   const settingsBack = banner?.querySelector('[data-cookie-settings-back]');
   const settingsPanel = banner?.querySelector('[data-cookie-settings-panel]');
   const adsCheckbox = banner?.querySelector<HTMLInputElement>('[data-cookie-ads]');
   const analyticsCheckbox = banner?.querySelector<HTMLInputElement>('[data-cookie-analytics]');
+  const statisticsCheckbox = banner?.querySelector<HTMLInputElement>('[data-cookie-statistics]');
   // Previous consent mentioned necessary cookies only: ask again for Ads.
   const storageKey = COOKIE_PREFERENCE_KEY;
 
@@ -100,7 +109,11 @@
     banner?.classList.toggle('settings-open', isOpen);
   };
 
-  const savePreference = (preference, analytics = analyticsCheckbox?.checked === true) => {
+  const savePreference = (
+    preference,
+    analytics = analyticsCheckbox?.checked === true,
+    statistics = statisticsCheckbox?.checked === true,
+  ) => {
     try {
       localStorage.setItem(storageKey, preference);
     } catch {
@@ -110,6 +123,8 @@
     applyPreference(preference);
     saveClarityConsent(analytics);
     if (analyticsCheckbox) analyticsCheckbox.checked = analytics;
+    saveAnalyticsConsent(statistics);
+    if (statisticsCheckbox) statisticsCheckbox.checked = statistics;
     setSettingsOpen(false);
     banner?.classList.remove('is-visible');
   };
@@ -120,8 +135,13 @@
   initGoogleAds();
   if (analyticsCheckbox) analyticsCheckbox.checked = readClarityConsent() === true;
   initClarity('z6cksjkefy');
+  // Statistics are a new, separate purpose: earlier advertising or Clarity choices never cover them.
+  if (statisticsCheckbox) statisticsCheckbox.checked = readAnalyticsConsent() === true;
+  initGoogleAnalytics();
 
-  if (banner && (!savedPreference || (isClarityLanding() && readClarityConsent() === null))) {
+  if (banner && (!savedPreference
+    || (isAnalyticsHost() && readAnalyticsConsent() === null)
+    || (isClarityLanding() && readClarityConsent() === null))) {
     requestAnimationFrame(() => {
       requestAnimationFrame(() => banner.classList.add('is-visible'));
     });
@@ -152,13 +172,16 @@
   banner?.querySelectorAll('[data-cookie-choice]').forEach((button) => {
     button.addEventListener('click', () => {
       const preference = button.getAttribute('data-cookie-choice');
-      if (preference === 'accept' || preference === 'reject') savePreference(preference, preference === 'accept');
+      if (preference === 'accept' || preference === 'reject') savePreference(preference, preference === 'accept', preference === 'accept');
     });
   });
 
   window.addEventListener('storage', (event) => {
     if (event.key === CLARITY_CONSENT_KEY || event.key === null) {
       if (analyticsCheckbox) analyticsCheckbox.checked = readClarityConsent() === true;
+    }
+    if (event.key === GA_CONSENT_KEY || event.key === null) {
+      if (statisticsCheckbox) statisticsCheckbox.checked = readAnalyticsConsent() === true;
     }
   });
 
