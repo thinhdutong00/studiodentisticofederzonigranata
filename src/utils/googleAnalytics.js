@@ -84,14 +84,16 @@ export function initGoogleAnalytics(browser = window, doc = document) {
       }
     }
   }
-  // gtag.js ignores page_location inside config: the cleaned address is set globally, before config.
-  function setLocation() {
+  // gtag.js ignores page_location inside config, and its automatic page view ignores the global
+  // value too: the cleaned address is set globally for later events and the page view is sent by hand.
+  function cleanLocation() {
     const referrer = measurementUrl(doc.referrer || '');
-    browser.gtag('set', {
+    return {
       page_location: measurementUrl(browser.location.href, adsGranted()),
       ...(referrer ? { page_referrer: referrer } : {}),
-    });
+    };
   }
+  function setLocation() { browser.gtag('set', cleanLocation()); }
   function apply(granted) {
     if (granted !== true) {
       active = false;
@@ -115,7 +117,9 @@ export function initGoogleAnalytics(browser = window, doc = document) {
     browser.gtag('config', GA_MEASUREMENT_ID, {
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
+      send_page_view: false,
     });
+    browser.gtag('event', 'page_view', { ...cleanLocation(), send_to: GA_MEASUREMENT_ID });
     const script = doc.createElement('script');
     script.async = true;
     script.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_MEASUREMENT_ID;
@@ -129,7 +133,8 @@ export function initGoogleAnalytics(browser = window, doc = document) {
     if (!active) return;
     const click = contactClick(event.target);
     if (!click) return;
-    browser.gtag('event', click.name, { link_url: click.link_url });
+    // send_to keeps these events out of the Google Ads tag when both are active.
+    browser.gtag('event', click.name, { link_url: click.link_url, send_to: GA_MEASUREMENT_ID });
   });
   // A later advertising choice decides whether the ad click identifier may be included; the
   // capture phase runs this before the advertising module reacts to the same choice.
