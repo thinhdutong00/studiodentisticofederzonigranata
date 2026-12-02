@@ -63,6 +63,9 @@ test('consent loads one tag: denied defaults first, only analytics_storage grant
   assert.equal(configs[0][1], GA_MEASUREMENT_ID);
   assert.equal(configs[0][2].allow_google_signals, false);
   assert.equal(configs[0][2].allow_ad_personalization_signals, false);
+  assert.equal('page_location' in configs[0][2], false, 'gtag.js ignores page_location inside config');
+  assert.deepEqual(calls.map(c => c[0]).filter(name => name === 'set' || name === 'config'), ['set', 'config']);
+  assert.deepEqual(calls.find(c => c[0] === 'set')[1], { page_location: `${SITE}/` });
   assert.equal(calls.filter(c => c[0] === 'js').length, 1);
   assert.equal(f.doc.documentElement.dataset.analyticsStatus, 'loading');
   f.scripts[0].listeners.load();
@@ -102,15 +105,36 @@ test('ad click identifiers need the separate advertising consent; without it the
     const f = fixture({ ads, pathname: '/richiesta/', search: '?trattamento=Implantologia&gclid=CLICK123', referrer: `${SITE}/?sede=Modena` });
     saveAnalyticsConsent(true, f.browser, f.doc);
     initGoogleAnalytics(f.browser, f.doc);
-    const config = f.calls().find(c => c[0] === 'config')[2];
-    assert.equal(config.page_location, `${SITE}/richiesta/?utm_source=google&utm_medium=cpc`);
-    assert.equal(config.page_referrer, `${SITE}/`);
+    const location = f.calls().find(c => c[0] === 'set')[1];
+    assert.equal(location.page_location, `${SITE}/richiesta/?utm_source=google&utm_medium=cpc`);
+    assert.equal(location.page_referrer, `${SITE}/`);
     assert.doesNotMatch(JSON.stringify(f.calls()), /CLICK123|Implantologia|Modena/);
   }
   const f = fixture({ ads: 'accept', pathname: '/richiesta/', search: '?trattamento=Implantologia&gclid=CLICK123' });
   saveAnalyticsConsent(true, f.browser, f.doc);
   initGoogleAnalytics(f.browser, f.doc);
-  assert.equal(f.calls().find(c => c[0] === 'config')[2].page_location, `${SITE}/richiesta/?gclid=CLICK123`);
+  assert.equal(f.calls().find(c => c[0] === 'set')[1].page_location, `${SITE}/richiesta/?gclid=CLICK123`);
+});
+
+test('a later advertising choice updates the address sent with the following events, in both directions', () => {
+  const f = fixture({ pathname: '/visita-ortodonzia/', search: '?gclid=CLICK123&motivo=PRIVATE' });
+  const choose = preference => { f.doc.documentElement.dataset.cookiePreference = preference; f.doc.dispatchEvent({ type: 'fg-cookie-preference' }); };
+  initGoogleAnalytics(f.browser, f.doc);
+  choose('accept');
+  assert.equal(f.browser.dataLayer, undefined, 'an advertising choice alone never starts Analytics');
+  saveAnalyticsConsent(true, f.browser, f.doc);
+  choose('reject');
+  choose('accept');
+  assert.deepEqual(f.calls().filter(c => c[0] === 'set').map(c => c[1].page_location), [
+    `${SITE}/visita-ortodonzia/?gclid=CLICK123`,
+    `${SITE}/visita-ortodonzia/?utm_source=google&utm_medium=cpc`,
+    `${SITE}/visita-ortodonzia/?gclid=CLICK123`,
+  ]);
+  assert.equal(f.calls().filter(c => c[0] === 'config').length, 1);
+  assert.doesNotMatch(JSON.stringify(f.calls()), /PRIVATE/);
+  saveAnalyticsConsent(false, f.browser, f.doc);
+  choose('reject');
+  assert.equal(f.calls().filter(c => c[0] === 'set').length, 3);
 });
 
 test('phone and WhatsApp clicks are counted only with consent and carry no visitor data', () => {
