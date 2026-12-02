@@ -96,8 +96,8 @@ function updateConsent() {
     ad_storage: granted ? 'granted' : 'denied',
     ad_user_data: granted ? 'granted' : 'denied',
     ad_personalization: 'denied',
-    analytics_storage: 'denied',
   });
+  // analytics_storage belongs to the separate statistics choice (googleAnalytics.js).
   if (!granted) { forgetReceipts(); return; }
   if (!configured) {
     configured = true;
