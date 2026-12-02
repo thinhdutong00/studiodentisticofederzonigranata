@@ -60,6 +60,14 @@ test('consent defaults precede config; repeated acceptance creates only one scri
   assert.deepEqual(calls.find(c => c[0] === 'config')[2].user_data, {});
 });
 
+test('advertising choices never touch analytics_storage: statistics have their own consent', () => {
+  const p = page(); p.initGoogleAds(); p.choose('accept'); p.choose('reject'); p.choose('accept');
+  const updates = p.calls().filter(c => c[0] === 'consent' && c[1] === 'update');
+  assert.equal(updates.length, 3);
+  assert.ok(updates.every(c => !('analytics_storage' in c[2])));
+  assert.equal(p.calls()[0][2].analytics_storage, 'denied');
+});
+
 for (const hostname of ['localhost', '127.0.0.1', 'example-preview.vercel.app']) {
   test(`${hostname} cannot send measurements to the live account`, () => {
     const p = page({ hostname, preference: 'accept' }); p.initGoogleAds();
