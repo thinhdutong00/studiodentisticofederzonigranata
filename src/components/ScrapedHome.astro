@@ -2477,9 +2477,8 @@ const locationOffices = site.offices.map((office) => {
       justify-items: start;
     }
 
-    .scraped-hero-media {
-      /* The overlay is opaque below 76%. Keep both faces in the visible area. */
-      bottom: 20%;
+    .scraped-hero-media img {
+      object-position: center;
     }
 
     .prefooter-section::after {
@@ -2608,8 +2607,15 @@ const locationOffices = site.offices.map((office) => {
     }
 
     .scraped-hero-shade {
-      /* Blue brand shade: blends into the dark blue intro section below. */
-      background: linear-gradient(180deg, rgba(var(--brand-primary-dark-rgb), .2), rgba(var(--brand-primary-dark-rgb), .8) 42%, var(--brand-primary-dark) 76%);
+      background: linear-gradient(
+        0deg,
+        rgba(var(--brand-primary-dark-rgb), 1) 0%,
+        rgba(var(--brand-primary-dark-rgb), 0.98) 12%,
+        rgba(var(--brand-primary-dark-rgb), 0.82) 25%,
+        rgba(var(--brand-primary-dark-rgb), 0.54) 39%,
+        rgba(var(--brand-primary-dark-rgb), 0.18) 52%,
+        rgba(var(--brand-primary-dark-rgb), 0) 64%
+      );
     }
 
     .scraped-pretitle {
