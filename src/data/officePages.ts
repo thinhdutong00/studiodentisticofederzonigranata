@@ -80,7 +80,7 @@ export const officePages: Record<string, OfficePageConfig> = {
     path: '/modena/',
     seoTitle: `Dentista a Modena | ${site.name}`,
     seoDescription:
-      'Studio dentistico a Modena, in Via Giovanni Segantini 25, per adulti e bambini. Aperto dal lunedì al venerdì, 10:00–19:00. Prenota una visita o chiama lo 059 345557.',
+      'Studio dentistico a Modena, in Via Giovanni Segantini 25, per adulti e bambini. Aperto lun–ven 10:00–19:00. Prenota una visita o chiama lo 059 345557.',
     heroKicker: 'Studio dentistico a',
     heroDescription:
       'Dentista a Modena per adulti e bambini, in Via Giovanni Segantini 25. Aperto dal lunedì al venerdì, dalle 10:00 alle 19:00.',
@@ -119,7 +119,7 @@ export const officePages: Record<string, OfficePageConfig> = {
     path: '/reggio-emilia/',
     seoTitle: `Dentista a Reggio Emilia | ${site.name}`,
     seoDescription:
-      'Studio dentistico a Reggio Emilia, in Via Guido da Castello 8, per adulti e bambini. Aperto dal lunedì al venerdì, 10:00–19:00. Prenota una visita o chiama lo 0522 436618.',
+      'Studio dentistico a Reggio Emilia, in Via Guido da Castello 8, per adulti e bambini. Aperto lun–ven 10:00–19:00. Prenota una visita o chiama lo 0522 436618.',
     heroKicker: 'Studio dentistico a',
     heroDescription:
       'Dentista a Reggio Emilia per adulti e bambini, in Via Guido da Castello 8. Aperto dal lunedì al venerdì, dalle 10:00 alle 19:00.',

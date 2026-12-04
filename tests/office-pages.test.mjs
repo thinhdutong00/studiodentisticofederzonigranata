@@ -56,7 +56,9 @@ test('menu, piè di pagina, home e orari-e-sedi collegano le pagine sede', () =>
   const contacts = header.slice(header.indexOf('const siteMenuContacts = ['), header.indexOf('const siteMenuClinical'));
   assert.ok(contacts.includes('site.offices.map') && contacts.includes('office.href'));
   const footer = read('src/components/Footer.astro');
-  assert.equal(footer.split('site.offices.map((office) => ({ label: `Studio di ${office.city}`, href: office.href }))').length - 1, 2);
+  assert.equal(footer.split('...officeLinks,').length - 1, 2);
+  assert.ok(footer.includes('showOfficeLinks = false'), 'nelle landing il piè di pagina non aggiunge i link alle sedi');
+  assert.ok(read('src/components/BaseLayout.astro').includes('<Footer showOfficeLinks />'));
   assert.ok(read('src/components/ScrapedHome.astro').includes('class="locations-office-links"'));
   assert.ok(read('src/pages/orari-e-sedi.astro').includes('<LocationsSection showOfficeLinks />'));
   const locations = read('src/components/LocationsSection.astro');
