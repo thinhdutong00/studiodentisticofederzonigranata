@@ -41,15 +41,15 @@ function run({ now, sessions, events, lastRow = 1 }) {
     } } },
     SpreadsheetApp: { openById: (id) => { calls.spreadsheetId = id; return { getSheetByName: (name) => (name === 'Dati Analytics' ? sheet : null) }; } },
     ScriptApp: {
-      getProjectTriggers: () => [],
-      deleteTrigger: () => {},
+      getProjectTriggers: () => calls.triggers.map((item) => ({ getHandlerFunction: () => item.name })),
       newTrigger: (name) => {
-        const trigger = { timeBased: () => trigger, everyDays: () => trigger, atHour: (h) => { calls.triggers.push({ name, hour: h }); return trigger; }, inTimezone: () => trigger, create: () => trigger };
+        const item = { name };
+        const trigger = { timeBased: () => trigger, everyDays: () => trigger, atHour: (h) => { item.hour = h; return trigger; }, inTimezone: () => trigger, create: () => { calls.triggers.push(item); return trigger; } };
         return trigger;
       },
     },
   };
-  runInNewContext(`${source}\n;globalThis.api = { aggiornaDatiAnalytics, installaAggiornamentoGiornaliero };`, context);
+  runInNewContext(`${source}\n;globalThis.api = { aggiornaDatiAnalytics };`, context);
   return { api: context.api, calls };
 }
 
@@ -74,18 +74,20 @@ test('scrive una riga per giorno dal 2 dicembre a ieri, con zeri nei giorni vuot
   assert.match(calls.note, /Ultimo aggiornamento: 05\/12\/2026 09:30\./);
 });
 
-test('prima del 3 dicembre non scrive nulla', () => {
+test('prima del 3 dicembre non scrive nulla, ma attiva comunque l’aggiornamento', () => {
   const { api, calls } = run({ now: new Date(2026, 11, 2, 8, 0), sessions: [], events: [] });
   api.aggiornaDatiAnalytics();
   assert.equal(calls.reports.length, 0);
   assert.equal(calls.written, null);
+  assert.equal(calls.triggers.length, 1);
 });
 
-test('l’installazione crea l’aggiornamento delle 6 e lo esegue subito', () => {
+test('la prima esecuzione crea l’aggiornamento delle 6, le successive non lo duplicano', () => {
   const { api, calls } = run({ now: new Date(2026, 11, 5, 9, 30), sessions: [], events: [] });
-  api.installaAggiornamentoGiornaliero();
+  api.aggiornaDatiAnalytics();
+  api.aggiornaDatiAnalytics();
   assert.deepEqual(JSON.parse(JSON.stringify(calls.triggers)), [{ name: 'aggiornaDatiAnalytics', hour: 6 }]);
-  assert.equal(calls.reports.length, 2);
+  assert.equal(calls.reports.length, 4);
 });
 
 test('il manifest abilita Analytics Data e chiede solo i permessi necessari', () => {

@@ -10,9 +10,10 @@
  *
  * Installazione (una volta):
  *   1. Servizi > aggiungi «Google Analytics Data API» con identificatore AnalyticsData.
- *   2. Esegui installaAggiornamentoGiornaliero() e autorizza con l'account che
+ *   2. Premi «Esegui» (funzione aggiornaDatiAnalytics) e autorizza con l'account che
  *      vede la proprietà Analytics dello studio e può modificare il foglio.
- * Da quel momento la scheda si aggiorna ogni mattina verso le 6.
+ * La prima esecuzione crea anche l'aggiornamento automatico: da quel momento la
+ * scheda si aggiorna ogni mattina verso le 6.
  */
 const GA_SPREADSHEET_ID_ = '1-0s-b13ufN6YzF9sEjz4BKDP0kvXPT_SLMLkx4IsXUU';
 const GA_SHEET_NAME_ = 'Dati Analytics';
@@ -27,8 +28,9 @@ const GA_SHEET_NOTE_ =
   'Le righe vengono riscritte ogni mattina da uno script. Analytics conta solo i visitatori che accettano le statistiche ' +
   'nel banner dei cookie: i numeri sono inferiori alle visite reali.';
 
-/** Riscrive tutte le righe, dal 2 dicembre 2026 a ieri. */
+/** Riscrive tutte le righe, dal 2 dicembre 2026 a ieri, e attiva l'aggiornamento di ogni mattina. */
 function aggiornaDatiAnalytics() {
+  assicuraAggiornamentoGiornaliero_();
   const start = new Date(GA_START_.year, GA_START_.month - 1, GA_START_.day);
   const today = new Date();
   today.setHours(0, 0, 0, 0);
@@ -81,13 +83,13 @@ function aggiornaDatiAnalytics() {
   );
 }
 
-/** Crea l'aggiornamento automatico di ogni mattina e lo esegue subito una volta. */
-function installaAggiornamentoGiornaliero() {
-  ScriptApp.getProjectTriggers()
-    .filter((trigger) => trigger.getHandlerFunction() === 'aggiornaDatiAnalytics')
-    .forEach((trigger) => ScriptApp.deleteTrigger(trigger));
-  ScriptApp.newTrigger('aggiornaDatiAnalytics').timeBased().everyDays(1).atHour(6).inTimezone(GA_TIME_ZONE_).create();
-  aggiornaDatiAnalytics();
+/** Crea l'aggiornamento automatico delle 6 se non c'è già (uno solo, anche dopo più esecuzioni). */
+function assicuraAggiornamentoGiornaliero_() {
+  const exists = ScriptApp.getProjectTriggers()
+    .some((trigger) => trigger.getHandlerFunction() === 'aggiornaDatiAnalytics');
+  if (!exists) {
+    ScriptApp.newTrigger('aggiornaDatiAnalytics').timeBased().everyDays(1).atHour(6).inTimezone(GA_TIME_ZONE_).create();
+  }
 }
 
 function gaDate_(date) {
