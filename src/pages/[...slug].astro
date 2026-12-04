@@ -3,6 +3,7 @@ import BaseLayout from '../components/BaseLayout.astro';
 import ContentPage from '../components/ContentPage.astro';
 import TreatmentMarketingPage from '../components/TreatmentMarketingPage.astro';
 import { publishedPages } from '../data/publishedPages';
+import { getOfficePage } from '../data/officePages';
 import { site } from '../data/site';
 import { treatmentMarketingPages } from '../data/treatmentMarketing';
 
@@ -34,12 +35,18 @@ const treatmentMarketing =
 const transparentHeader = Boolean(treatmentMarketing) || transparentHeaderPaths.has(page.path);
 const mobileTransparentHeader =
   !transparentHeader && site.clinicalLinks.some((item) => item.href === page.path);
-const layoutTitle = treatmentMarketing ? `${treatmentMarketing.seoTitle} | ${site.name}` : page.title;
-const layoutDescription = treatmentMarketing?.description || page.description;
+// Pagine sede: title, description e CTA dell'intestazione riferiti alla città.
+const officePage = getOfficePage(page.path);
+const layoutTitle = treatmentMarketing
+  ? `${treatmentMarketing.seoTitle} | ${site.name}`
+  : officePage?.seoTitle || page.title;
+const layoutDescription = treatmentMarketing?.description || officePage?.seoDescription || page.description;
 const layoutOgImage = treatmentMarketing?.ogImage || page.ogImage || site.heroImage;
 const headerCtaHref = treatmentMarketing
   ? `/richiesta/?trattamento=${encodeURIComponent(treatmentMarketing.requestLabel)}`
-  : '/richiesta/';
+  : officePage
+    ? `/richiesta/?sede=${encodeURIComponent(officePage.city)}`
+    : '/richiesta/';
 ---
 
 <BaseLayout

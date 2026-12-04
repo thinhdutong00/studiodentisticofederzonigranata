@@ -248,6 +248,7 @@ const mobileInformationOrder = new Map(
 
 const siteMenuContacts = [
   { label: 'Orari e sedi', href: '/orari-e-sedi/' },
+  ...site.offices.map((office) => ({ label: `Studio di ${office.city}`, href: office.href })),
   { label: 'Prenota una visita', href: ctaHref },
   { label: 'Urgenze', href: '/urgenze/' },
 ];

@@ -5,9 +5,15 @@ interface Props {
   bookingHref?: string;
   logoHref?: string;
   logoLabel?: string;
+  showOfficeLinks?: boolean;
 }
 
-const { bookingHref = '/richiesta/', logoHref = '/', logoLabel = 'Home' } = Astro.props;
+const { bookingHref = '/richiesta/', logoHref = '/', logoLabel = 'Home', showOfficeLinks = false } = Astro.props;
+
+// Link alle pagine sede: attivi nel sito, non nelle landing delle campagne.
+const officeLinks = showOfficeLinks
+  ? site.offices.map((office) => ({ label: `Studio di ${office.city}`, href: office.href }))
+  : [];
 
 const footerColumns = [
   {
@@ -41,6 +47,7 @@ const footerColumns = [
     links: [
       { label: 'Informazioni', href: '/informazioni/' },
       { label: 'Chi siamo', href: '/chi-siamo/' },
+      ...officeLinks,
       { label: 'Qualità e Tecnologia', href: '/strumentazioni-attrezzature-tecniche/' },
       { label: 'FAQ', href: '/faq/' },
     ],
@@ -52,6 +59,7 @@ const mobileNavigation = [
   { label: 'Trattamenti', href: '/trattamenti/' },
   { label: 'Casi clinici', href: '/casi-clinici/' },
   { label: 'Modalità della visita', href: '/prima-visita/' },
+  ...officeLinks,
   { label: 'Prenota ora', href: bookingHref },
 ];
 

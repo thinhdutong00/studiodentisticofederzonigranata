@@ -97,7 +97,7 @@ const showSectionReveal = !sectionRevealExcludedPaths.has(canonicalPath);
       <slot />
     </main>
     {showSectionReveal && <SectionReveal />}
-    <Footer />
+    <Footer showOfficeLinks />
     {treatmentPage && <TreatmentStickyCta treatment={treatmentPage.navTitle} href={headerCtaHref !== '/richiesta/' ? headerCtaHref : undefined} />}
     {showWhatsAppButton && <WhatsAppFloatingButton />}
     <CookieBanner />

@@ -2,12 +2,25 @@
 import BookingFields from './BookingFields.astro';
 import BookingPrivacy from './BookingPrivacy.astro';
 import BookingFeedback from './BookingFeedback.astro';
+
+interface Props {
+  title?: string;
+  submitLabel?: string;
+  office?: string;
+}
+
+const {
+  title = 'Compila il modulo contatti per ulteriori informazioni!',
+  submitLabel = 'Richiedi Info',
+  office,
+} = Astro.props;
 ---
 
 <section class="contact-form" aria-labelledby="contact-form-title">
-  <h2 id="contact-form-title">Compila il modulo contatti per ulteriori informazioni!</h2>
+  <h2 id="contact-form-title">{title}</h2>
   <form data-contact-form data-booking-kind="contact" action="/api/booking" method="post" autocomplete="on">
     <BookingFields />
+    {office && <input type="hidden" name="office" value={office} />}
     <div class="form-grid">
       <label>Nome
         <input type="text" name="fullName" placeholder="Nome" autocomplete="given-name" maxlength="60" required />
@@ -26,7 +39,7 @@ import BookingFeedback from './BookingFeedback.astro';
       </label>
     </div>
     <BookingPrivacy />
-    <button class="button" type="submit">Richiedi Info <span aria-hidden="true">↗</span></button>
+    <button class="button" type="submit">{submitLabel} <span aria-hidden="true">↗</span></button>
     <BookingFeedback />
   </form>
 </section>
