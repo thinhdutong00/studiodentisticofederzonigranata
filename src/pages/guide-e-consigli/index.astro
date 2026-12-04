@@ -8,7 +8,7 @@ import { guideIndexEntries, guideIndexGroups, guidesIndexPath, requestTreatmentL
 
 const title = `Guide e consigli | ${site.name}`;
 const description =
-  'Guide e approfondimenti dello Studio Dentistico Federzoni Granata su ortodonzia, impianti, protesi, gengive, mandibola e urgenze: risposte chiare prima di una visita a Modena o Reggio Emilia.';
+  'Guide dello Studio Federzoni Granata su ortodonzia, impianti, gengive, mandibola e urgenze: risposte chiare prima di una visita a Modena o Reggio Emilia.';
 const canonical = new URL(guidesIndexPath, Astro.site || site.source).toString();
 const countLabel = (count: number) => (count === 1 ? '1 guida' : `${count} guide`);
 
@@ -45,7 +45,7 @@ const structuredData = {
 };
 ---
 
-<BaseLayout title={title} description={description} canonicalPath={guidesIndexPath} transparentHeader>
+<BaseLayout title={title} description={description} canonicalPath={guidesIndexPath} transparentHeader schema={false}>
   <div class="guides-index">
     <section class="guides-hero" aria-labelledby="guides-title" data-transparent-header-region>
       <div class="guides-wrap guides-hero-grid">

@@ -2,12 +2,17 @@
 import BaseLayout from '../components/BaseLayout.astro';
 import LocationsSection from '../components/LocationsSection.astro';
 import { site } from '../data/site';
+import { officePages, officeStructuredData } from '../data/officePages';
+
+// Le due sedi come studi dentistici (stessi dati delle pagine /modena/ e /reggio-emilia/).
+const offices = Object.values(officePages).map((office) => officeStructuredData(office)['@graph'][0]);
 ---
 
 <BaseLayout
   title={`Orari e sedi | ${site.name}`}
   description="Indirizzi, recapiti e orari degli studi dentistici Federzoni Granata di Modena e Reggio Emilia."
   canonicalPath="/orari-e-sedi/"
+  schema={{ type: 'ContactPage', aboutOrganization: true, extra: offices }}
 >
   <LocationsSection showOfficeLinks />
 </BaseLayout>

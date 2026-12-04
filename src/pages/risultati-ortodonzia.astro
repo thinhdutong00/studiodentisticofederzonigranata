@@ -12,7 +12,7 @@ import '../styles/visit-landing.css';
 import '../styles/orthodontic-landing.css';
 import '../styles/orthodontic-results.css';
 
-const title = 'Risultati ortodontici: casi clinici prima e dopo | Federzoni Granata';
+const title = 'Risultati ortodontici prima e dopo | Federzoni Granata';
 const description = 'Le immagini prima e dopo di tre casi ortodontici dello Studio Dentistico Federzoni Granata. Scopri i risultati e richiedi una visita a Modena o Reggio Emilia.';
 const canonical = new URL(orthodonticResultsPath, site.source).toString();
 const previewImage = new URL(orthodonticResults[0].after.smile, site.source).toString();
@@ -27,7 +27,7 @@ const structuredData = {
       '@type': 'MedicalWebPage', '@id': `${canonical}#webpage`, url: canonical,
       name: title, description, inLanguage: 'it-IT', dateModified: '2026-10-13',
       primaryImageOfPage: previewImage,
-      publisher: { '@type': 'Organization', '@id': new URL('/#organization', site.source).toString(), name: site.name, url: site.source },
+      publisher: { '@type': 'Organization', '@id': new URL('/#organizzazione', site.source).toString(), name: site.name, url: site.source },
     },
     {
       '@type': 'BreadcrumbList', itemListElement: [

@@ -1,4 +1,5 @@
 ---
+import { seoTitle } from '../utils/seoTitle';
 import BaseLayout from '../components/BaseLayout.astro';
 import BookingFields from '../components/BookingFields.astro';
 import { bookingAgeRangeOptions } from '../data/bookingForms';
@@ -6,7 +7,7 @@ import { site } from '../data/site';
 import '../styles/booking-questionnaire.css';
 import '../styles/request-questionnaire-theme.css';
 
-const title = `Richiedi una valutazione - ${site.name}`;
+const title = seoTitle('Richiedi una valutazione', site.name);
 const description =
   'Scegli il trattamento, indica il problema e invia una richiesta di appuntamento allo Studio Dentistico Federzoni Granata.';
 

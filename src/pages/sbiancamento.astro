@@ -4,6 +4,7 @@ import CtaArrowIcon from '../components/CtaArrowIcon.astro';
 import TreatmentPathwayIcon from '../components/TreatmentPathwayIcon.astro';
 import TreatmentPrefooterCta from '../components/TreatmentPrefooterCta.astro';
 import { site } from '../data/site';
+import { serviceNode } from '../utils/structuredData';
 import type { TreatmentPathwayIconName } from '../data/treatmentMarketing';
 
 const title = `Sbiancamento dentale | ${site.name}`;
@@ -92,6 +93,12 @@ const pathwayCards = [
   canonicalPath="/sbiancamento/"
   transparentHeader
   headerCtaHref="/richiesta/?trattamento=Sbiancamento"
+  schema={{
+    type: 'MedicalWebPage',
+    name: 'Sbiancamento dentale',
+    crumbs: [{ name: 'Trattamenti', path: '/trattamenti/' }],
+    extra: [serviceNode('/sbiancamento/', 'Sbiancamento dentale', description)],
+  }}
 >
   <article class="whitening-page">
     <section class="whitening-hero" aria-labelledby="whitening-title" data-transparent-header-region data-treatment-sticky-hero>
