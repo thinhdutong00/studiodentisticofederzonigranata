@@ -165,10 +165,29 @@ const treatmentLabelOverrides: Record<string, string> = {
   'Dispositivi contro il russamento e le apnee notturne': 'Russamento e apnee notturne',
 };
 
+// Stesse icone della home e di /trattamenti/ (componente TreatmentIcon).
+const treatmentIconByHref: Record<string, string> = {
+  '/igiene-orale-prevenzione/': 'hygiene',
+  '/sbiancamento/': 'whitening',
+  '/conservativa-otturazioni/': 'filling',
+  '/endodonzia-devitalizzazioni/': 'endodontics',
+  '/pedodonzia-odontoiatria-infantile/': 'pediatric',
+  '/ortodonzia-allineatori-invisibili/': 'orthodontics',
+  '/estetica-diretta-faccette-composito/': 'composite',
+  '/parodontologia-cure-gengivali/': 'periodontology',
+  '/protesi-fissa-mobile/': 'prosthesis',
+  '/estetica-indiretta-faccette-porcellana/': 'ceramic',
+  '/chirurgia-stomatologica/': 'surgery',
+  '/implantologia-tradizionale-computer-guidata/': 'implantology',
+  '/gnatologia-articolazione-temporo-mandibolare/': 'gnathology',
+  '/dispositivi-russamento-apnee-notturne/': 'sleep',
+};
+
 export const officeTreatments = site.treatmentMenu.flatMap((category) =>
   category.items.map((item) => ({
     label: treatmentLabelOverrides[item.label] || item.label.replace(/\s*\(.*\)\s*$/, ''),
     href: item.href,
+    icon: treatmentIconByHref[item.href] || 'hygiene',
   })),
 );
 
