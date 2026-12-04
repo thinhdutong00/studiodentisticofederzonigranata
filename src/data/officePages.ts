@@ -130,7 +130,7 @@ export const officePages: Record<string, OfficePageConfig> = {
       alt: 'Dottor Stefano Granata e Dottoressa Chiara Federzoni durante una valutazione digitale',
       position: '50% 48%',
     },
-    lead: 'A Reggio Emilia la prima visita serve a capire bene il caso e a decidere con calma.',
+    lead: 'A Reggio Emilia, oltre 35 anni di esperienza nella cura dei denti di adulti e bambini.',
     copy: [
       'La sede accoglie adulti e bambini per un percorso odontoiatrico completo: valutazione iniziale, igiene e prevenzione, ortodonzia, implantologia, cura delle gengive e gli altri trattamenti dello studio. Se non sai da dove partire, comincia dalla <a href="/prima-visita/">prima visita</a>.',
       'Ascolto, diagnosi e spiegazione del piano vengono prima dell’intervento: tempi e costi ti vengono presentati prima di iniziare. Lo studio è della Dott.ssa Chiara Federzoni e del Dott. Stefano Granata: puoi conoscere <a href="/chi-siamo/">chi ti cura</a> e leggere le <a href="/recensioni/">recensioni dei pazienti</a>.',
