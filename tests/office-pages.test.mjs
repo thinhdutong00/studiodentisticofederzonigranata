@@ -116,3 +116,14 @@ test('da cellulare la pagina sede ha il tasto fisso che porta al modulo', () => 
   assert.ok(sticky.includes('<TreatmentStickyCta') && sticky.includes('href="#prenota"') && sticky.includes('mobileHideFrom="#prenota"'));
   assert.ok(sticky.includes('mobileLabel="Prenota una visita"') && !sticky.includes('tel:'));
 });
+
+test('il modulo delle pagine sede ha una sola casella per nome e cognome', () => {
+  const form = read('src/components/ContactForm.astro');
+  const office = read('src/components/OfficePage.astro');
+  assert.ok(office.includes('office={office.city}\n        singleNameField'));
+  assert.ok(form.includes('<label class="full-span">Nome e cognome'));
+  assert.ok(form.includes('name="fullName" placeholder="Nome e cognome" autocomplete="name" minlength="2" maxlength="120" required'));
+  // Le altre pagine restano con Nome + Cognome.
+  assert.ok(form.includes('name="lastName" placeholder="Cognome"'));
+  assert.ok(form.includes('singleNameField = false'));
+});
