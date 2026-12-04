@@ -1,6 +1,6 @@
 # Pagine sede /modena/ e /reggio-emilia/ — dicembre 2026
 
-Ramo `sedi-modena-reggio-emilia`. Obiettivo: più richieste dalle due pagine sede e più visibilità sulle ricerche "dentista + città", che oggi atterrano sulla home.
+Ramo `sedi-modena-reggio-emilia`, unito a `main` e online dal 04/12/2026. Obiettivo: più richieste dalle due pagine sede e più visibilità sulle ricerche "dentista + città", che oggi atterrano sulla home.
 
 ## File
 
@@ -10,6 +10,14 @@ Ramo `sedi-modena-reggio-emilia`. Obiettivo: più richieste dalle due pagine sed
 - `src/pages/richiesta.astro`: `?sede=` viene applicato anche senza `?trattamento=`.
 - Link verso le pagine sede: menu (gruppo Contatti), piè di pagina (colonna Informazioni e navigazione da cellulare), home e `/orari-e-sedi/` (riga "Studio di …" sotto l'elenco delle sedi). Nelle landing `LocationsSection` non mostra questi link.
 - `tests/office-pages.test.mjs`.
+
+## Schede Google
+
+Link, coordinate, valutazione, numero di recensioni e le tre recensioni di ogni pagina vengono dalla scheda Google di quella sede, letta il 04/12/2026 (`google` e `reviews` in `officePages.ts`). Valutazione e numero di recensioni sono mostrati con il mese di lettura (`checkedOn`): vanno riletti e aggiornati insieme. La valutazione non è marcata nei dati strutturati. La mappa incorporata usa l'indirizzo, perché con il nome dell'attività il segnaposto non compariva.
+
+## Tasto fisso da cellulare
+
+Sotto i 720 px la pagina mostra il tasto fisso delle pagine trattamento (`TreatmentStickyCta`) con "Prenota una visita": porta al modulo e si nasconde quando il modulo è in vista. Il pulsante WhatsApp sale sopra il tasto.
 
 ## Telefono
 
@@ -22,7 +30,6 @@ Nelle pagine sede compaiono solo informazioni già pubblicate nel sito. Da chied
 - chi visita in ciascuna sede e in quali giorni;
 - trattamenti disponibili solo in una sede;
 - indicazioni per arrivare e parcheggio;
-- link alle due schede Google (mappa, recensioni della sede, coordinate per i dati strutturati);
 - foto reali della sede di Reggio Emilia: oggi la pagina usa la foto dei dottori già presente in home.
 
 ## Foto
