@@ -1,5 +1,6 @@
 import { getBookingAttribution } from './attribution';
 import { rememberConfirmedLead } from './googleAds';
+import { rememberAnalyticsLead } from './googleAnalytics';
 import { clearBookingSummary, rememberConfirmedBookingSummary } from './bookingSummary';
 
 type Attempt = { fingerprint: string; requestId: string };
@@ -50,6 +51,7 @@ export async function submitBooking(form: HTMLFormElement, setError: (message: s
       { requestId: attempt.requestId, kind: payload.kind, source: payload.source },
       payload.attributionCampaignId,
     );
+    rememberAnalyticsLead({ requestId: attempt.requestId, kind: payload.kind, source: payload.source });
     window.location.assign('/thank-you-page/');
   } catch (error) {
     setError(error instanceof Error && error.name === 'Error' ? error.message : fallback);

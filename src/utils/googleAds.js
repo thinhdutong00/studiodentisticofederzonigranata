@@ -101,6 +101,12 @@ function updateConsent() {
   if (!granted) { forgetReceipts(); return; }
   if (!configured) {
     configured = true;
+    // The statistics choice is a separate consent (googleAnalytics.js) and this module never decides it.
+    // It is only repeated here, before `js`, because the first Analytics page view is sent with the
+    // consent state of that moment: without this line it would leave marked as "statistics denied".
+    if (document.documentElement.dataset.statisticsPreference === 'accept') {
+      window.gtag('consent', 'update', { analytics_storage: 'granted' });
+    }
     window.gtag('set', 'ads_data_redaction', true);
     window.gtag('set', 'user_data', {});
     window.gtag('js', new Date());

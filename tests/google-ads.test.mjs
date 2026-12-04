@@ -14,9 +14,10 @@ const generalReceiptKey = 'fg-confirmed-general-lead-v1';
 const generalDestination = 'AW-988575526/bwBrCKn8zLgZEKbusdcD';
 const orthodonticConfirmed = { requestId, kind: 'orthodontic-quiz', source: '/visita-ortodonzia/' };
 
-function page({ preference, path = '/visita-parodontologia/', hostname = 'studiodentisticofederzonigranata.it', storage = new Map(), blocked = false } = {}) {
+function page({ preference, statistics, path = '/visita-parodontologia/', hostname = 'studiodentisticofederzonigranata.it', storage = new Map(), blocked = false } = {}) {
   const listeners = new Map(), scripts = [];
   const dataset = preference ? { cookiePreference: preference } : {};
+  if (statistics) dataset.statisticsPreference = statistics;
   const window = { location: { protocol: 'https:', hostname, pathname: path } };
   const api = runInNewContext(`${source}\n({ initGoogleAds, rememberConfirmedLead });`, {
     window, Date, getLandingRoute,
@@ -66,6 +67,22 @@ test('advertising choices never touch analytics_storage: statistics have their o
   assert.equal(updates.length, 3);
   assert.ok(updates.every(c => !('analytics_storage' in c[2])));
   assert.equal(p.calls()[0][2].analytics_storage, 'denied');
+});
+
+test('the separate statistics choice is repeated before js, never decided here, so the first page view carries it', () => {
+  for (const statistics of [undefined, 'reject']) {
+    const p = page({ statistics }); p.initGoogleAds(); p.choose('accept');
+    assert.ok(p.calls().every(c => c[0] !== 'consent' || c[1] !== 'update' || !('analytics_storage' in c[2])));
+  }
+  const p = page({ statistics: 'accept' }); p.initGoogleAds();
+  assert.equal(p.calls().some(c => c[1] === 'update'), false, 'nothing before the advertising consent');
+  p.choose('accept'); p.choose('reject'); p.choose('accept');
+  const calls = p.calls();
+  const grants = calls.map((c, index) => [c, index]).filter(([c]) => c[0] === 'consent' && c[1] === 'update' && c[2].analytics_storage);
+  assert.equal(grants.length, 1);
+  assert.deepEqual(grants[0][0][2], { analytics_storage: 'granted' });
+  assert.ok(grants[0][1] < calls.findIndex(c => c[0] === 'js'));
+  assert.ok(calls.every(c => c[2]?.analytics_storage !== 'denied' || c[1] === 'default'));
 });
 
 for (const hostname of ['localhost', '127.0.0.1', 'example-preview.vercel.app']) {

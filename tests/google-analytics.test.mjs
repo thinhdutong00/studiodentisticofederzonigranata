@@ -1,17 +1,21 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  initGoogleAnalytics, readAnalyticsConsent, saveAnalyticsConsent, measurementUrl,
+  initGoogleAnalytics, readAnalyticsConsent, saveAnalyticsConsent, rememberAnalyticsLead,
   GA_CONSENT_KEY, GA_MEASUREMENT_ID,
 } from '../src/utils/googleAnalytics.js';
 
 const SITE = 'https://studiodentisticofederzonigranata.it';
 
 function fixture({ host = 'studiodentisticofederzonigranata.it', pathname = '/', search = '', referrer = '', ads } = {}) {
-  const values = new Map(), scripts = [], events = new Map(), windowEvents = new Map();
+  const values = new Map(), session = new Map(), scripts = [], events = new Map(), windowEvents = new Map();
   const browser = {
     location: { hostname: host, pathname, protocol: 'https:', href: `https://${host}${pathname}${search}` },
     localStorage: { getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, value) },
+    sessionStorage: {
+      getItem: key => session.get(key) ?? null, setItem: (key, value) => session.set(key, value),
+      removeItem: key => session.delete(key),
+    },
     CustomEvent: class { constructor(type, options) { this.type = type; this.detail = options.detail; } },
     addEventListener: (name, fn) => windowEvents.set(name, fn),
   };
@@ -25,7 +29,7 @@ function fixture({ host = 'studiodentisticofederzonigranata.it', pathname = '/',
   };
   const calls = () => Array.from(browser.dataLayer || [], args => JSON.parse(JSON.stringify(Array.from(args))));
   const click = href => events.get('click')?.({ target: { closest: () => (href ? { getAttribute: () => href } : null) } });
-  return { browser, doc, values, scripts, windowEvents, calls, click };
+  return { browser, doc, values, session, scripts, windowEvents, calls, click };
 }
 
 test('no Google Analytics script, queue or cookie before the statistics choice, whatever the advertising choice', () => {
@@ -64,8 +68,8 @@ test('consent loads one tag: denied defaults first, only analytics_storage grant
   assert.equal(configs[0][2].allow_google_signals, false);
   assert.equal(configs[0][2].allow_ad_personalization_signals, false);
   assert.equal('page_location' in configs[0][2], false, 'gtag.js ignores page_location inside config');
-  assert.deepEqual(calls.map(c => c[0]).filter(name => name === 'set' || name === 'config'), ['set', 'config']);
-  assert.deepEqual(calls.find(c => c[0] === 'set')[1], { page_location: `${SITE}/` });
+  assert.equal(calls.some(c => c[0] === 'set'), false, 'a global set would also change what the Google Ads tag receives');
+  assert.equal(f.doc.documentElement.dataset.statisticsPreference, 'accept');
   assert.equal(calls.filter(c => c[0] === 'js').length, 1);
   assert.equal(f.doc.documentElement.dataset.analyticsStatus, 'loading');
   f.scripts[0].listeners.load();
@@ -86,55 +90,73 @@ test('an existing Google Ads queue is reused without repeating defaults or the j
   assert.equal(calls.filter(c => c[0] === 'config').length, 1);
 });
 
-test('form pre-selections and other query values never reach Analytics; campaign labels do', () => {
-  assert.equal(measurementUrl(`${SITE}/richiesta/?trattamento=Parodontologia&motivo=Gengive+che+sanguinano&sede=Modena`), `${SITE}/richiesta/`);
-  assert.equal(measurementUrl(`${SITE}/?email=PRIVATE%40example.com&utm_source=newsletter&utm_medium=email#top`), `${SITE}/?utm_source=newsletter&utm_medium=email`);
-  assert.equal(measurementUrl(`${SITE}/visita-ortodonzia/?gclid=CLICK123&creative=77&gad_campaignid=14399568427`, true), `${SITE}/visita-ortodonzia/?gad_campaignid=14399568427&gclid=CLICK123`);
-  assert.equal(measurementUrl('https://www.google.com/search?q=PRIVATE+QUERY'), 'https://www.google.com/search');
-  for (const value of ['', 'not a url', 'javascript:alert(1)', 'data:text/html,PRIVATE']) assert.equal(measurementUrl(value), '');
-});
-
-test('ad click identifiers need the separate advertising consent; without it the visit is only labelled paid search', () => {
-  for (const id of ['gclid', 'gbraid', 'wbraid']) {
-    const url = `${SITE}/visita-parodontologia/?${id}=CLICK123`;
-    assert.equal(measurementUrl(url, false), `${SITE}/visita-parodontologia/?utm_source=google&utm_medium=cpc`);
-    assert.equal(measurementUrl(url, true), `${SITE}/visita-parodontologia/?${id}=CLICK123`);
-    assert.doesNotMatch(measurementUrl(url + '&utm_source=bing', false), /CLICK123|google/);
-  }
-  for (const ads of [undefined, 'reject']) {
-    const f = fixture({ ads, pathname: '/richiesta/', search: '?trattamento=Implantologia&gclid=CLICK123', referrer: `${SITE}/?sede=Modena` });
-    saveAnalyticsConsent(true, f.browser, f.doc);
-    initGoogleAnalytics(f.browser, f.doc);
-    const location = f.calls().find(c => c[0] === 'set')[1];
-    assert.equal(location.page_location, `${SITE}/richiesta/?utm_source=google&utm_medium=cpc`);
-    assert.equal(location.page_referrer, `${SITE}/`);
-    assert.doesNotMatch(JSON.stringify(f.calls()), /CLICK123|Implantologia|Modena/);
-  }
-  const f = fixture({ ads: 'accept', pathname: '/richiesta/', search: '?trattamento=Implantologia&gclid=CLICK123' });
-  saveAnalyticsConsent(true, f.browser, f.doc);
-  initGoogleAnalytics(f.browser, f.doc);
-  assert.equal(f.calls().find(c => c[0] === 'set')[1].page_location, `${SITE}/richiesta/?gclid=CLICK123`);
-});
-
-test('a later advertising choice updates the address sent with the following events, in both directions', () => {
-  const f = fixture({ pathname: '/visita-ortodonzia/', search: '?gclid=CLICK123&motivo=PRIVATE' });
+test('the page address is never rewritten in code: redaction is done by the Analytics stream, Ads is left alone', () => {
+  const f = fixture({ ads: 'accept', pathname: '/richiesta/', search: '?trattamento=Implantologia&sede=Modena&gclid=CLICK123', referrer: `${SITE}/?sede=Modena` });
   const choose = preference => { f.doc.documentElement.dataset.cookiePreference = preference; f.doc.dispatchEvent({ type: 'fg-cookie-preference' }); };
-  initGoogleAnalytics(f.browser, f.doc);
-  choose('accept');
-  assert.equal(f.browser.dataLayer, undefined, 'an advertising choice alone never starts Analytics');
   saveAnalyticsConsent(true, f.browser, f.doc);
+  initGoogleAnalytics(f.browser, f.doc);
   choose('reject');
   choose('accept');
-  assert.deepEqual(f.calls().filter(c => c[0] === 'set').map(c => c[1].page_location), [
-    `${SITE}/visita-ortodonzia/?gclid=CLICK123`,
-    `${SITE}/visita-ortodonzia/?utm_source=google&utm_medium=cpc`,
-    `${SITE}/visita-ortodonzia/?gclid=CLICK123`,
-  ]);
-  assert.equal(f.calls().filter(c => c[0] === 'config').length, 1);
-  assert.doesNotMatch(JSON.stringify(f.calls()), /PRIVATE/);
+  const calls = f.calls();
+  assert.equal(calls.some(c => c[0] === 'set'), false);
+  assert.equal(calls.filter(c => c[0] === 'config').length, 1);
+  assert.doesNotMatch(JSON.stringify(calls), /CLICK123|Implantologia|Modena|page_location|page_referrer/);
+});
+
+test('the statistics choice is published for the advertising module before it starts its tag', () => {
+  const f = fixture();
+  initGoogleAnalytics(f.browser, f.doc);
+  assert.equal(f.doc.documentElement.dataset.statisticsPreference, undefined, 'no choice yet');
+  saveAnalyticsConsent(true, f.browser, f.doc);
+  assert.equal(f.doc.documentElement.dataset.statisticsPreference, 'accept');
   saveAnalyticsConsent(false, f.browser, f.doc);
-  choose('reject');
-  assert.equal(f.calls().filter(c => c[0] === 'set').length, 3);
+  assert.equal(f.doc.documentElement.dataset.statisticsPreference, 'reject');
+});
+
+test('a confirmed request is counted once on the thank-you page, only with consent, with no form content', () => {
+  const requestId = 'a3fb3f9c-714c-4d7c-af09-51fe594f6251';
+  const lead = { requestId, kind: 'contact', source: '/reggio-emilia/' };
+  const noConsent = fixture();
+  rememberAnalyticsLead(lead, noConsent.browser);
+  assert.equal(noConsent.session.size, 0, 'nothing is kept without the statistics consent');
+
+  const form = fixture({ pathname: '/reggio-emilia/' });
+  saveAnalyticsConsent(true, form.browser, form.doc);
+  initGoogleAnalytics(form.browser, form.doc);
+  rememberAnalyticsLead(lead, form.browser);
+  assert.equal(form.calls().some(c => c[0] === 'event'), false, 'not sent from the form page');
+  assert.doesNotMatch(JSON.stringify([...form.session]), new RegExp(requestId));
+
+  const thanks = fixture({ pathname: '/thank-you-page/' });
+  for (const [key, value] of form.session) thanks.session.set(key, value);
+  saveAnalyticsConsent(true, thanks.browser, thanks.doc);
+  initGoogleAnalytics(thanks.browser, thanks.doc);
+  saveAnalyticsConsent(true, thanks.browser, thanks.doc);
+  assert.deepEqual(thanks.calls().filter(c => c[0] === 'event'), [
+    ['event', 'generate_lead', { send_to: GA_MEASUREMENT_ID, form_kind: 'contact', page_origin: '/reggio-emilia/' }],
+  ]);
+  assert.equal(thanks.session.size, 0, 'consumed: reload or a new consent event cannot count it twice');
+  const order = thanks.calls().map(c => c[0]);
+  assert.ok(order.indexOf('config') < order.indexOf('event'));
+
+  const direct = fixture({ pathname: '/thank-you-page/' });
+  saveAnalyticsConsent(true, direct.browser, direct.doc);
+  initGoogleAnalytics(direct.browser, direct.doc);
+  assert.equal(direct.calls().some(c => c[0] === 'event'), false, 'a direct visit to the thank-you page is not a request');
+
+  const odd = fixture({ pathname: '/thank-you-page/' });
+  saveAnalyticsConsent(true, odd.browser, odd.doc);
+  rememberAnalyticsLead({ requestId, kind: 'PRIVATE kind', source: '/richiesta/?sede=PRIVATE' }, odd.browser);
+  initGoogleAnalytics(odd.browser, odd.doc);
+  assert.deepEqual(odd.calls().find(c => c[0] === 'event')[2], { send_to: GA_MEASUREMENT_ID, form_kind: 'altro', page_origin: '' });
+  rememberAnalyticsLead({ requestId: 'not-a-request', kind: 'contact', source: '/' }, odd.browser);
+  assert.equal(odd.session.size, 0);
+
+  const expired = fixture({ pathname: '/thank-you-page/' });
+  saveAnalyticsConsent(true, expired.browser, expired.doc);
+  rememberAnalyticsLead(lead, expired.browser, Date.now() - 31 * 60 * 1000);
+  initGoogleAnalytics(expired.browser, expired.doc);
+  assert.equal(expired.calls().some(c => c[0] === 'event'), false);
 });
 
 test('phone and WhatsApp clicks are counted only with consent and carry no visitor data', () => {
@@ -149,8 +171,8 @@ test('phone and WhatsApp clicks are counted only with consent and carry no visit
   f.click('mailto:PRIVATE@example.com');
   f.click(null);
   assert.deepEqual(f.calls().filter(c => c[0] === 'event'), [
-    ['event', 'click_telefono', { link_url: 'tel:+39059345557' }],
-    ['event', 'click_whatsapp', { link_url: 'https://wa.me/' }],
+    ['event', 'click_telefono', { send_to: GA_MEASUREMENT_ID, link_url: 'tel:+39059345557' }],
+    ['event', 'click_whatsapp', { send_to: GA_MEASUREMENT_ID, link_url: 'https://wa.me/' }],
   ]);
   assert.doesNotMatch(JSON.stringify(f.calls()), /PRIVATE/);
   saveAnalyticsConsent(false, f.browser, f.doc);

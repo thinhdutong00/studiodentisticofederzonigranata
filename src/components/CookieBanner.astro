@@ -120,6 +120,8 @@
       // Il consenso resta valido per la sessione anche se lo storage non è disponibile.
     }
 
+    // Prima della scelta pubblicitaria: il modulo Ads legge questo valore prima di avviare il tag.
+    document.documentElement.dataset.statisticsPreference = statistics ? 'accept' : 'reject';
     applyPreference(preference);
     saveClarityConsent(analytics);
     if (analyticsCheckbox) analyticsCheckbox.checked = analytics;
@@ -131,6 +133,9 @@
 
   const storedPreference = readPreference();
   const savedPreference = storedPreference === 'accept' || storedPreference === 'reject' ? storedPreference : null;
+  if (isAnalyticsHost() && readAnalyticsConsent() === true) {
+    document.documentElement.dataset.statisticsPreference = 'accept';
+  }
   applyPreference(savedPreference);
   initGoogleAds();
   if (analyticsCheckbox) analyticsCheckbox.checked = readClarityConsent() === true;
