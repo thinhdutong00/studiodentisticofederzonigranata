@@ -1,0 +1,70 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+
+const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
+
+const officeData = read('src/data/officePages.ts');
+const officePage = read('src/components/OfficePage.astro');
+const siteData = read('src/data/site.ts');
+
+test('le pagine sede hanno title e description riferiti alla città', () => {
+  for (const city of ['Modena', 'Reggio Emilia']) {
+    assert.ok(officeData.includes(`seoTitle: \`Dentista a ${city} | \${site.name}\``), `title di ${city}`);
+    assert.ok(officeData.includes(`'Studio dentistico a ${city}, in Via`), `description di ${city}`);
+  }
+  const slug = read('src/pages/[...slug].astro');
+  assert.ok(slug.includes('officePage?.seoTitle') && slug.includes('officePage?.seoDescription'));
+});
+
+test('recapiti delle pagine sede coerenti con i dati del sito', () => {
+  for (const [phoneHref, street] of [
+    ['tel:+39059345557', 'Via Giovanni Segantini'],
+    ['tel:+390522436618', 'Via Guido da Castello 8'],
+  ]) {
+    assert.ok(siteData.includes(`"phoneHref": "${phoneHref}"`));
+    assert.ok(officeData.includes(`phoneHref: '${phoneHref}'`));
+    assert.ok(siteData.includes(street) && officeData.includes(street));
+  }
+  assert.ok(siteData.includes('Dal Lunedì al Venerdì: 10:00 – 19:00; Sabato e Domenica: CHIUSO'));
+  assert.ok(officeData.includes("opens: '10:00'") && officeData.includes("closes: '19:00'"));
+});
+
+test('la pagina sede ha un solo H1 con "Studio dentistico a", azioni in apertura e dati strutturati', () => {
+  assert.equal(officePage.split('<h1').length - 1, 1);
+  assert.ok(officeData.includes("heroKicker: 'Studio dentistico a'"));
+  const hero = officePage.slice(officePage.indexOf('class="office-hero"'), officePage.indexOf('<figure class="office-media">'));
+  assert.ok(hero.includes('href="#prenota"') && hero.includes('href={office.phoneHref}'));
+  assert.ok(officePage.includes('id="prenota"'));
+  assert.ok(officePage.includes('type="application/ld+json"'));
+  assert.ok(officeData.includes("'@type': 'Dentist'") && officeData.includes('openingHoursSpecification'));
+  assert.ok(!officeData.includes('GeoCoordinates'), 'niente coordinate finché lo studio non le conferma');
+});
+
+test('il modulo della pagina sede invia la sede senza cambiare il tipo di richiesta', () => {
+  assert.ok(officePage.includes('office={office.city}'));
+  const form = read('src/components/ContactForm.astro');
+  assert.ok(form.includes('{office && <input type="hidden" name="office" value={office} />}'));
+  assert.ok(form.includes('data-booking-kind="contact"'));
+  assert.ok(form.includes("title = 'Compila il modulo contatti per ulteriori informazioni!'"), 'le altre pagine mantengono il titolo attuale');
+  const server = read('server/booking.js');
+  assert.ok(server.includes("!['Modena', 'Reggio Emilia'].includes(data.office)"));
+});
+
+test('menu, piè di pagina, home e orari-e-sedi collegano le pagine sede', () => {
+  const header = read('src/components/Header.astro');
+  const contacts = header.slice(header.indexOf('const siteMenuContacts = ['), header.indexOf('const siteMenuClinical'));
+  assert.ok(contacts.includes('site.offices.map') && contacts.includes('office.href'));
+  const footer = read('src/components/Footer.astro');
+  assert.equal(footer.split('site.offices.map((office) => ({ label: `Studio di ${office.city}`, href: office.href }))').length - 1, 2);
+  assert.ok(read('src/components/ScrapedHome.astro').includes('class="locations-office-links"'));
+  assert.ok(read('src/pages/orari-e-sedi.astro').includes('<LocationsSection showOfficeLinks />'));
+  const locations = read('src/components/LocationsSection.astro');
+  assert.ok(locations.includes('showOfficeLinks = false'), 'nelle landing i link alle sedi restano disattivati');
+});
+
+test('/richiesta/ conserva la sede anche senza trattamento', () => {
+  const request = read('src/pages/richiesta.astro');
+  assert.ok(request.includes('const preselectOfficeFromUrl = () => {'));
+  assert.equal(request.split('preselectOfficeFromUrl();').length - 1, 2);
+});

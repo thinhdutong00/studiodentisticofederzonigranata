@@ -41,6 +41,7 @@ const footerColumns = [
     links: [
       { label: 'Informazioni', href: '/informazioni/' },
       { label: 'Chi siamo', href: '/chi-siamo/' },
+      ...site.offices.map((office) => ({ label: `Studio di ${office.city}`, href: office.href })),
       { label: 'Qualità e Tecnologia', href: '/strumentazioni-attrezzature-tecniche/' },
       { label: 'FAQ', href: '/faq/' },
     ],
@@ -52,6 +53,7 @@ const mobileNavigation = [
   { label: 'Trattamenti', href: '/trattamenti/' },
   { label: 'Casi clinici', href: '/casi-clinici/' },
   { label: 'Modalità della visita', href: '/prima-visita/' },
+  ...site.offices.map((office) => ({ label: `Studio di ${office.city}`, href: office.href })),
   { label: 'Prenota ora', href: bookingHref },
 ];
 

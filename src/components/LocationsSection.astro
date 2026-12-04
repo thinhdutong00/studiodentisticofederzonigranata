@@ -1,6 +1,13 @@
 ---
 import { site } from '../data/site';
 
+interface Props {
+  // Mostra i link alle pagine sede. Disattivato di default: il componente è usato anche nelle landing.
+  showOfficeLinks?: boolean;
+}
+
+const { showOfficeLinks = false } = Astro.props;
+
 const locationOffices = site.offices.map((office) => {
   const query = encodeURIComponent(office.address);
   const slug = office.city
@@ -90,6 +97,14 @@ const locationOffices = site.offices.map((office) => {
           </article>
         ))}
       </div>
+
+      {showOfficeLinks && (
+        <p class="locations-office-links">
+          {locationOffices.map((office) => (
+            <a href={office.href}>Studio di {office.city} <span aria-hidden="true">↗</span></a>
+          ))}
+        </p>
+      )}
     </div>
 
     <div class="locations-map-stack" aria-label="Mappa dello studio selezionato">
@@ -404,6 +419,30 @@ const locationOffices = site.offices.map((office) => {
     color: var(--text-dark);
     font-weight: 400;
     text-decoration: none;
+  }
+
+  .locations-office-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 24px;
+    margin: 22px 0 0;
+  }
+
+  .locations-office-links a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--blue-dark);
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.3;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .locations-office-links a:hover {
+    color: var(--brand-cta-hover);
   }
 
   .location-route:hover {

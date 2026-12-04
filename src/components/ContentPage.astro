@@ -3,12 +3,14 @@ import ContactForm from './ContactForm.astro';
 import ClinicalCasesCarousel from './ClinicalCasesCarousel.astro';
 import ClinicalCasesOriginalGrid from './ClinicalCasesOriginalGrid.astro';
 import MobileHomeCta from './MobileHomeCta.astro';
+import OfficePage from './OfficePage.astro';
 import ScrapedHome from './ScrapedHome.astro';
 import SectionBand from './SectionBand.astro';
 import TreatmentPrefooterCta from './TreatmentPrefooterCta.astro';
 import { site, type SitePage } from '../data/site';
 import { videoItems } from '../data/videos';
 import { getOriginalImageAlt } from '../data/originalImageAlt';
+import { getOfficePage } from '../data/officePages';
 
 interface Props {
   page: SitePage;
@@ -632,90 +634,7 @@ const conventionsSteps = [
   },
 ];
 
-const officePageConfigs = {
-  '/modena/': {
-    city: 'Modena',
-    heroTitle: 'Modena',
-    heroDescription:
-      'Una sede storica dello Studio Dentistico Federzoni Granata per visite, prevenzione e percorsi odontoiatrici coordinati.',
-    heroImage: '/assets/chi-siamo/sede-modena-ambulatorio.png',
-    heroAlt: 'Ambulatorio dello Studio Dentistico Federzoni Granata di Modena',
-    heroImagePosition: '50% 50%',
-    lead: 'A Modena trovi uno studio organizzato per trasformare ogni esigenza in un piano di cura chiaro.',
-    copy: [
-      'Lo studio segue adulti e bambini in tutte le principali aree dell’odontoiatria: prevenzione, igiene, conservativa, endodonzia, ortodonzia, parodontologia, implantologia, protesi ed estetica dentale.',
-      'La prima visita serve a capire priorità, diagnosi e tempi del percorso. Dalla tecnologia digitale ai controlli periodici, l’obiettivo è costruire cure misurabili, comprensibili e sostenibili nel tempo.',
-    ],
-    details: [
-      {
-        label: 'Indirizzo',
-        title: 'Via Giovanni Segantini, 25',
-        text: '41124 Modena (MO)',
-        href: 'https://www.google.com/maps/search/?api=1&query=Via%20Giovanni%20Segantini%2025%2041124%20Modena',
-      },
-      {
-        label: 'Telefono',
-        title: '+39 059 345557',
-        text: 'Chiama lo studio di Modena',
-        href: 'tel:+39059345557',
-      },
-      {
-        label: 'Email',
-        title: 'info.federzonigranata@gmail.com',
-        text: 'Scrivi alla segreteria',
-        href: 'mailto:info.federzonigranata@gmail.com',
-      },
-      {
-        label: 'Orari',
-        title: '10:00 – 19:00',
-        text: 'Dal lunedì al venerdì. Sabato e domenica chiuso.',
-        href: undefined,
-      },
-    ],
-  },
-  '/reggio-emilia/': {
-    city: 'Reggio Emilia',
-    heroTitle: 'Reggio Emilia',
-    heroDescription:
-      'Lo stesso metodo clinico dello Studio Dentistico Federzoni Granata, in una sede dedicata a diagnosi e continuità di cura.',
-    heroImage: '/assets/original/2022/03/dentista-modena-reggio-emilia.jpg',
-    heroAlt: 'Dottor Stefano Granata e Dottoressa Chiara Federzoni durante una valutazione digitale',
-    heroImagePosition: '50% 48%',
-    lead: 'A Reggio Emilia la visita diventa il punto di partenza per capire bene il caso e decidere con calma.',
-    copy: [
-      'La sede accoglie pazienti che cercano un percorso odontoiatrico completo: dalla valutazione iniziale alla prevenzione, fino ai trattamenti specialistici quando servono.',
-      'Ascolto, diagnosi e spiegazione del piano vengono prima dell’intervento. Così ogni scelta, dai tempi ai costi, resta comprensibile e collegata alle reali priorità cliniche.',
-    ],
-    details: [
-      {
-        label: 'Indirizzo',
-        title: 'Via Guido da Castello 8',
-        text: '42121 Reggio nell’Emilia (RE)',
-        href: 'https://www.google.com/maps/search/?api=1&query=Via%20Guido%20da%20Castello%208%2C%2042121%20Reggio%20nell%E2%80%99Emilia%20(RE)',
-      },
-      {
-        label: 'Telefono',
-        title: '+39 0522 436618',
-        text: 'Chiama lo studio di Reggio Emilia',
-        href: 'tel:+390522436618',
-      },
-      {
-        label: 'Email',
-        title: 'info.federzonigranata@gmail.com',
-        text: 'Scrivi alla segreteria',
-        href: 'mailto:info.federzonigranata@gmail.com',
-      },
-      {
-        label: 'Orari',
-        title: '10:00 – 19:00',
-        text: 'Dal lunedì al venerdì. Sabato e domenica chiuso.',
-        href: undefined,
-      },
-    ],
-  },
-} as const;
-
-const officePage = officePageConfigs[page.path as keyof typeof officePageConfigs];
+const officePage = getOfficePage(page.path);
 ---
 
 {page.path === '/' ? (
@@ -896,73 +815,7 @@ const officePage = officePageConfigs[page.path as keyof typeof officePageConfigs
     />
   </div>
 ) : officePage ? (
-  <>
-    <section class="office-hero" aria-labelledby="office-title" data-transparent-header-region>
-      <div class="office-hero-inner">
-        <h1 id="office-title">{officePage.heroTitle}</h1>
-        <p>{officePage.heroDescription}</p>
-      </div>
-    </section>
-
-    <figure class="office-media">
-      <img
-        src={officePage.heroImage}
-        alt={officePage.heroAlt}
-        loading="eager"
-        style={`object-position: ${officePage.heroImagePosition};`}
-      />
-    </figure>
-
-    <section class="office-intro" aria-label={`Studio dentistico di ${officePage.city}`}>
-      <div class="office-intro-wrap">
-        <p class="eyebrow">Studio Dentistico Federzoni Granata</p>
-        <p class="office-lead">{officePage.lead}</p>
-        <div class="office-copy-grid">
-          {officePage.copy.map((paragraph) => (
-            <p>{paragraph}</p>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <section class="office-details-section" aria-labelledby="office-details-title">
-      <div class="office-details-wrap">
-        <div class="office-details-head">
-          <p class="eyebrow">Informazioni pratiche</p>
-          <h2 id="office-details-title">Come raggiungere lo studio di {officePage.city}</h2>
-        </div>
-        <div class="office-detail-grid">
-          {officePage.details.map((detail, index) => (
-            <article class:list={['office-detail-card', { 'office-detail-card-email': detail.href?.startsWith('mailto:') }]}>
-              <span>{String(index + 1).padStart(2, '0')}</span>
-              <p>{detail.label}</p>
-              <h3>
-                {detail.href ? (
-                  <a href={detail.href} target={detail.href.startsWith('http') ? '_blank' : undefined} rel={detail.href.startsWith('http') ? 'noreferrer' : undefined}>
-                    {detail.href.startsWith('mailto:') ? <>{detail.title.split('@')[0]}@<wbr />{detail.title.split('@')[1]}</> : detail.title}
-                  </a>
-                ) : detail.title}
-              </h3>
-              <small>{detail.text}</small>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <section class="office-contact-section" aria-labelledby="office-contact-title">
-      <div class="office-contact-wrap">
-        <div class="office-contact-copy">
-          <p class="eyebrow">Prenotazione</p>
-          <h2 id="office-contact-title">Prenota una visita nello studio di {officePage.city}</h2>
-          <p>
-            Raccontaci il motivo della richiesta e indica la sede più comoda: la segreteria ti ricontatterà per fissare l’appuntamento e darti le prime indicazioni utili.
-          </p>
-        </div>
-        {page.hasContactForm && <ContactForm />}
-      </div>
-    </section>
-  </>
+  <OfficePage office={officePage} hasContactForm={page.hasContactForm} />
 ) : clinicalShowcase ? (
   <>
     <section class:list={['aesthetic-hero', usesRefinedMobileClinicalStyle && 'aesthetic-mobile-refined']} aria-labelledby="aesthetic-title" data-clinical-page={page.path} data-transparent-header-region>
