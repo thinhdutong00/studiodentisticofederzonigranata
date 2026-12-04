@@ -1,12 +1,54 @@
 ---
 import BaseLayout from '../components/BaseLayout.astro';
 import ScrapedHome from '../components/ScrapedHome.astro';
+import { officePages } from '../data/officePages';
 import { site } from '../data/site';
 
 const page = site.pages.find((item) => item.path === '/');
 if (!page) throw new Error('Homepage data not found');
+
+// Dati strutturati della home: lo studio come organizzazione, con le due sedi descritte nelle rispettive pagine.
+const organizationId = `${site.source}/#organizzazione`;
+const homeStructuredData = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': organizationId,
+      name: site.name,
+      url: `${site.source}/`,
+      logo: new URL(site.logo, site.source).toString(),
+      email: site.offices[0]?.email,
+      sameAs: site.social.map((item) => item.url),
+      department: Object.values(officePages).map((office) => ({
+        '@type': 'Dentist',
+        '@id': `${new URL(office.path, site.source).toString()}#studio`,
+        name: `${site.name} – ${office.city}`,
+        url: new URL(office.path, site.source).toString(),
+        telephone: office.phoneE164,
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: office.address.street,
+          postalCode: office.address.postalCode,
+          addressLocality: office.address.locality,
+          addressRegion: office.address.region,
+          addressCountry: 'IT',
+        },
+      })),
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${site.source}/#sito`,
+      name: site.name,
+      url: `${site.source}/`,
+      inLanguage: 'it',
+      publisher: { '@id': organizationId },
+    },
+  ],
+}).replace(/</g, '\\u003c');
 ---
 
 <BaseLayout title={page.title} description={page.description} canonicalPath="/" transparentHeader>
   <ScrapedHome />
+  <script type="application/ld+json" set:html={homeStructuredData}></script>
 </BaseLayout>
