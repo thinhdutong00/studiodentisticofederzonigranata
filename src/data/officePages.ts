@@ -57,6 +57,7 @@ export interface OfficePageConfig {
   phoneHref: string;
   phoneE164: string;
   email: string;
+  // Indirizzo usato per la mappa incorporata: con il solo indirizzo Google mostra il segnaposto.
   mapQuery: string;
   otherOffice: { city: string; href: string };
   google: OfficeGoogleProfile;
@@ -128,7 +129,7 @@ export const officePages: Record<string, OfficePageConfig> = {
     phoneHref: 'tel:+39059345557',
     phoneE164: '+39059345557',
     email: 'info.federzonigranata@gmail.com',
-    mapQuery: 'Studio dentistico Federzoni-Granata Modena, Via Giovanni Segantini 25, 41124 Modena',
+    mapQuery: 'Via Giovanni Segantini 25 41124 Modena',
     otherOffice: { city: 'Reggio Emilia', href: '/reggio-emilia/' },
     google: {
       name: 'Studio dentistico Federzoni-Granata Modena',
@@ -189,7 +190,7 @@ export const officePages: Record<string, OfficePageConfig> = {
     phoneHref: 'tel:+390522436618',
     phoneE164: '+390522436618',
     email: 'info.federzonigranata@gmail.com',
-    mapQuery: 'Studio dentistico Federzoni-Granata Reggio Emilia, Via Guido da Castello 8, 42121 Reggio nell’Emilia',
+    mapQuery: 'Via Guido da Castello 8, 42121 Reggio nell’Emilia (RE)',
     otherOffice: { city: 'Modena', href: '/modena/' },
     google: {
       name: 'Studio dentistico Federzoni-Granata Reggio Emilia',
