@@ -1,7 +1,7 @@
 ---
 import ContactForm from './ContactForm.astro';
 import TreatmentIcon from './TreatmentIcon.astro';
-import { patientReviews } from '../data/reviews';
+import TreatmentStickyCta from './TreatmentStickyCta.astro';
 import {
   officeHours,
   officeMapEmbed,
@@ -24,16 +24,8 @@ const structuredData = JSON.stringify(officeStructuredData(office)).replace(/</g
 const requestHref = `/richiesta/?sede=${encodeURIComponent(office.city)}`;
 const [emailUser, emailDomain] = office.email.split('@');
 
-const reviews = office.reviewAuthors
-  .map((author) => patientReviews.find((review) => review.author === author && review.text))
-  .filter((review) => review !== undefined);
-
-const formatAuthor = (name: string) =>
-  name
-    .toLowerCase()
-    .split(/\s+/)
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(' ');
+const reviews = office.reviews;
+const googleReviewsLabel = `${office.google.rating} su 5 con ${office.google.reviewCount} recensioni sulla scheda Google dello studio di ${office.city} (${office.google.checkedOn}).`;
 
 const bookingSteps = [
   {
@@ -51,7 +43,7 @@ const bookingSteps = [
 ];
 ---
 
-<section class="office-hero" aria-labelledby="office-title" data-transparent-header-region>
+<section class="office-hero" aria-labelledby="office-title" data-transparent-header-region data-treatment-sticky-hero>
   <div class="office-hero-inner">
     <h1 id="office-title">
       <span class="office-hero-kicker">{office.heroKicker}</span>{' '}
@@ -131,7 +123,7 @@ const bookingSteps = [
     </div>
     <div class="office-detail-links">
       <a class="office-text-link" href={mapHref} target="_blank" rel="noopener noreferrer">
-        Apri il percorso in Google Maps <span aria-hidden="true">↗</span>
+        Apri la scheda e il percorso su Google Maps <span aria-hidden="true">↗</span>
       </a>
       <a class="office-text-link" href={office.otherOffice.href}>
         Studio di {office.otherOffice.city} <span aria-hidden="true">↗</span>
@@ -177,22 +169,26 @@ const bookingSteps = [
     <div class="office-wrap">
       <div class="office-section-head">
         <p class="office-eyebrow">Recensioni Google</p>
-        <h2 id="office-reviews-title">Cosa dicono i pazienti</h2>
+        <h2 id="office-reviews-title">Cosa dicono i pazienti dello studio di {office.city}</h2>
+        <p class="office-section-intro">{googleReviewsLabel}</p>
       </div>
       <div class="office-review-grid">
         {reviews.map((review) => (
           <figure class="office-review-card">
-            <span class="office-review-stars" aria-label={`${review.rating} stelle su 5`}>{'★'.repeat(review.rating)}</span>
+            <span class="office-review-stars" aria-label="5 stelle su 5">★★★★★</span>
             <blockquote>{review.text}</blockquote>
             <figcaption>
-              <strong>{formatAuthor(review.author)}</strong>
-              <span>Recensione Google</span>
+              <strong>{review.author}</strong>
+              <span>Recensione su Google · studio di {office.city}</span>
             </figcaption>
           </figure>
         ))}
       </div>
       <div class="office-detail-links">
-        <a class="office-text-link" href="/recensioni/">Leggi tutte le recensioni <span aria-hidden="true">↗</span></a>
+        <a class="office-text-link" href={office.google.url} target="_blank" rel="noopener noreferrer">
+          Leggi le recensioni sulla scheda Google <span aria-hidden="true">↗</span>
+        </a>
+        <a class="office-text-link" href="/recensioni/">Altre recensioni dei pazienti <span aria-hidden="true">↗</span></a>
         <a class="office-text-link" href="/chi-siamo/">Conosci i professionisti <span aria-hidden="true">↗</span></a>
       </div>
     </div>
@@ -255,6 +251,15 @@ const bookingSteps = [
     )}
   </div>
 </section>
+
+<div class="office-sticky">
+  <TreatmentStickyCta
+    treatment={`Studio di ${office.city}`}
+    href="#prenota"
+    mobileLabel="Prenota una visita"
+    mobileHideFrom="#prenota"
+  />
+</div>
 
 <script type="application/ld+json" set:html={structuredData}></script>
 
@@ -950,7 +955,21 @@ const bookingSteps = [
     }
   }
 
+  /* Tasto fisso "Prenota": solo da cellulare, come nelle pagine trattamento. */
+  .office-sticky {
+    display: none;
+  }
+
   @media (max-width: 720px) {
+    .office-sticky {
+      display: block;
+    }
+
+    /* Il pulsante WhatsApp sale sopra il tasto fisso quando questo è visibile. */
+    :global(body:has(.office-sticky .treatment-sticky-cta.is-visible) .whatsapp-floating-widget) {
+      bottom: calc(128px + env(safe-area-inset-bottom, 0px));
+    }
+
     .office-hero,
     .office-intro,
     .office-details-section,

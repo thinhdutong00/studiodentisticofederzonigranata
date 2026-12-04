@@ -10,6 +10,24 @@ export interface OfficeFaq {
   answer: string;
 }
 
+// Scheda Google della sede. Valutazione e numero di recensioni sono quelli letti sulla scheda
+// nel giorno indicato in `checkedOn`: aggiornarli insieme quando si rileggono.
+export interface OfficeGoogleProfile {
+  name: string;
+  url: string;
+  latitude: number;
+  longitude: number;
+  rating: string;
+  reviewCount: number;
+  checkedOn: string;
+}
+
+// Recensioni pubblicate sulla scheda Google di quella sede, riportate senza modifiche al testo.
+export interface OfficeReview {
+  author: string;
+  text: string;
+}
+
 export interface OfficePageConfig {
   city: string;
   path: string;
@@ -41,7 +59,8 @@ export interface OfficePageConfig {
   email: string;
   mapQuery: string;
   otherOffice: { city: string; href: string };
-  reviewAuthors: string[];
+  google: OfficeGoogleProfile;
+  reviews: OfficeReview[];
   faqs: OfficeFaq[];
 }
 
@@ -109,9 +128,31 @@ export const officePages: Record<string, OfficePageConfig> = {
     phoneHref: 'tel:+39059345557',
     phoneE164: '+39059345557',
     email: 'info.federzonigranata@gmail.com',
-    mapQuery: 'Via Giovanni Segantini 25 41124 Modena',
+    mapQuery: 'Studio dentistico Federzoni-Granata Modena, Via Giovanni Segantini 25, 41124 Modena',
     otherOffice: { city: 'Reggio Emilia', href: '/reggio-emilia/' },
-    reviewAuthors: ['romolo ferorelli', 'Francesca Tassinari', 'ALESSANDRA GREGGIO'],
+    google: {
+      name: 'Studio dentistico Federzoni-Granata Modena',
+      url: 'https://www.google.com/maps?cid=9598969113766060980',
+      latitude: 44.6359354,
+      longitude: 10.9139333,
+      rating: '5,0',
+      reviewCount: 199,
+      checkedOn: 'dicembre 2026',
+    },
+    reviews: [
+      {
+        author: 'Daniela Baraldi',
+        text: 'Vado allo Studio dentistico Federzoni - Granata da alcuni anni, ho fatto anche percorsi impegnativi oltre che trattamenti che ognuno di noi può fare dal dentista di fiducia. Ringrazio l\'intero staff per l\' impegno, la dedizione e la capacità di spiegare nei dettagli i passaggi di ogni singolo trattamento.',
+      },
+      {
+        author: 'Giovanni Filipponi',
+        text: 'Puntuali, meticolosi, competenti sia per implantologia che per endodonzia e conservativa. Staff accogliente ed empatico. Dottori con elevata esperienza, ti mettono a tuo agio e spiegano chiaramente le attività da svolgere. Studio pulito, profumato ed accogliente.',
+      },
+      {
+        author: 'Gabriele Minelli',
+        text: 'Sorriso perfetto. Ero indeciso se fare le faccette dentali, ma posso dire che il risultato ha superato ogni mia aspettativa. Grandissima professionalità da parte del Dottore e tutto il suo staff. Siete nel posto giusto!',
+      },
+    ],
     faqs: sharedFaqs('Modena', '059 345557', 'tel:+39059345557'),
   },
   '/reggio-emilia/': {
@@ -148,9 +189,31 @@ export const officePages: Record<string, OfficePageConfig> = {
     phoneHref: 'tel:+390522436618',
     phoneE164: '+390522436618',
     email: 'info.federzonigranata@gmail.com',
-    mapQuery: 'Via Guido da Castello 8, 42121 Reggio nell’Emilia (RE)',
+    mapQuery: 'Studio dentistico Federzoni-Granata Reggio Emilia, Via Guido da Castello 8, 42121 Reggio nell’Emilia',
     otherOffice: { city: 'Modena', href: '/modena/' },
-    reviewAuthors: ['Claudio Predieri', 'Francesca Tassinari', 'ALESSANDRA GREGGIO'],
+    google: {
+      name: 'Studio dentistico Federzoni-Granata Reggio Emilia',
+      url: 'https://www.google.com/maps?cid=7731985142356457652',
+      latitude: 44.6975445,
+      longitude: 10.6290509,
+      rating: '4,9',
+      reviewCount: 86,
+      checkedOn: 'dicembre 2026',
+    },
+    reviews: [
+      {
+        author: 'Mariachiara Merciadri',
+        text: 'Sono paziente dello studio di Reggio da moltissimi anni e mi sono sempre trovata molto bene. L\'anno scorso ho intrapreso un percorso per migliorare la situazione dei miei denti con l\'ausilio degli allineatori. Lavoro impeccabile: professionalità, disponibilità, gentilezza e denti praticamente perfetti.',
+      },
+      {
+        author: 'Emilio Spanghero',
+        text: 'Professionalità e gentilezza contraddistinguono questo studio. Dopo anni senza riuscire a risolvere il mio problema, grazie a un trattamento ortodontico studiato su misura ho finalmente raggiunto il risultato desiderato. Assolutamente consigliato.',
+      },
+      {
+        author: 'Carlotta Zani',
+        text: 'Frequento lo studio da oltre 20 anni. Hanno saputo farmi superare la fobia del dentista. Sono molto attenti anche alle esigenze dei bambini, mio figlio si trova benissimo. Cordiali e professionali propongono sempre tecniche all\'avanguardia. L\'igiene di locali e attrezzature veramente impeccabile. Lo consiglio vivamente!',
+      },
+    ],
     faqs: sharedFaqs('Reggio Emilia', '0522 436618', 'tel:+390522436618'),
   },
 };
@@ -196,11 +259,11 @@ export const officeTreatments = site.treatmentMenu.flatMap((category) =>
 export const officeMapEmbed = (office: OfficePageConfig) =>
   `https://www.google.com/maps?q=${encodeURIComponent(office.mapQuery)}&output=embed`;
 
-export const officeMapHref = (office: OfficePageConfig) =>
-  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(office.mapQuery)}`;
+// Link alla scheda Google della sede (non a una ricerca per indirizzo).
+export const officeMapHref = (office: OfficePageConfig) => office.google.url;
 
-// Dati strutturati della sede: solo informazioni già presenti nel sito.
-// Le coordinate non sono incluse finché lo studio non le conferma dalla scheda Google.
+// Dati strutturati della sede. Coordinate e link alla mappa vengono dalla scheda Google della sede.
+// La valutazione non è marcata: Google non mostra stelle per recensioni riportate dal sito stesso.
 export const officeStructuredData = (office: OfficePageConfig) => {
   const url = new URL(office.path, site.source).toString();
   const organizationId = `${site.source}/#organizzazione`;
@@ -227,7 +290,12 @@ export const officeStructuredData = (office: OfficePageConfig) => {
           addressCountry: 'IT',
         },
         areaServed: office.city,
-        hasMap: officeMapHref(office),
+        geo: {
+          '@type': 'GeoCoordinates',
+          latitude: office.google.latitude,
+          longitude: office.google.longitude,
+        },
+        hasMap: office.google.url,
         openingHoursSpecification: [
           {
             '@type': 'OpeningHoursSpecification',

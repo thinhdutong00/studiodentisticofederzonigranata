@@ -38,7 +38,8 @@ test('la pagina sede ha un solo H1 con "Studio dentistico a", azioni in apertura
   assert.ok(officePage.includes('id="prenota"'));
   assert.ok(officePage.includes('type="application/ld+json"'));
   assert.ok(officeData.includes("'@type': 'Dentist'") && officeData.includes('openingHoursSpecification'));
-  assert.ok(!officeData.includes('GeoCoordinates'), 'niente coordinate finché lo studio non le conferma');
+  assert.ok(officeData.includes("'@type': 'GeoCoordinates'") && officeData.includes('hasMap: office.google.url'));
+  assert.ok(!officeData.includes('aggregateRating'), 'la valutazione Google non va marcata nei dati strutturati');
 });
 
 test('la sezione finale punta sul modulo e non mostra il numero di telefono', () => {
@@ -91,4 +92,24 @@ test('ogni trattamento della pagina sede ha la propria icona, la stessa di /trat
     assert.ok(treatmentsPage.includes(`'${href}': '${icon}'`), `${href} usa la stessa icona di /trattamenti/`);
   }
   assert.ok(officePage.includes('<TreatmentIcon icon={treatment.icon} />'));
+});
+
+
+test('ogni sede usa la propria scheda Google e tre recensioni di quella scheda', () => {
+  for (const [cid, latitude, longitude] of [
+    ['9598969113766060980', '44.6359354', '10.9139333'],
+    ['7731985142356457652', '44.6975445', '10.6290509'],
+  ]) {
+    assert.ok(officeData.includes(`url: 'https://www.google.com/maps?cid=${cid}'`));
+    assert.ok(officeData.includes(`latitude: ${latitude},`) && officeData.includes(`longitude: ${longitude},`));
+  }
+  assert.equal(officeData.split('        author: ').length - 1, 6);
+  assert.ok(officePage.includes('{googleReviewsLabel}') && officePage.includes('office.google.checkedOn'));
+});
+
+test('da cellulare la pagina sede ha il tasto fisso che porta al modulo', () => {
+  assert.ok(officePage.includes('data-treatment-sticky-hero'));
+  const sticky = officePage.slice(officePage.indexOf('<div class="office-sticky">'), officePage.indexOf('<script type="application/ld+json"'));
+  assert.ok(sticky.includes('<TreatmentStickyCta') && sticky.includes('href="#prenota"') && sticky.includes('mobileHideFrom="#prenota"'));
+  assert.ok(sticky.includes('mobileLabel="Prenota una visita"') && !sticky.includes('tel:'));
 });
