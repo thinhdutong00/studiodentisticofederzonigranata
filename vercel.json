@@ -90,27 +90,27 @@
       "permanent": true
     },
     {
-      "source": "/tag/:slug*",
+      "source": "/tag/(.*)",
       "destination": "/guide-e-consigli/",
       "permanent": true
     },
     {
-      "source": "/category/:slug*",
+      "source": "/category/(.*)",
       "destination": "/guide-e-consigli/",
       "permanent": true
     },
     {
-      "source": "/author/:slug*",
+      "source": "/author/(.*)",
       "destination": "/chi-siamo/",
       "permanent": true
     },
     {
-      "source": "/page_category/:slug*",
+      "source": "/page_category/(.*)",
       "destination": "/",
       "permanent": true
     },
     {
-      "source": "/2022/:path*",
+      "source": "/2022/(.*)",
       "destination": "/guide-e-consigli/",
       "permanent": true
     }
