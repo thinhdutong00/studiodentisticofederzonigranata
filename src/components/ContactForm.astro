@@ -9,6 +9,8 @@ interface Props {
   office?: string;
   /** Una sola casella «Nome e cognome» al posto di Nome + Cognome (pagine sede). */
   singleNameField?: boolean;
+  /** Segna il messaggio come facoltativo nell'etichetta (pagine sede). */
+  optionalMessage?: boolean;
 }
 
 const {
@@ -16,6 +18,7 @@ const {
   submitLabel = 'Richiedi Info',
   office,
   singleNameField = false,
+  optionalMessage = false,
 } = Astro.props;
 ---
 
@@ -45,7 +48,8 @@ const {
       <label>Email
         <input type="email" name="email" placeholder="Email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" maxlength="254" required />
       </label>
-      <label class="full-span">Messaggio
+      <label class="full-span">
+        {optionalMessage ? <span>Messaggio <span class="contact-form-optional">(facoltativo)</span></span> : 'Messaggio'}
         <textarea name="message" placeholder="Messaggio" maxlength="3000"></textarea>
       </label>
     </div>
