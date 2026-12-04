@@ -127,3 +127,12 @@ test('il modulo delle pagine sede ha una sola casella per nome e cognome', () =>
   assert.ok(form.includes('name="lastName" placeholder="Cognome"'));
   assert.ok(form.includes('singleNameField = false'));
 });
+
+test('nel modulo delle pagine sede il messaggio è segnato come facoltativo', () => {
+  const form = read('src/components/ContactForm.astro');
+  const office = read('src/components/OfficePage.astro');
+  assert.ok(office.includes('singleNameField\n        optionalMessage\n      />'));
+  assert.ok(form.includes('<span>Messaggio <span class="contact-form-optional">(facoltativo)</span></span>'));
+  assert.ok(form.includes("optionalMessage = false"));
+  assert.ok(!/<textarea name="message"[^>]*required/.test(form));
+});
