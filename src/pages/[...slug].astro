@@ -103,7 +103,7 @@ const pageSchema: PageSchema | false = officePage
         extra: [serviceNode(page.path, page.navTitle, layoutDescription)],
       }
     : page.kind === 'clinical'
-      ? { type: 'CollectionPage', name: page.navTitle, crumbs: [{ name: 'Casi clinici', path: '/casi-clinici/' }] }
+      ? { type: 'CollectionPage', name: page.navTitle.replace(/\s*\(.*\)$/, ''), crumbs: [{ name: 'Casi clinici', path: '/casi-clinici/' }] }
       : page.kind === 'article'
         ? { extra: [articleNode(page.path, page.title, layoutDescription, layoutOgImage)] }
         : page.kind === 'video'
