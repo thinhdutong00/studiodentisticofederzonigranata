@@ -124,11 +124,13 @@ export const officePages: Record<string, OfficePageConfig> = {
     heroDescription:
       'Dentista a Reggio Emilia per adulti e bambini, in Via Guido da Castello 8. Aperto dal lunedì al venerdì, dalle 10:00 alle 19:00.',
     heroImage: {
-      src: '/assets/original/2022/03/dentista-modena-reggio-emilia.jpg',
-      width: 1200,
-      height: 652,
-      alt: 'Dottor Stefano Granata e Dottoressa Chiara Federzoni durante una valutazione digitale',
-      position: '50% 48%',
+      src: '/assets/sedi/professionisti-studio-federzoni-granata.webp',
+      srcset: '/assets/sedi/professionisti-studio-federzoni-granata-800.webp 800w, /assets/sedi/professionisti-studio-federzoni-granata.webp 1600w',
+      sizes: '100vw',
+      width: 1600,
+      height: 1066,
+      alt: 'Due professionisti dello Studio Dentistico Federzoni Granata in ambulatorio, accanto al riunito',
+      position: '62% 28%',
     },
     lead: 'A Reggio Emilia, oltre 35 anni di esperienza nella cura dei denti di adulti e bambini.',
     copy: [
