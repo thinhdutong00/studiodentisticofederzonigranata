@@ -7,7 +7,7 @@ import OfficePage from './OfficePage.astro';
 import ScrapedHome from './ScrapedHome.astro';
 import SectionBand from './SectionBand.astro';
 import TreatmentPrefooterCta from './TreatmentPrefooterCta.astro';
-import { site, type SitePage } from '../data/site';
+import { site, type ContentBlock, type SitePage } from '../data/site';
 import { videoItems } from '../data/videos';
 import { getOriginalImageAlt } from '../data/originalImageAlt';
 import { getOfficePage } from '../data/officePages';
@@ -19,7 +19,31 @@ interface Props {
 const { page } = Astro.props;
 const titleBlock = page.blocks.find((block) => block.type === 'heading');
 const pageTitle = titleBlock?.text || page.navTitle;
-const bodyBlocks = page.path === '/' ? page.blocks : page.blocks.filter((block) => block !== titleBlock);
+// Gli articoli importati dal vecchio sito portano con sé la barra laterale di WordPress (commenti, archivi,
+// categorie, accesso): intestazioni in inglese e link che non esistono più. Resta solo l'elenco degli altri articoli.
+const wordpressDroppedHeadings = new Set(['Add comment Cancel reply', 'Recent Comments']);
+const wordpressSidebarHeadings = new Set(['Archives', 'Categories', 'Meta']);
+const withoutWordpressLeftovers = (blocks: readonly ContentBlock[]) => {
+  const cleaned: ContentBlock[] = [];
+  for (let index = 0; index < blocks.length; index += 1) {
+    const block = blocks[index];
+    if (block.type === 'heading') {
+      if (wordpressDroppedHeadings.has(block.text)) continue;
+      if (wordpressSidebarHeadings.has(block.text)) {
+        if (blocks[index + 1]?.type === 'list') index += 1;
+        continue;
+      }
+      if (block.text === 'Recent Posts') {
+        cleaned.push({ ...block, text: 'Altri articoli' } as ContentBlock);
+        continue;
+      }
+    }
+    if (block.type === 'list' && /rel="(?:prev|next)"/.test(block.html)) continue;
+    cleaned.push(block);
+  }
+  return cleaned;
+};
+const bodyBlocks = withoutWordpressLeftovers(page.path === '/' ? page.blocks : page.blocks.filter((block) => block !== titleBlock));
 
 const cleanHeading = (text = '') =>
   text
@@ -75,11 +99,11 @@ const faqItems = [
 const emergencyCopyBlocks = [
   {
     lead: 'Un dolore improvviso, un trauma o un gonfiore non vanno rimandati.',
-    support: 'Nelle urgenze dentali lo Studio Dentistico Federzoni Granata ti aiuta a capire rapidamente la priorita del problema e il percorso piu adatto per intervenire.',
+    support: 'Nelle urgenze dentali lo Studio Dentistico Federzoni Granata ti aiuta a capire rapidamente la priorità del problema e il percorso più adatto per intervenire.',
   },
   {
-    lead: 'Puoi inviare una richiesta dedicata indicando sintomi, intensita del dolore, sede preferita e disponibilità.',
-    support: 'La segreteria raccogliera le informazioni essenziali e ti ricontattera per organizzare la visita urgente nel modo piu rapido possibile.',
+    lead: 'Puoi inviare una richiesta dedicata indicando sintomi, intensità del dolore, sede preferita e disponibilità.',
+    support: 'La segreteria raccoglierà le informazioni essenziali e ti ricontatterà per organizzare la visita urgente nel modo più rapido possibile.',
   },
 ];
 type ClinicalFaqItem = {
@@ -164,7 +188,7 @@ const clinicalShowcasePages: Record<string, ClinicalShowcasePage> = {
   },
   '/protesi/': {
     title: 'Protesi',
-    heroImage: '/assets/menu/casi-clinici-protesi.png',
+    heroImage: '/assets/menu/casi-clinici-protesi.webp',
     heroAlt: 'Progettazione digitale di una protesi dentale al computer',
     heroImagePosition: '54% 50%',
     heroLines: [
@@ -214,7 +238,7 @@ const clinicalShowcasePages: Record<string, ClinicalShowcasePage> = {
   },
   '/parodontologia/': {
     title: 'Parodontologia',
-    heroImage: '/assets/menu/casi-clinici-parodontologia.png',
+    heroImage: '/assets/menu/casi-clinici-parodontologia.webp',
     heroAlt: 'Controllo parodontale su gengive e denti',
     heroImagePosition: '54% 48%',
     heroLines: [
@@ -264,7 +288,7 @@ const clinicalShowcasePages: Record<string, ClinicalShowcasePage> = {
   },
   '/implantologia/': {
     title: 'Implantologia',
-    heroImage: '/assets/menu/casi-clinici-implantologia.png',
+    heroImage: '/assets/menu/casi-clinici-implantologia.webp',
     heroAlt: 'Impianto dentale con corona e gengiva',
     heroImagePosition: '50% 52%',
     heroLines: [
@@ -314,7 +338,7 @@ const clinicalShowcasePages: Record<string, ClinicalShowcasePage> = {
   },
   '/ortodonzia/': {
     title: 'Ortodonzia',
-    heroImage: '/assets/menu/casi-clinici-ortodonzia.png',
+    heroImage: '/assets/menu/casi-clinici-ortodonzia.webp',
     heroAlt: 'Allineatore trasparente applicato sul sorriso',
     heroImagePosition: '52% 50%',
     heroLines: [
@@ -364,7 +388,7 @@ const clinicalShowcasePages: Record<string, ClinicalShowcasePage> = {
   },
   '/conservativa/': {
     title: 'Conservativa',
-    heroImage: '/assets/menu/casi-clinici-conservativa.png',
+    heroImage: '/assets/menu/casi-clinici-conservativa.webp',
     heroAlt: 'Restauro conservativo su molare',
     heroImagePosition: '52% 48%',
     heroLines: [
@@ -414,7 +438,7 @@ const clinicalShowcasePages: Record<string, ClinicalShowcasePage> = {
   },
   '/endodonzia/': {
     title: 'Endodonzia',
-    heroImage: '/assets/menu/casi-clinici-endodonzia.png',
+    heroImage: '/assets/menu/casi-clinici-endodonzia.webp',
     heroAlt: 'Trattamento endodontico su sezione di dente',
     heroImagePosition: '50% 48%',
     heroLines: [
@@ -615,7 +639,7 @@ const buildClinicalRenderItems = (blocks: SiteBlock[]): ClinicalRenderItem[] => 
 
 const clinicalShowcaseRenderItems = buildClinicalRenderItems(clinicalShowcaseBodyBlocks);
 
-const conventionsHeroImage = '/assets/menu/convenzioni-studio-ambulatorio.png';
+const conventionsHeroImage = '/assets/menu/convenzioni-studio-ambulatorio.webp';
 const conventionsSteps = [
   {
     icon: '<rect x="7" y="10" width="34" height="28" rx="4"/><circle cx="17" cy="21" r="4"/><path d="M11.5 31c1.4-3.3 3.2-5 5.5-5s4.1 1.7 5.5 5M27 18h8M27 24h8M27 30h5"/>',
@@ -635,6 +659,18 @@ const conventionsSteps = [
 ];
 
 const officePage = getOfficePage(page.path);
+
+// Dati strutturati della pagina FAQ: le stesse domande e risposte visibili nella pagina.
+const faqStructuredData = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  '@id': new URL('/faq/#faq', site.source).toString(),
+  mainEntity: faqItems.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: { '@type': 'Answer', text: item.answer },
+  })),
+}).replace(/</g, '\\u003c');
 ---
 
 {page.path === '/' ? (
@@ -689,11 +725,12 @@ const officePage = getOfficePage(page.path);
   </>
 ) : page.path === '/faq/' ? (
   <>
+    <script type="application/ld+json" set:html={faqStructuredData}></script>
     <section class="faq-accordion-section" aria-labelledby="faq-accordion-title">
       <div class="container faq-accordion-wrap">
         <header class="faq-accordion-head">
           <p class="eyebrow">Domande frequenti</p>
-          <h2 id="faq-accordion-title">Risposte rapide prima della visita</h2>
+          <h1 id="faq-accordion-title">Risposte rapide prima della visita</h1>
         </header>
 
         <div class="faq-accordion-list">
@@ -719,7 +756,7 @@ const officePage = getOfficePage(page.path);
     <section class="emergency-hero" aria-labelledby="emergency-title" data-transparent-header-region>
       <div class="emergency-hero-inner">
         <h1 id="emergency-title">Urgenze dentali</h1>
-        <p>Dolore, trauma o gonfiore: raccontaci cosa sta succedendo e ti ricontatteremo per la prima disponibilita utile.</p>
+        <p>Dolore, trauma o gonfiore: raccontaci cosa sta succedendo e ti ricontatteremo per la prima disponibilità utile.</p>
       </div>
     </section>
 
@@ -2403,7 +2440,7 @@ const officePage = getOfficePage(page.path);
     text-transform: uppercase;
   }
 
-  .faq-accordion-head h2 {
+  .faq-accordion-head h1 {
     margin: 0;
     color: var(--blue-dark);
     font-family: "Inter", sans-serif;
@@ -3217,7 +3254,7 @@ const officePage = getOfficePage(page.path);
     }
 
     .faq-accordion-head .eyebrow,
-    .faq-accordion-head h2,
+    .faq-accordion-head h1,
     .faq-accordion-item summary span,
     .faq-accordion-answer,
     .faq-accordion-answer p {
@@ -3241,7 +3278,7 @@ const officePage = getOfficePage(page.path);
       line-height: 18px;
     }
 
-    .faq-accordion-head h2 {
+    .faq-accordion-head h1 {
       font-size: 40px;
       font-weight: 600;
       letter-spacing: -0.16px;

@@ -280,7 +280,7 @@ const locationOffices = site.offices.map((office) => {
     </div>
   </section>
 
-  <ClinicalCasesOriginalGrid />
+  <ClinicalCasesOriginalGrid titleTag="h2" />
 
   <section class="insights-section" aria-labelledby="insights-title" data-reviews-carousel>
     <div class="scraped-wrap">
@@ -2004,7 +2004,7 @@ const locationOffices = site.offices.map((office) => {
     bottom: 0;
     z-index: 0;
     width: min(58vw, 1100px);
-    background: url('/assets/cta/dental-instruments-transparent.png') right bottom / contain no-repeat;
+    background: url('/assets/cta/dental-instruments-transparent.webp') right bottom / contain no-repeat;
     opacity: 0.66;
     pointer-events: none;
   }
@@ -3582,7 +3582,7 @@ const locationOffices = site.offices.map((office) => {
 
     .scraped-hero-description,
     .feature-copy p,
-    .scraped-home :global(.clinical-cases-header h2),
+    .scraped-home :global(.clinical-cases-header .clinical-cases-subtitle),
     .scraped-home :global(.clinical-cases-intro),
     .insights-mobile-description,
     .prefooter-copy p:not(.prefooter-eyebrow),
@@ -3593,7 +3593,7 @@ const locationOffices = site.offices.map((office) => {
       line-height: var(--home-apple-body-line) !important;
     }
 
-    .scraped-home :global(.clinical-cases-header h2) {
+    .scraped-home :global(.clinical-cases-header .clinical-cases-subtitle) {
       font-family: var(--home-apple-font-text) !important;
     }
 

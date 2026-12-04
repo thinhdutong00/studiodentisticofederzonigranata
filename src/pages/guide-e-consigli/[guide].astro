@@ -3,6 +3,7 @@ import BaseLayout from '../../components/BaseLayout.astro';
 import GuidePage from '../../components/GuidePage.astro';
 import { site } from '../../data/site';
 import { guidePath, publishedGuides } from '../../data/guides.js';
+import { seoTitle } from '../../utils/seoTitle';
 
 export function getStaticPaths() {
   return publishedGuides.map((guide) => ({
@@ -15,7 +16,7 @@ const { guide } = Astro.props;
 ---
 
 <BaseLayout
-  title={`${guide.seoTitle} | ${site.name}`}
+  title={seoTitle(guide.seoTitle, site.name)}
   description={guide.description}
   canonicalPath={guidePath(guide.slug)}
   transparentHeader

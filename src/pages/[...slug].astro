@@ -6,6 +6,7 @@ import { publishedPages } from '../data/publishedPages';
 import { getOfficePage } from '../data/officePages';
 import { site } from '../data/site';
 import { treatmentMarketingPages } from '../data/treatmentMarketing';
+import { seoTitle } from '../utils/seoTitle';
 
 export function getStaticPaths() {
   return publishedPages
@@ -37,10 +38,48 @@ const mobileTransparentHeader =
   !transparentHeader && site.clinicalLinks.some((item) => item.href === page.path);
 // Pagine sede: title, description e CTA dell'intestazione riferiti alla città.
 const officePage = getOfficePage(page.path);
+// Title e description per le pagine che li avevano generici, troppo corti o troppo lunghi (ereditati dal vecchio sito).
+const clinicalCaseDescription = (area: string) =>
+  `Casi clinici di ${area}: esempi di lavori dello Studio Dentistico Federzoni Granata di Modena e Reggio Emilia, con le fotografie dei trattamenti.`;
+const seoOverrides: Record<string, { title?: string; description: string }> = {
+  '/ortodonzia/': { description: clinicalCaseDescription('ortodonzia') },
+  '/endodonzia/': { description: clinicalCaseDescription('endodonzia') },
+  '/estetica/': { description: clinicalCaseDescription('estetica dentale') },
+  '/protesi/': { description: clinicalCaseDescription('protesi') },
+  '/parodontologia/': { description: clinicalCaseDescription('parodontologia') },
+  '/implantologia/': { description: clinicalCaseDescription('implantologia') },
+  '/conservativa/': { description: clinicalCaseDescription('conservativa') },
+  '/casi-clinici/': {
+    title: seoTitle('Casi clinici', site.name),
+    description:
+      'Casi clinici dello Studio Dentistico Federzoni Granata per area: estetica, protesi, parodontologia, implantologia, ortodonzia, conservativa ed endodonzia.',
+  },
+  '/video/': {
+    description:
+      'I video dello Studio Dentistico Federzoni Granata di Modena e Reggio Emilia, raccolti in una pagina insieme ai casi clinici.',
+  },
+  '/urgenze/': {
+    title: seoTitle('Urgenze dentali a Modena e Reggio Emilia', site.name),
+    description:
+      'Dolore, trauma o gonfiore: come contattare lo studio per un’urgenza dentale negli orari di apertura delle sedi di Modena e Reggio Emilia.',
+  },
+  '/faq/': {
+    title: seoTitle('Domande frequenti', site.name),
+    description:
+      'Risposte alle domande più frequenti su prenotazione, prima visita, bambini, urgenze, trattamenti, sedi e fondi sanitari dello Studio Dentistico Federzoni Granata.',
+  },
+  '/informazioni/': {
+    title: seoTitle('Informazioni', site.name),
+    description:
+      'Chi siamo, tecnologie, prima visita, orari e sedi, convenzioni, urgenze e domande frequenti dello Studio Dentistico Federzoni Granata di Modena e Reggio Emilia.',
+  },
+};
+const seoOverride = seoOverrides[page.path];
 const layoutTitle = treatmentMarketing
-  ? `${treatmentMarketing.seoTitle} | ${site.name}`
-  : officePage?.seoTitle || page.title;
-const layoutDescription = treatmentMarketing?.description || officePage?.seoDescription || page.description;
+  ? seoTitle(treatmentMarketing.seoTitle, site.name)
+  : officePage?.seoTitle || seoOverride?.title || page.title;
+const layoutDescription =
+  treatmentMarketing?.description || officePage?.seoDescription || seoOverride?.description || page.description;
 const layoutOgImage = treatmentMarketing?.ogImage || page.ogImage || site.heroImage;
 const headerCtaHref = treatmentMarketing
   ? `/richiesta/?trattamento=${encodeURIComponent(treatmentMarketing.requestLabel)}`

@@ -2,6 +2,12 @@
 import { site } from '../data/site';
 import TreatmentIcon from './TreatmentIcon.astro';
 
+interface Props {
+  // 'h1' nella pagina /casi-clinici/; 'h2' dove la sezione è inserita in una pagina che ha già il suo H1 (home).
+  titleTag?: 'h1' | 'h2';
+}
+
+const { titleTag: TitleTag = 'h1' } = Astro.props;
 const clinicalCategories = site.clinicalLinks;
 const iconByClinicalLabel: Record<string, string> = {
   Estetica: 'ceramic',
@@ -18,8 +24,8 @@ const iconByClinicalLabel: Record<string, string> = {
 <section id="casi-clinici" class="clinical-cases-section" aria-labelledby="clinical-cases-title">
   <div class="clinical-cases-container">
     <header class="clinical-cases-header">
-      <h1>Casi clinici</h1>
-      <h2 id="clinical-cases-title">Esempi di lavori eseguiti dallo studio odontoiatrico</h2>
+      <TitleTag class="clinical-cases-main-title">Casi clinici</TitleTag>
+      <h2 id="clinical-cases-title" class="clinical-cases-subtitle">Esempi di lavori eseguiti dallo studio odontoiatrico</h2>
       <span aria-hidden="true"></span>
     </header>
 
@@ -72,7 +78,7 @@ const iconByClinicalLabel: Record<string, string> = {
     text-align: center;
   }
 
-  .clinical-cases-header h1 {
+  .clinical-cases-header .clinical-cases-main-title {
     margin: 0;
     color: var(--blue-dark);
     font-size: clamp(2rem, 4.8vw, 4.75rem);
@@ -80,7 +86,7 @@ const iconByClinicalLabel: Record<string, string> = {
     line-height: 1.05;
   }
 
-  .clinical-cases-header h2 {
+  .clinical-cases-header .clinical-cases-subtitle {
     max-width: 1040px;
     margin: 22px auto 0;
     color: var(--brand-blue);
@@ -213,11 +219,11 @@ const iconByClinicalLabel: Record<string, string> = {
       width: min(100% - 30px, 520px);
     }
 
-    .clinical-cases-header h1 {
+    .clinical-cases-header .clinical-cases-main-title {
       font-size: clamp(2.3rem, 10vw, 2.6rem);
     }
 
-    .clinical-cases-header h2 {
+    .clinical-cases-header .clinical-cases-subtitle {
       margin-top: 16px;
       font-size: 1.25rem;
       line-height: 1.25;
