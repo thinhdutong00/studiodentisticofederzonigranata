@@ -21,6 +21,7 @@ const { guide } = Astro.props;
   canonicalPath={guidePath(guide.slug)}
   transparentHeader
   headerCtaHref={guide.cta.href}
+  schema={false}
 >
   <GuidePage guide={guide} />
 </BaseLayout>

@@ -159,7 +159,7 @@ export const officePages: Record<string, OfficePageConfig> = {
   '/reggio-emilia/': {
     city: 'Reggio Emilia',
     path: '/reggio-emilia/',
-    seoTitle: `Dentista a Reggio Emilia | ${site.name}`,
+    seoTitle: 'Dentista a Reggio Emilia | Studio Federzoni Granata',
     seoDescription:
       'Studio dentistico a Reggio Emilia, in Via Guido da Castello 8, per adulti e bambini. Aperto lun–ven 10:00–19:00. Prenota una visita o chiama lo 0522 436618.',
     heroKicker: 'Studio dentistico a',

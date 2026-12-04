@@ -711,7 +711,7 @@ export const site = {
       "kind": "home",
       "title": "Studio dentistico Federzoni Granata - Modena - Reggio Emilia",
       "navTitle": "Odontoiatria digitale per adulti e bambini",
-      "description": "Il nostro studio dentistico, si occupa della cura di denti e gengive di adulti e bambini, con i più moderni strumenti, come l'odontoiatria digitale e l'implantologia computer guidata.",
+      "description": "Studio dentistico a Modena e Reggio Emilia per adulti e bambini: ortodonzia, implantologia computer guidata e odontoiatria digitale. Prenota una visita.",
       "ogImage": "/assets/original/2022/03/dentista-modena-reggio-emilia.jpg",
       "hasContactForm": true,
       "blocks": [

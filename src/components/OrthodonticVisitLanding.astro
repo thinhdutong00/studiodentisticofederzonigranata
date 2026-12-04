@@ -27,9 +27,9 @@ const { direct = false } = Astro.props;
 const bookingHref = direct ? '#richiedi-visita' : undefined;
 const canonicalPath = landingRoutes.ortodonzia[direct ? 'direct' : 'standard'];
 const canonical = new URL(canonicalPath, site.source).toString();
-const title = 'Visita ortodontica a Modena e Reggio Emilia | Federzoni Granata';
+const title = 'Ortodonzia a Modena e Reggio Emilia | Federzoni Granata';
 const description =
-  'Ortodonzia per adulti e bambini a Modena e Reggio Emilia. Valuta apparecchi e allineatori con un piano personalizzato. Richiedi una visita allo Studio Federzoni Granata.';
+  'Ortodonzia per adulti e bambini a Modena e Reggio Emilia: apparecchi e allineatori con un piano personalizzato. Richiedi una visita allo studio.';
 const heroImagePath = '/assets/optimized/ortodonzia-federzoni-hero-1200.webp';
 const heroImageAlt = 'La professionista dello Studio Dentistico Federzoni Granata';
 const isIndexable = !direct && import.meta.env.PROD && process.env.VERCEL_ENV !== 'preview';
@@ -103,7 +103,7 @@ const officeSeoDetails = {
   },
 } as const;
 
-const organizationId = new URL('/#organization', canonical).toString();
+const organizationId = new URL('/#organizzazione', canonical).toString();
 const serviceId = `${canonical}#service`;
 const structuredData = {
   '@context': 'https://schema.org',

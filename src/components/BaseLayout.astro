@@ -7,6 +7,7 @@ import TreatmentStickyCta from './TreatmentStickyCta.astro';
 import SectionReveal from './SectionReveal.astro';
 import { site } from '../data/site';
 import { homeHeroImage } from '../data/homeHeroImage';
+import { buildPageStructuredData, type PageSchema } from '../utils/structuredData';
 import '../styles/inter-font.css';
 import '../styles/apple-mobile-fonts.css';
 
@@ -18,6 +19,8 @@ interface Props {
   transparentHeader?: boolean;
   mobileTransparentHeader?: boolean;
   headerCtaHref?: string;
+  /** Dati strutturati della pagina (WebPage + briciole di pane). false per le pagine che li generano da sole. */
+  schema?: PageSchema | false;
 }
 
 const {
@@ -27,11 +30,16 @@ const {
   transparentHeader = false,
   mobileTransparentHeader = false,
   headerCtaHref = '/richiesta/',
+  schema = {},
 } = Astro.props;
 
 const canonical = new URL(canonicalPath, Astro.site || site.source).toString();
 const isHome = canonicalPath === '/';
 const isConfirmationPage = canonicalPath === '/thank-you-page/' || canonicalPath === '/grazie/';
+const pageStructuredData =
+  schema && !isHome && !isConfirmationPage && canonicalPath !== '/404'
+    ? buildPageStructuredData({ path: canonicalPath, title, description, schema })
+    : '';
 const socialImage = isHome
   ? { ...homeHeroImage, type: 'image/jpeg' }
   : {
@@ -90,6 +98,7 @@ const showSectionReveal = !sectionRevealExcludedPaths.has(canonicalPath);
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialPreviewImageUrl} />
     <meta name="twitter:image:alt" content={socialImage.alt} />
+    {pageStructuredData && <script type="application/ld+json" set:html={pageStructuredData}></script>}
   </head>
   <body class:list={[canonicalPath === '/' && 'is-home-page']}>
     <Header transparent={transparentHeader} mobileTransparent={mobileTransparentHeader} ctaHref={headerCtaHref} />

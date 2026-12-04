@@ -7,6 +7,7 @@ import { getOfficePage } from '../data/officePages';
 import { site } from '../data/site';
 import { treatmentMarketingPages } from '../data/treatmentMarketing';
 import { seoTitle } from '../utils/seoTitle';
+import { articleNode, serviceNode, type PageSchema } from '../utils/structuredData';
 
 export function getStaticPaths() {
   return publishedPages
@@ -49,6 +50,16 @@ const seoOverrides: Record<string, { title?: string; description: string }> = {
   '/parodontologia/': { description: clinicalCaseDescription('parodontologia') },
   '/implantologia/': { description: clinicalCaseDescription('implantologia') },
   '/conservativa/': { description: clinicalCaseDescription('conservativa') },
+  '/estrazione-dente-del-giudizio/': {
+    title: seoTitle('Estrazione del dente del giudizio: quando è indicata', site.name),
+    description:
+      'Perché i denti del giudizio fanno male, quando è indicata l’estrazione e come si svolge l’intervento. Studio Federzoni Granata, Modena e Reggio Emilia.',
+  },
+  '/studio-dentistico-cosa-osservare-per-scegliere-quello-giusto/': {
+    title: seoTitle('Come scegliere lo studio dentistico giusto', site.name),
+    description:
+      'Come scegliere lo studio dentistico giusto: titoli, recensioni, competenze, posizione, ambiente, dialogo con il paziente e modalità di pagamento.',
+  },
   '/casi-clinici/': {
     title: seoTitle('Casi clinici', site.name),
     description:
@@ -81,6 +92,23 @@ const layoutTitle = treatmentMarketing
 const layoutDescription =
   treatmentMarketing?.description || officePage?.seoDescription || seoOverride?.description || page.description;
 const layoutOgImage = treatmentMarketing?.ogImage || page.ogImage || site.heroImage;
+// Dati strutturati: le pagine sede hanno già il proprio grafo (Dentist + briciole di pane).
+const pageSchema: PageSchema | false = officePage
+  ? false
+  : page.kind === 'treatment'
+    ? {
+        type: 'MedicalWebPage',
+        name: page.navTitle,
+        crumbs: [{ name: 'Trattamenti', path: '/trattamenti/' }],
+        extra: [serviceNode(page.path, page.navTitle, layoutDescription)],
+      }
+    : page.kind === 'clinical'
+      ? { type: 'CollectionPage', name: page.navTitle.replace(/\s*\(.*\)$/, ''), crumbs: [{ name: 'Casi clinici', path: '/casi-clinici/' }] }
+      : page.kind === 'article'
+        ? { extra: [articleNode(page.path, page.title, layoutDescription, layoutOgImage)] }
+        : page.kind === 'video'
+          ? { type: 'CollectionPage', name: page.navTitle }
+          : { name: page.navTitle };
 const headerCtaHref = treatmentMarketing
   ? `/richiesta/?trattamento=${encodeURIComponent(treatmentMarketing.requestLabel)}`
   : officePage
@@ -96,6 +124,7 @@ const headerCtaHref = treatmentMarketing
   transparentHeader={transparentHeader}
   mobileTransparentHeader={mobileTransparentHeader}
   headerCtaHref={headerCtaHref}
+  schema={pageSchema}
 >
   {treatmentMarketing ? <TreatmentMarketingPage config={treatmentMarketing} /> : <ContentPage page={page} />}
 </BaseLayout>

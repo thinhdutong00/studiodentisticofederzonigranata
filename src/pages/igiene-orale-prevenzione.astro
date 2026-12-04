@@ -1,10 +1,12 @@
 ---
+import { seoTitle } from '../utils/seoTitle';
+import { serviceNode } from '../utils/structuredData';
 import BaseLayout from '../components/BaseLayout.astro';
 import TreatmentMarketingPage from '../components/TreatmentMarketingPage.astro';
 import { site } from '../data/site';
 import type { TreatmentMarketingConfig, TreatmentPathwayIconName } from '../data/treatmentMarketing';
 
-const title = `Igiene orale e prevenzione | ${site.name}`;
+const title = seoTitle('Igiene orale e prevenzione', site.name);
 const description =
   'Percorsi di igiene orale professionale e prevenzione per mantenere denti e gengive in salute nello Studio Dentistico Federzoni Granata.';
 
@@ -110,6 +112,12 @@ const requestHref = `/richiesta/?trattamento=${encodeURIComponent(config.request
   canonicalPath="/igiene-orale-prevenzione/"
   transparentHeader
   headerCtaHref={requestHref}
+  schema={{
+    type: 'MedicalWebPage',
+    name: 'Igiene orale e prevenzione',
+    crumbs: [{ name: 'Trattamenti', path: '/trattamenti/' }],
+    extra: [serviceNode('/igiene-orale-prevenzione/', 'Igiene orale e prevenzione', description)],
+  }}
 >
   <TreatmentMarketingPage config={config} />
 </BaseLayout>

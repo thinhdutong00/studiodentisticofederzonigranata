@@ -54,7 +54,7 @@ export const guides = [
     title: 'Allineatori trasparenti: da cosa dipende il costo',
     seoTitle: 'Costo degli allineatori trasparenti: da cosa dipende',
     description:
-      'Quali voci compongono il preventivo di un trattamento con allineatori trasparenti e quali fattori lo fanno variare. Guida dello studio Federzoni Granata, Modena e Reggio Emilia.',
+      'Quali voci compongono il preventivo degli allineatori trasparenti e quali fattori lo fanno variare. Guida dello studio di Modena e Reggio Emilia.',
     summary: 'Le voci del preventivo e i fattori che lo fanno variare, prima della visita ortodontica.',
     kicker: 'Ortodonzia',
     lead: 'Il costo di un trattamento con allineatori non è una tariffa fissa: dipende da quanto e come devono muoversi i denti. Qui trovi le voci che lo compongono e le domande utili da fare prima di decidere.',
@@ -152,9 +152,9 @@ export const guides = [
     published: true,
     updated,
     title: 'Prima visita dal dentista e dall’ortodontista: a che età',
-    seoTitle: 'Bambini: a che età la prima visita dal dentista e dall’ortodontista',
+    seoTitle: 'Prima visita dal dentista e dall’ortodontista: a che età',
     description:
-      'Quando portare un bambino alla prima visita odontoiatrica e a che età ha senso una valutazione ortodontica. Indicazioni basate sulle raccomandazioni del Ministero della Salute.',
+      'Quando portare un bambino alla prima visita dal dentista e a che età serve una valutazione ortodontica, secondo le indicazioni del Ministero della Salute.',
     summary: 'Le età indicate dalle raccomandazioni e i segnali per cui non conviene aspettare.',
     kicker: 'Bambini e ragazzi',
     lead: 'Già intorno al primo compleanno puoi portare il bambino dal dentista per un controllo dei primi denti e per chiedere come pulirli. Il controllo ortodontico riguarda invece lo sviluppo dei denti e delle ossa mascellari: è consigliato entro i 7 anni, prima se emergono difficoltà.',
@@ -235,9 +235,9 @@ export const guides = [
     published: true,
     updated,
     title: 'Impianto dentale: che cosa comprende il preventivo',
-    seoTitle: 'Impianto dentale: cosa comprende il preventivo e da cosa dipende il costo',
+    seoTitle: 'Impianto dentale: cosa comprende il preventivo',
     description:
-      'Le voci di un preventivo per impianto dentale, i fattori che lo modificano e le domande da fare prima di accettarlo. Guida dello studio Federzoni Granata, Modena e Reggio Emilia.',
+      'Le voci del preventivo per un impianto dentale, i fattori che cambiano il costo e le domande da fare prima di accettarlo. Studio a Modena e Reggio Emilia.',
     summary: 'Che cosa c’è dentro un preventivo implantare e come leggerlo senza sorprese.',
     kicker: 'Implantologia',
     lead: 'Quello che comunemente si chiama “impianto” è fatto di più parti e di più fasi. Un preventivo completo le elenca tutte: sapere quali sono ti permette di confrontare proposte diverse e capire che cosa stai pagando.',
@@ -343,7 +343,7 @@ export const guides = [
     title: 'Denti mancanti: ponte, impianto o protesi mobile',
     seoTitle: 'Denti mancanti: ponte, impianto o protesi mobile a confronto',
     description:
-      'Le soluzioni per sostituire uno o più denti mancanti, con vantaggi e limiti di ciascuna. Confronto tra ponte, impianto e protesi rimovibile dello studio Federzoni Granata.',
+      'Come sostituire uno o più denti mancanti: vantaggi e limiti di ponte, impianto e protesi rimovibile a confronto. Studio Federzoni Granata.',
     summary: 'Tre soluzioni a confronto, con vantaggi e limiti, per capire quali domande portare in visita.',
     kicker: 'Protesi e implantologia',
     lead: 'Per sostituire un dente mancante esistono tre strade: un ponte sui denti vicini, un impianto, una protesi rimovibile. Nessuna è la migliore in assoluto: ciascuna ha indicazioni e limiti, e la scelta dipende da ciò che c’è in bocca oggi.',
@@ -433,7 +433,7 @@ export const guides = [
     title: 'Gengive che sanguinano: quando farle controllare',
     seoTitle: 'Gengive che sanguinano: cause e quando farle controllare',
     description:
-      'Perché le gengive sanguinano, che differenza c’è tra gengivite e parodontite e quando è utile una visita parodontale. Guida dello studio Federzoni Granata, Modena e Reggio Emilia.',
+      'Perché le gengive sanguinano, che differenza c’è tra gengivite e parodontite e quando serve una visita parodontale. Studio a Modena e Reggio Emilia.',
     summary: 'Che cosa indica il sanguinamento, come si distingue una gengivite da una parodontite e come si fa la diagnosi.',
     kicker: 'Parodontologia',
     lead: 'Se le gengive sanguinano spesso quando usi spazzolino o filo, parlane con il dentista. Una causa frequente è la gengivite da placca. Per capire se sono coinvolti anche i tessuti che sostengono i denti occorre esaminare le gengive.',
@@ -526,9 +526,9 @@ export const guides = [
     published: true,
     updated,
     title: 'Mandibola che fa rumore o fa male: quando serve una visita gnatologica',
-    seoTitle: 'Click e dolore alla mandibola, bruxismo: quando serve una visita gnatologica',
+    seoTitle: 'Click alla mandibola e bruxismo: quando serve una visita',
     description:
-      'Rumori, dolore o blocchi della mandibola e bruxismo: quali segnali meritano una valutazione gnatologica e come si svolge la visita. Studio Federzoni Granata, Modena e Reggio Emilia.',
+      'Rumori, dolore o blocchi della mandibola e bruxismo: i segnali da far valutare e come si svolge la visita gnatologica. Studio a Modena e Reggio Emilia.',
     summary: 'Quali disturbi meritano una valutazione, quali no, e che cosa aspettarsi dalla visita gnatologica.',
     kicker: 'Gnatologia',
     lead: 'Un rumore dell’articolazione senza dolore è frequente e di solito non richiede cure. Ha senso una valutazione gnatologica quando compaiono dolore, limitazione nell’aprire la bocca o blocchi. Le cure iniziali sono, nella grande maggioranza dei casi, conservative e reversibili.',
@@ -623,7 +623,7 @@ export const guides = [
     title: 'Dente rotto o caduto per un trauma: cosa fare subito',
     seoTitle: 'Dente rotto o caduto dopo un trauma: cosa fare subito',
     description:
-      'Primo soccorso dopo un trauma dentale: come conservare un dente o un frammento, quando non reimpiantare e quando andare al Pronto Soccorso. Dalle linee guida del Ministero della Salute.',
+      'Dente rotto o caduto dopo un trauma: come conservarlo, quando non reimpiantarlo e quando andare al Pronto Soccorso, secondo il Ministero della Salute.',
     summary: 'I primi gesti dopo una caduta o un colpo, secondo le linee guida del Ministero della Salute.',
     kicker: 'Urgenze',
     lead: 'Se un dente permanente è uscito per intero, cerca assistenza odontoiatrica immediata. Prendilo dalla corona, la parte bianca che spunta dalla gengiva. Se non puoi riposizionarlo subito in sicurezza, immergilo nel latte o nella soluzione fisiologica. Un dente da latte non va mai rimesso al suo posto. Se la persona perde conoscenza, ha convulsioni o respira male, chiama il 112.',
@@ -722,7 +722,7 @@ export const guides = [
     title: 'Vorrei sistemare i denti: da dove si comincia',
     seoTitle: 'Sistemare i denti: da dove si comincia e in che ordine',
     description:
-      'Più problemi insieme e non sai da dove partire? L’ordine con cui si costruisce un piano di cura e che cosa aspettarsi dalla prima visita. Studio Federzoni Granata, Modena e Reggio Emilia.',
+      'Più problemi insieme e non sai da dove partire? L’ordine di un piano di cura e cosa aspettarti dalla prima visita. Studio a Modena e Reggio Emilia.',
     summary: 'L’ordine con cui si affrontano più problemi insieme e che cosa decide la prima visita.',
     kicker: 'Prima della visita',
     lead: 'Quando i problemi sono più di uno, il punto di partenza non è il trattamento che si vede di più ma quello che rende stabili tutti gli altri. Di solito si procede così: prima ciò che fa male o è infetto, poi gengive e carie, poi denti mancanti, allineamento ed estetica.',
@@ -810,7 +810,7 @@ export const guides = [
     title: 'Preventivo del dentista: come leggerlo e confrontarlo',
     seoTitle: 'Preventivo del dentista: come leggerlo e confrontarlo',
     description:
-      'Che cosa deve contenere un preventivo odontoiatrico, perché due studi propongono cifre diverse e quali domande fare prima di accettare. Guida dello studio Federzoni Granata.',
+      'Cosa deve contenere un preventivo odontoiatrico, perché due studi propongono cifre diverse e quali domande fare prima di accettare.',
     summary: 'Che cosa deve contenere, perché le cifre cambiano da uno studio all’altro e quali domande fare.',
     kicker: 'Prima della visita',
     lead: 'Un preventivo si capisce solo insieme al piano di cura che descrive. Due cifre diverse spesso corrispondono a due lavori diversi: per confrontarle bisogna guardare che cosa è compreso, con quali materiali e con quali controlli.',
@@ -915,9 +915,9 @@ export const guides = [
     published: true,
     updated,
     title: 'Pulizia dei denti e pulizia profonda delle gengive: le differenze',
-    seoTitle: 'Pulizia dei denti o pulizia profonda delle gengive: differenze',
+    seoTitle: 'Pulizia dei denti o pulizia profonda delle gengive',
     description:
-      'Che cosa comprende una seduta di igiene professionale, quando serve una pulizia sotto gengiva e ogni quanto farla. Guida dello studio Federzoni Granata, Modena e Reggio Emilia.',
+      'Cosa comprende una seduta di igiene professionale, quando serve una pulizia sotto gengiva e ogni quanto farla. Studio a Modena e Reggio Emilia.',
     summary: 'Igiene professionale e terapia parodontale non sono la stessa seduta: che cosa cambia e quando serve l’una o l’altra.',
     kicker: 'Igiene e prevenzione',
     lead: 'La seduta di igiene rimuove depositi che è difficile eliminare a casa. Quando c’è una parodontite, può servire anche una pulizia delle superfici delle radici sotto il margine gengivale. Il dentista valuta denti, gengive e profondità delle tasche prima di indicare il trattamento.',
@@ -1013,7 +1013,7 @@ export const guides = [
     title: 'Faccette in composito o in ceramica: che cosa cambia',
     seoTitle: 'Faccette in composito o in ceramica: differenze e limiti',
     description:
-      'Differenze tra faccette in composito e in ceramica: come si realizzano, manutenzione, limiti e casi in cui conviene un’altra soluzione. Guida dello studio Federzoni Granata.',
+      'Faccette in composito o in ceramica: come si realizzano, manutenzione, limiti e casi in cui conviene un’altra soluzione. Studio Federzoni Granata.',
     summary: 'Come si realizzano, che manutenzione richiedono e quando una faccetta non è la soluzione adatta.',
     kicker: 'Estetica del sorriso',
     lead: 'Le faccette in composito si modellano direttamente sul dente, di solito in una seduta. Quelle in ceramica vengono realizzate in laboratorio e applicate in un secondo momento. La scelta dipende da che cosa si vuole correggere, da quanto smalto è presente e da come chiudono i denti.',
@@ -1113,7 +1113,7 @@ export const guides = [
     title: 'Devitalizzare o togliere il dente: come si decide',
     seoTitle: 'Devitalizzare o togliere un dente: come si decide',
     description:
-      'Quando un dente si può salvare con la devitalizzazione e quando si valuta l’estrazione, che cosa aspettarsi dalla cura e perché un dente devitalizzato può fare male. Studio Federzoni Granata.',
+      'Quando un dente si salva con la devitalizzazione e quando si valuta l’estrazione, cosa aspettarsi dalla cura e perché può ancora fare male.',
     summary: 'Quando un dente si può salvare, che cosa comporta la cura e perché un dente già devitalizzato può dare fastidio.',
     kicker: 'Endodonzia',
     lead: 'Quando la polpa è compromessa, una cura canalare può permettere di conservare il dente. Prima di scegliere tra cura ed estrazione, il dentista valuta la polpa, le radici, il sostegno osseo e se resta abbastanza struttura per ricostruirlo. L’intensità del dolore da sola non risponde a queste domande.',
@@ -1296,7 +1296,7 @@ export const guides = [
     title: 'Bite: a che cosa serve e quando è indicato',
     seoTitle: 'Bite per i denti: a cosa serve e quando è indicato',
     description:
-      'A che cosa serve il bite, che differenza c’è tra quello su misura e quelli pronti all’uso e che cosa non può fare. Guida dello studio Federzoni Granata, Modena e Reggio Emilia.',
+      'A cosa serve il bite, che differenza c’è tra quello su misura e quelli pronti all’uso e cosa non può fare. Studio a Modena e Reggio Emilia.',
     summary: 'Che cosa fa un bite, che cosa non fa e perché quello su misura va controllato nel tempo.',
     kicker: 'Gnatologia',
     lead: 'Il bite è una placca rimovibile che si porta sui denti, di solito di notte. Può proteggere i denti dall’usura da bruxismo. Il beneficio sul dolore mandibolare è meno certo. Non elimina la causa del serramento e va usato su indicazione, perché un dispositivo non adatto può peggiorare i disturbi.',
@@ -1383,7 +1383,7 @@ export const guides = [
     title: 'Apparecchio per non russare: quando può aiutare',
     seoTitle: 'Apparecchio dentale per non russare: quando può aiutare',
     description:
-      'Come funziona il dispositivo orale per russamento e apnee notturne, per chi può essere indicato e perché serve prima una valutazione medica del sonno. Studio Federzoni Granata.',
+      'Come funziona il dispositivo orale per russamento e apnee notturne, per chi è indicato e perché serve prima una valutazione medica del sonno.',
     summary: 'Come funziona il dispositivo orale, per chi può essere indicato e che ruolo ha il medico del sonno.',
     kicker: 'Russamento e apnee notturne',
     lead: 'Negli adulti, un dispositivo di avanzamento mandibolare tiene la mandibola leggermente in avanti durante il sonno per favorire il passaggio dell’aria. Può essere indicato per il russamento e, su indicazione medica, per alcune forme di apnea ostruttiva. Prima va chiarito se dietro il russamento ci sono apnee: è una diagnosi che spetta al medico.',

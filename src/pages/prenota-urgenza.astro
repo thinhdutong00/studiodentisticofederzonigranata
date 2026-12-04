@@ -7,7 +7,7 @@ import '../styles/booking-questionnaire.css';
 
 const title = `Prenota urgenza - ${site.name}`;
 const description =
-  'Modulo dedicato alle urgenze dentali dello Studio Dentistico Federzoni Granata.';
+  'Urgenza dentale a Modena o Reggio Emilia? Descrivi il problema, scegli la sede e lascia i tuoi recapiti: lo Studio Federzoni Granata ti ricontatta.';
 
 const emergencyTypes = [
   'Dolore forte o pulsante',
@@ -21,10 +21,10 @@ const emergencyTypes = [
 
 const symptomOptions = [
   'Dolore da meno di 24 ore',
-  'Dolore da piu giorni',
+  'Dolore da più giorni',
   'Gonfiore visibile',
   'Febbre o malessere',
-  'Difficolta a masticare',
+  'Difficoltà a masticare',
   'Sanguinamento o trauma recente',
   'Altro',
 ];
@@ -34,7 +34,7 @@ const availabilityOptions = [
   'Oggi appena possibile',
   'Entro 24 ore',
   'Domani',
-  'Prima disponibilita in settimana',
+  'Prima disponibilità in settimana',
 ];
 
 const emergencyConfigJson = JSON.stringify({
@@ -87,7 +87,7 @@ const emergencyConfigJson = JSON.stringify({
         <fieldset class="urgent-step" data-step="1" data-step-key="symptom" data-step-label="Descrivi i sintomi" hidden>
           <legend>
             <span class="urgent-kicker">Sintomi</span>
-            <strong>Quanto e urgente il problema?</strong>
+            <strong>Quanto è urgente il problema?</strong>
           </legend>
 
           <div class="urgent-options">
@@ -165,7 +165,7 @@ const emergencyConfigJson = JSON.stringify({
             </div>
 
             <div>
-              <h2>Disponibilita</h2>
+              <h2>Disponibilità</h2>
               <div class="urgent-options urgent-options-compact">
                 {availabilityOptions.map((option) => (
                   <button class="urgent-choice" type="button" data-choice="availability" data-value={option}>

@@ -31,7 +31,7 @@ const bookingHref = direct ? '#richiedi-visita' : undefined;
 const canonicalPath = landingRoutes.parodontologia[direct ? 'direct' : 'standard'];
 const canonical = new URL(canonicalPath, site.source).toString();
 const isIndexable = !direct && import.meta.env.PROD && process.env.VERCEL_ENV !== 'preview';
-const title = 'Visita parodontale a Modena e Reggio Emilia | Federzoni Granata';
+const title = 'Parodontologia a Modena e Reggio Emilia | Federzoni Granata';
 const description =
   'Gengive che sanguinano, recessioni o denti mobili? Scopri il percorso di valutazione, terapia e mantenimento parodontale a Modena e Reggio Emilia.';
 const heroImage = periodontalLandingAssets.hero;
@@ -73,7 +73,7 @@ const officeSeoDetails = {
   },
 } as const;
 
-const organizationId = new URL('/#organization', canonical).toString();
+const organizationId = new URL('/#organizzazione', canonical).toString();
 const serviceId = `${canonical}#service`;
 const structuredData = {
   '@context': 'https://schema.org',
