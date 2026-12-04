@@ -13,7 +13,7 @@ Ramo `sedi-modena-reggio-emilia`, unito a `main` e online dal 04/12/2026. Obiett
 
 ## Schede Google
 
-Link, coordinate, valutazione, numero di recensioni e le tre recensioni di ogni pagina vengono dalla scheda Google di quella sede, letta il 04/12/2026 (`google` e `reviews` in `officePages.ts`). Valutazione e numero di recensioni sono mostrati con il mese di lettura (`checkedOn`): vanno riletti e aggiornati insieme. La valutazione non è marcata nei dati strutturati. La mappa incorporata usa l'indirizzo, perché con il nome dell'attività il segnaposto non compariva.
+Link, coordinate, valutazione, numero di recensioni e le tre recensioni di ogni pagina vengono dalla scheda Google di quella sede, letta il 04/12/2026 (`google` e `reviews` in `officePages.ts`). Valutazione e numero di recensioni sono mostrati senza data; il mese di lettura resta solo nei dati (`checkedOn`): vanno riletti e aggiornati insieme. La valutazione non è marcata nei dati strutturati. La mappa incorporata usa l'indirizzo, perché con il nome dell'attività il segnaposto non compariva.
 
 ## Tasto fisso da cellulare
 

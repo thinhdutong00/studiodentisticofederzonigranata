@@ -104,7 +104,9 @@ test('ogni sede usa la propria scheda Google e tre recensioni di quella scheda',
     assert.ok(officeData.includes(`latitude: ${latitude},`) && officeData.includes(`longitude: ${longitude},`));
   }
   assert.equal(officeData.split('        author: ').length - 1, 6);
-  assert.ok(officePage.includes('{googleReviewsLabel}') && officePage.includes('office.google.checkedOn'));
+  assert.ok(officePage.includes('{googleReviewsLabel}'));
+  assert.ok(!officePage.includes('checkedOn'), 'il mese di lettura resta nei dati, non nella pagina');
+  assert.ok(officeData.includes("checkedOn: 'dicembre 2026'"));
 });
 
 test('da cellulare la pagina sede ha il tasto fisso che porta al modulo', () => {

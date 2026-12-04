@@ -25,7 +25,7 @@ const requestHref = `/richiesta/?sede=${encodeURIComponent(office.city)}`;
 const [emailUser, emailDomain] = office.email.split('@');
 
 const reviews = office.reviews;
-const googleReviewsLabel = `${office.google.rating} su 5 con ${office.google.reviewCount} recensioni sulla scheda Google dello studio di ${office.city} (${office.google.checkedOn}).`;
+const googleReviewsLabel = `${office.google.rating} su 5 con ${office.google.reviewCount} recensioni sulla scheda Google dello studio di ${office.city}.`;
 
 const bookingSteps = [
   {
