@@ -144,6 +144,7 @@ const clientCode = `(() => {
   const attribution = (() => { ${moduleCode(attributionModule)}; return { getBookingAttribution }; })();
   const submit = (() => {
     const { rememberConfirmedLead } = ads;
+    const rememberAnalyticsLead = () => {};
     const { clearBookingSummary, rememberConfirmedBookingSummary } = summary;
     const { getBookingAttribution } = attribution;
     ${moduleCode(stripTypeScriptTypes(submitModule))};

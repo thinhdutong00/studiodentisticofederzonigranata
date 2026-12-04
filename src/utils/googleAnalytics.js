@@ -5,8 +5,10 @@ export const GA_CONSENT_KEY = 'fg-ga-consent-v1';
 export const GA_CONSENT_EVENT = 'fg-ga-preference';
 const LIFETIME = 180 * 24 * 60 * 60 * 1000;
 const HOSTS = new Set(['studiodentisticofederzonigranata.it', 'www.studiodentisticofederzonigranata.it']);
-const CAMPAIGN_PARAMS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_id', 'utm_term', 'utm_content', 'gad_source', 'gad_campaignid'];
-const CLICK_IDS = ['gclid', 'gbraid', 'wbraid'];
+const LEAD_KEY = 'fg-ga-lead-v1';
+const LEAD_TTL = 30 * 60 * 1000;
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+const THANK_YOU_PATHS = new Set(['/thank-you-page', '/thank-you-page/']);
 const initialized = new WeakSet();
 
 export function isAnalyticsHost(browser = window) {
@@ -29,26 +31,37 @@ export function saveAnalyticsConsent(statistics, browser = window, doc = documen
       version: 1, statistics: statistics === true, expiresAt: now + LIFETIME,
     }));
   } catch { /* A choice still applies to this page when storage is blocked. */ }
+  // The Google Ads module reads this before it queues `js`: the first page view is sent with the
+  // consent state of that moment, so the statistics choice must be visible before the tag starts.
+  doc.documentElement.dataset.statisticsPreference = statistics === true ? 'accept' : 'reject';
   doc.dispatchEvent(new browser.CustomEvent(GA_CONSENT_EVENT, { detail: { statistics: statistics === true } }));
 }
 
-// Form pre-selections (?trattamento=, ?motivo=, ?sede=) and any other query value never reach
-// Analytics: only campaign parameters survive. Ad click identifiers pass only with the separate
-// advertising consent; without it the visit is still labelled as paid search, with no identifier.
-export function measurementUrl(href, adsGranted = false) {
-  let url;
-  try { url = new URL(href); } catch { return ''; }
-  if (url.protocol !== 'https:' && url.protocol !== 'http:') return '';
-  const kept = new URLSearchParams();
-  for (const name of CAMPAIGN_PARAMS) {
-    const value = url.searchParams.get(name);
-    if (value) kept.set(name, value.slice(0, 150));
-  }
-  const clickId = CLICK_IDS.find(name => url.searchParams.get(name));
-  if (clickId && adsGranted) kept.set(clickId, url.searchParams.get(clickId).slice(0, 300));
-  else if (clickId && !kept.has('utm_source')) { kept.set('utm_source', 'google'); kept.set('utm_medium', 'cpc'); }
-  const query = kept.toString();
-  return url.origin + url.pathname + (query ? '?' + query : '');
+// The page address is never rewritten here: a global gtag('set') would also change what the Google Ads
+// tag receives, and the automatic page view ignores anything set after `js`. The form pre-selections
+// (?trattamento=, ?motivo=, ?sede=) and the ad click identifiers are removed by Analytics itself, before
+// sending, with the stream setting "Oscurare i dati" (see docs/google-analytics.md).
+
+// Called only after /api/booking has acknowledged this exact request. Nothing typed in the form is kept:
+// only the kind of form and the page it was sent from, to count the request once on the thank-you page.
+export function rememberAnalyticsLead({ requestId, kind, source }, browser = window, now = Date.now()) {
+  try { browser.sessionStorage.removeItem(LEAD_KEY); } catch { /* Storage may be disabled. */ }
+  if (!isAnalyticsHost(browser) || readAnalyticsConsent(browser, now) !== true || !UUID.test(requestId || '')) return;
+  const formKind = typeof kind === 'string' && /^[a-z-]{1,40}$/.test(kind) ? kind : 'altro';
+  const pageOrigin = typeof source === 'string' && /^\/(?:[a-z0-9-]+\/)*[a-z0-9-]*$/.test(source) ? source : '';
+  try {
+    browser.sessionStorage.setItem(LEAD_KEY, JSON.stringify({ formKind, pageOrigin, createdAt: now }));
+  } catch { /* Measurement failure must never prevent an accepted request's confirmation. */ }
+}
+
+function consumeAnalyticsLead(browser, now = Date.now()) {
+  try {
+    const receipt = JSON.parse(browser.sessionStorage.getItem(LEAD_KEY) || 'null');
+    // Consume before sending: reload, back or a new consent event cannot count it twice.
+    browser.sessionStorage.removeItem(LEAD_KEY);
+    if (!receipt || !Number.isFinite(receipt.createdAt) || receipt.createdAt > now || now - receipt.createdAt > LEAD_TTL) return null;
+    return receipt;
+  } catch { return null; }
 }
 
 function contactClick(target) {
@@ -65,7 +78,6 @@ export function initGoogleAnalytics(browser = window, doc = document) {
   initialized.add(doc);
   let configured = false, active = false, status = 'loading';
   const state = status => { doc.documentElement.dataset.analyticsStatus = status; };
-  const adsGranted = () => doc.documentElement.dataset.cookiePreference === 'accept';
   function gtag() { browser.dataLayer.push(arguments); }
   function ensureQueue() {
     browser.dataLayer = browser.dataLayer || [];
@@ -84,15 +96,17 @@ export function initGoogleAnalytics(browser = window, doc = document) {
       }
     }
   }
-  // gtag.js ignores page_location inside config: the cleaned address is set globally, before config.
-  function setLocation() {
-    const referrer = measurementUrl(doc.referrer || '');
-    browser.gtag('set', {
-      page_location: measurementUrl(browser.location.href, adsGranted()),
-      ...(referrer ? { page_referrer: referrer } : {}),
+  // A sent request is counted once, on the thank-you page, and only towards Analytics.
+  function sendLead() {
+    if (!active || !THANK_YOU_PATHS.has(browser.location.pathname)) return;
+    const lead = consumeAnalyticsLead(browser);
+    if (!lead) return;
+    browser.gtag('event', 'generate_lead', {
+      send_to: GA_MEASUREMENT_ID, form_kind: lead.formKind, page_origin: lead.pageOrigin,
     });
   }
   function apply(granted) {
+    if (granted === true || granted === false) doc.documentElement.dataset.statisticsPreference = granted ? 'accept' : 'reject';
     if (granted !== true) {
       active = false;
       browser['ga-disable-' + GA_MEASUREMENT_ID] = true;
@@ -107,10 +121,9 @@ export function initGoogleAnalytics(browser = window, doc = document) {
     browser['ga-disable-' + GA_MEASUREMENT_ID] = false;
     browser.gtag('consent', 'update', { analytics_storage: 'granted' });
     active = true;
-    if (configured) { state(status); return; }
+    if (configured) { state(status); sendLead(); return; }
     configured = true;
     if (!Array.from(browser.dataLayer).some(entry => entry[0] === 'js')) browser.gtag('js', new Date());
-    setLocation();
     // No user identifiers, form values, or advertising signals are sent by this integration.
     browser.gtag('config', GA_MEASUREMENT_ID, {
       allow_google_signals: false,
@@ -123,17 +136,16 @@ export function initGoogleAnalytics(browser = window, doc = document) {
     script.addEventListener('error', () => { status = 'blocked'; if (active) state(status); });
     state(status);
     doc.head.append(script);
+    sendLead();
   }
   // Calls and WhatsApp chats start outside the site: count the click, never the conversation.
   doc.addEventListener('click', event => {
     if (!active) return;
     const click = contactClick(event.target);
     if (!click) return;
-    browser.gtag('event', click.name, { link_url: click.link_url });
+    // send_to keeps these clicks out of the Google Ads tag when both tags are active.
+    browser.gtag('event', click.name, { send_to: GA_MEASUREMENT_ID, link_url: click.link_url });
   });
-  // A later advertising choice decides whether the ad click identifier may be included; the
-  // capture phase runs this before the advertising module reacts to the same choice.
-  doc.addEventListener('fg-cookie-preference', () => { if (active) setLocation(); }, true);
   doc.addEventListener(GA_CONSENT_EVENT, event => apply(event.detail?.statistics === true));
   browser.addEventListener('storage', event => {
     if (event.key === GA_CONSENT_KEY || event.key === null) apply(readAnalyticsConsent(browser));

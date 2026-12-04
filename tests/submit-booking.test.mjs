@@ -9,6 +9,7 @@ const source = await readFile(new URL('../src/utils/submitBooking.ts', import.me
 const script = stripTypeScriptTypes(source)
   .replace(/^import .* from '\.\/attribution';\n/m, '')
   .replace(/^import .* from '\.\/googleAds';\n/m, '')
+  .replace(/^import .* from '\.\/googleAnalytics';\n/m, '')
   .replace(/^import .* from '\.\/bookingSummary';\n/m, '')
   .replace(/^export /gm, '');
 
@@ -16,6 +17,7 @@ function fixture(response) {
   const redirects = [];
   const requests = [];
   const receipts = [];
+  const analyticsLeads = [];
   const attributes = new Map();
   const button = { innerHTML: 'Invia la richiesta', textContent: 'Invia la richiesta', disabled: false };
   const form = {
@@ -34,6 +36,7 @@ function fixture(response) {
     FormData: class { constructor(form) { this.fields = form.fields; } entries() { return this.fields.entries(); } },
     getBookingAttribution: () => ({ attributionLandingPage: '/visita-ortodonzia/' }),
     rememberConfirmedLead: receipt => receipts.push(receipt),
+    rememberAnalyticsLead: lead => analyticsLeads.push(lead),
     clearBookingSummary: () => {}, rememberConfirmedBookingSummary: () => {},
     window: { location: { pathname: '/visita-ortodonzia/', assign: path => redirects.push(path) } },
     fetch: async (url, options) => {
@@ -42,7 +45,7 @@ function fixture(response) {
       return response(body);
     },
   });
-  return { submitBooking, form, redirects, requests, receipts, attributes, button };
+  return { submitBooking, form, redirects, requests, receipts, analyticsLeads, attributes, button };
 }
 
 test('successful orthodontic quiz redirects to the shared thank-you page after confirmation', async () => {
@@ -59,6 +62,9 @@ test('successful orthodontic quiz redirects to the shared thank-you page after c
   assert.deepEqual(JSON.parse(JSON.stringify(f.receipts)), [{
     requestId: f.requests[0].body.requestId, kind: 'orthodontic-quiz', source: '/visita-ortodonzia/',
   }]);
+  assert.deepEqual(JSON.parse(JSON.stringify(f.analyticsLeads)), [{
+    requestId: f.requests[0].body.requestId, kind: 'orthodontic-quiz', source: '/visita-ortodonzia/',
+  }], 'Analytics receives only the request id, the kind of form and the page: no form fields');
 });
 
 for (const [label, response] of [
@@ -75,5 +81,6 @@ for (const [label, response] of [
     assert.equal(f.button.disabled, false);
     assert.equal(f.form.fields.get('ageRange'), '30–44 anni');
     assert.equal(f.receipts.length, 0);
+    assert.equal(f.analyticsLeads.length, 0);
   });
 }
