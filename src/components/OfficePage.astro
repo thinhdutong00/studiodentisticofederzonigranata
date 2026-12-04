@@ -36,8 +36,8 @@ const formatAuthor = (name: string) =>
 
 const bookingSteps = [
   {
-    title: 'Scrivi o chiama',
-    text: `Compila il modulo oppure chiama il ${office.phoneDisplay} negli orari di apertura.`,
+    title: 'Compila il modulo',
+    text: 'Bastano nome, cognome, telefono ed email. Il motivo della richiesta è facoltativo.',
   },
   {
     title: 'Ti ricontatta la segreteria',
@@ -239,7 +239,6 @@ const bookingSteps = [
         ))}
       </ol>
       <div class="office-contact-actions">
-        <a class="office-cta office-cta-secondary" href={office.phoneHref}>Chiama {office.phoneDisplay}</a>
         <a class="office-text-link office-text-link-light" href={requestHref}>
           Vuoi indicare trattamento, giorni e orari? Usa la richiesta guidata <span aria-hidden="true">↗</span>
         </a>
@@ -823,6 +822,38 @@ const bookingSteps = [
     font-weight: 500;
     letter-spacing: var(--office-letter-spacing);
     line-height: 1.12;
+  }
+
+  .office-contact-section :global(.contact-form label) {
+    color: var(--brand-primary-dark);
+    font-weight: 500;
+    letter-spacing: var(--office-letter-spacing);
+  }
+
+  .office-contact-section :global(.contact-form .form-grid label) {
+    font-size: 1rem;
+    line-height: 1.3;
+  }
+
+  .office-contact-section :global(.contact-form input),
+  .office-contact-section :global(.contact-form textarea) {
+    color: var(--text-dark, #1d1d1d);
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: var(--office-letter-spacing);
+    line-height: 1.4;
+  }
+
+  .office-contact-section :global(.contact-form input::placeholder),
+  .office-contact-section :global(.contact-form textarea::placeholder) {
+    color: var(--muted-text);
+    font-weight: 400;
+    opacity: 1;
+  }
+
+  .office-contact-section :global(.contact-form .booking-contact-privacy) {
+    color: var(--muted-text);
+    font-weight: 400;
   }
 
   .office-contact-section :global(.contact-form .button) {

@@ -41,6 +41,13 @@ test('la pagina sede ha un solo H1 con "Studio dentistico a", azioni in apertura
   assert.ok(!officeData.includes('GeoCoordinates'), 'niente coordinate finché lo studio non le conferma');
 });
 
+test('la sezione finale punta sul modulo e non mostra il numero di telefono', () => {
+  const contact = officePage.slice(officePage.indexOf('<section id="prenota"'), officePage.indexOf('<script type="application/ld+json"'));
+  assert.ok(!contact.includes('phoneHref') && !contact.includes('phoneDisplay') && !contact.includes('tel:'));
+  const steps = officePage.slice(officePage.indexOf('const bookingSteps = ['), officePage.indexOf('---', 10));
+  assert.ok(!steps.includes('phone') && !/chiama/i.test(steps));
+});
+
 test('il modulo della pagina sede invia la sede senza cambiare il tipo di richiesta', () => {
   assert.ok(officePage.includes('office={office.city}'));
   const form = read('src/components/ContactForm.astro');

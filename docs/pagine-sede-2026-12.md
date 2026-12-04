@@ -11,6 +11,10 @@ Ramo `sedi-modena-reggio-emilia`. Obiettivo: più richieste dalle due pagine sed
 - Link verso le pagine sede: menu (gruppo Contatti), piè di pagina (colonna Informazioni e navigazione da cellulare), home e `/orari-e-sedi/` (riga "Studio di …" sotto l'elenco delle sedi). Nelle landing `LocationsSection` non mostra questi link.
 - `tests/office-pages.test.mjs`.
 
+## Telefono
+
+Le telefonate non si possono registrare nel foglio dei contatti: la sezione finale con il modulo non mostra il numero e non invita a chiamare. Il numero resta nel tasto in apertura, nella scheda dei recapiti e nella risposta sulle urgenze.
+
 ## Regola sui contenuti
 
 Nelle pagine sede compaiono solo informazioni già pubblicate nel sito. Da chiedere allo studio prima di aggiungerle:
