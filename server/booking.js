@@ -284,9 +284,9 @@ export function classifyAttribution(data) {
   if (data.clickIdType || (source === 'google' && paidMedium.has(medium))) return 'Google Ads';
   if (mapsToken.has(source) || mapsToken.has(medium)) return 'Google Maps';
   if (source && source !== 'google') return 'Altro';
-  // Il link «Prenotazione» delle schede Google porta a una pagina dedicata: l'ingresso da lì è la scheda,
-  // anche senza referrer (app di Maps) o con il referrer generico della ricerca.
-  if (isBusinessProfileRequestPath(data.attributionLandingPage)) return 'Google Maps';
+  // Il link «Prenotazione» delle schede Google porta a una pagina dedicata, non collegata dal sito: chi entra
+  // o invia da lì arriva dalla scheda, anche senza referrer (app di Maps) o con quello generico della ricerca.
+  if (isBusinessProfileRequestPath(data.attributionLandingPage) || isBusinessProfileRequestPath(data.source)) return 'Google Maps';
   if (source === 'google' && organicMedium.has(medium)) return 'Google organico';
   if (mapsHost || (searchHost && /^\/maps(?:\/|$)/.test(path))) return 'Google Maps';
 

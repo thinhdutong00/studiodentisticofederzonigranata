@@ -54,6 +54,9 @@ test('chi entra da /richiedi-una-visita/ è registrato nel foglio come Google Ma
   assert.equal(classifyAttribution(visit(businessProfileRequestPath, '', 'https://www.google.com/')), 'Google Maps');
   assert.equal(classifyAttribution(visit(businessProfileRequestPath, '', 'https://www.google.it/search')), 'Google Maps');
   assert.equal(classifyAttribution(visit(businessProfileRequestPath, '?sede=Modena')), 'Google Maps');
+  // Stessa scheda del browser già passata dal sito: l'ingresso ricordato è un altro, ma l'invio parte da qui.
+  assert.equal(classifyAttribution({ ...visit(requestPagePath), source: businessProfileRequestPath }), 'Google Maps');
+  assert.equal(classifyAttribution({ ...visit('/', '?gclid=example'), source: businessProfileRequestPath }), 'Google Ads');
   // I segnali espliciti restano prioritari.
   assert.equal(classifyAttribution(visit(businessProfileRequestPath, '?gclid=example')), 'Google Ads');
   assert.equal(classifyAttribution(visit(businessProfileRequestPath, '?utm_source=google&utm_medium=cpc')), 'Google Ads');
