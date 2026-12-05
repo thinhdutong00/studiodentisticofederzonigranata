@@ -18,8 +18,20 @@ test('/richiedi-una-visita/ è la stessa pagina di /richiesta/', () => {
   assert.ok(!existsSync(new URL('../src/pages/richiesta.astro', import.meta.url)));
   assert.ok(!existsSync(new URL('../src/pages/richiedi-una-visita.astro', import.meta.url)));
   const page = read('src/pages/[requestPage].astro');
-  assert.ok(page.includes("requestPagePaths.map((path) => ({ params: { requestPage: path.replaceAll('/', '') } }))"));
-  assert.ok(page.includes('canonicalPath={requestPagePath}'), 'la copia dichiara /richiesta/ come indirizzo canonico');
+  const slugs = requestPagePaths.map((path) => `'${path.replaceAll('/', '')}'`).join(', ');
+  assert.ok(page.includes(`[${slugs}].map((requestPage) => ({ params: { requestPage } }))`), 'indirizzi uguali a requestPages.js');
+  assert.ok(page.includes(`canonicalPath="${requestPagePath}"`), 'la copia dichiara /richiesta/ come indirizzo canonico');
+  // L'ordine degli stili dipende dagli import: restano quelli della pagina originale.
+  const imports = page.slice(0, page.indexOf('export function getStaticPaths')).split('\n').filter((line) => line.startsWith('import '));
+  assert.deepEqual(imports, [
+    "import { seoTitle } from '../utils/seoTitle';",
+    "import BaseLayout from '../components/BaseLayout.astro';",
+    "import BookingFields from '../components/BookingFields.astro';",
+    "import { bookingAgeRangeOptions } from '../data/bookingForms';",
+    "import { site } from '../data/site';",
+    "import '../styles/booking-questionnaire.css';",
+    "import '../styles/request-questionnaire-theme.css';",
+  ]);
   assert.ok(page.includes('data-booking-kind="treatment"'));
 });
 

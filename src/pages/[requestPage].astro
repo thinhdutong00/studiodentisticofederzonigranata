@@ -7,12 +7,13 @@ import BaseLayout from '../components/BaseLayout.astro';
 import BookingFields from '../components/BookingFields.astro';
 import { bookingAgeRangeOptions } from '../data/bookingForms';
 import { site } from '../data/site';
-import { requestPagePath, requestPagePaths } from '../data/requestPages.js';
 import '../styles/booking-questionnaire.css';
 import '../styles/request-questionnaire-theme.css';
 
+// Gli stessi indirizzi di src/data/requestPages.js (tests/request-pages.test.mjs li confronta). Sono scritti
+// qui, senza un import in più, perché l'ordine degli stili nella pagina dipende dalla posizione degli import.
 export function getStaticPaths() {
-  return requestPagePaths.map((path) => ({ params: { requestPage: path.replaceAll('/', '') } }));
+  return ['richiesta', 'richiedi-una-visita'].map((requestPage) => ({ params: { requestPage } }));
 }
 
 const title = seoTitle('Richiedi una valutazione', site.name);
@@ -207,7 +208,7 @@ const offices = site.offices.map((office) => office.city);
 const requestConfigJson = JSON.stringify(requestConfig).replace(/</g, '\\u003c');
 ---
 
-<BaseLayout title={title} description={description} ogImage={site.heroImage} canonicalPath={requestPagePath}>
+<BaseLayout title={title} description={description} ogImage={site.heroImage} canonicalPath="/richiesta/">
   <section class="request-page booking-questionnaire" aria-labelledby="request-questionnaire-title">
     <div class="request-shell">
       <form class="request-form" data-request-form data-booking-kind="treatment" action="/api/booking" method="post" autocomplete="on" novalidate>
