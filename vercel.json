@@ -70,6 +70,17 @@
   ],
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "studiodentisticofederzonigranata.vercel.app"
+        }
+      ],
+      "destination": "https://studiodentisticofederzonigranata.it/:path*",
+      "permanent": true
+    },
+    {
       "source": "/new-page",
       "destination": "/implantologia-tradizionale-computer-guidata/",
       "permanent": true
