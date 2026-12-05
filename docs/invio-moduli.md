@@ -60,7 +60,7 @@ Lo script crea e mantiene nascosta la colonna tecnica M, `ID richiesta`. Non va 
 
 ## Pagina per le schede Google: `/richiedi-una-visita/`
 
-`/richiedi-una-visita/` mostra lo stesso questionario di `/richiesta/` (componente `RequestQuestionnaire.astro`, stesso tipo `treatment`, stessi parametri `trattamento`, `motivo`, `sede`). Serve come link «Prenotazione» delle schede Google (Google Business Profile): non è collegata dal sito, non è in sitemap e dichiara `/richiesta/` come indirizzo canonico. I percorsi sono in `src/data/requestPages.js`.
+`/richiedi-una-visita/` mostra lo stesso questionario di `/richiesta/` (un solo file, `src/pages/[requestPage].astro`, pubblicato ai due indirizzi: stesso tipo `treatment`, stessi parametri `trattamento`, `motivo`, `sede`). Serve come link «Prenotazione» delle schede Google (Google Business Profile): non è collegata dal sito, non è in sitemap e dichiara `/richiesta/` come indirizzo canonico. I percorsi sono in `src/data/requestPages.js`.
 
 - **Foglio**: chi entra dal sito da questa pagina viene registrato con `Provenienza = Google Maps` anche senza referrer (app di Maps) o con il referrer generico della ricerca; `Annuncio` riporta l’indirizzo della pagina. Restano prioritari un clic Google Ads e una sorgente UTM diversa da Google.
 - **Google Ads**: la richiesta confermata vale come conversione generale, come da `/richiesta/` (`BOOKING_PAGES` in `src/utils/googleAds.js`).

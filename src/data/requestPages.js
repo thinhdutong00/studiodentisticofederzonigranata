@@ -1,4 +1,4 @@
-// Pagine che mostrano il questionario «Richiedi una valutazione» (src/components/RequestQuestionnaire.astro).
+// Indirizzi a cui è pubblicato il questionario «Richiedi una valutazione» (src/pages/[requestPage].astro).
 export const requestPagePath = '/richiesta/';
 
 // Copia di /richiesta/ usata solo come link «Prenotazione» delle schede Google (Google Business Profile).

@@ -1,14 +1,19 @@
 ---
-// Questionario «Richiedi una valutazione», mostrato identico su /richiesta/ e /richiedi-una-visita/
-// (src/data/requestPages.js). L'indirizzo canonico è sempre /richiesta/.
+// Questionario «Richiedi una valutazione»: la stessa pagina è pubblicata a due indirizzi, /richiesta/ e
+// /richiedi-una-visita/ (src/data/requestPages.js). Un solo file garantisce che restino identiche;
+// l'indirizzo canonico è sempre /richiesta/.
 import { seoTitle } from '../utils/seoTitle';
-import BaseLayout from './BaseLayout.astro';
-import BookingFields from './BookingFields.astro';
+import BaseLayout from '../components/BaseLayout.astro';
+import BookingFields from '../components/BookingFields.astro';
 import { bookingAgeRangeOptions } from '../data/bookingForms';
-import { requestPagePath } from '../data/requestPages.js';
 import { site } from '../data/site';
+import { requestPagePath, requestPagePaths } from '../data/requestPages.js';
 import '../styles/booking-questionnaire.css';
 import '../styles/request-questionnaire-theme.css';
+
+export function getStaticPaths() {
+  return requestPagePaths.map((path) => ({ params: { requestPage: path.replaceAll('/', '') } }));
+}
 
 const title = seoTitle('Richiedi una valutazione', site.name);
 const description =

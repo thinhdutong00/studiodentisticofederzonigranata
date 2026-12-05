@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { buildSheetPayload, classifyAttribution, validateBooking } from '../server/booking.js';
 import { deriveAttribution } from '../src/utils/attribution.js';
 import { businessProfileRequestPath, isBusinessProfileRequestPath, requestPagePath, requestPagePaths } from '../src/data/requestPages.js';
@@ -10,16 +10,17 @@ const origin = 'https://studiodentisticofederzonigranata.it';
 const visit = (path, query = '', referrer = '') =>
   deriveAttribution({ origin, href: origin + path + query, search: query, referrer });
 
-test('/richiedi-una-visita/ mostra lo stesso questionario di /richiesta/', () => {
+test('/richiedi-una-visita/ è la stessa pagina di /richiesta/', () => {
   assert.equal(requestPagePath, '/richiesta/');
   assert.equal(businessProfileRequestPath, '/richiedi-una-visita/');
   assert.deepEqual(requestPagePaths, ['/richiesta/', '/richiedi-una-visita/']);
-  const frontmatterAndBody = (file) => read(file).replace(/^\/\/.*\n/gm, '');
-  assert.equal(frontmatterAndBody('src/pages/richiedi-una-visita.astro'), frontmatterAndBody('src/pages/richiesta.astro'));
-  assert.ok(read('src/pages/richiesta.astro').includes('<RequestQuestionnaire />'));
-  const questionnaire = read('src/components/RequestQuestionnaire.astro');
-  assert.ok(questionnaire.includes('canonicalPath={requestPagePath}'), 'la copia dichiara /richiesta/ come indirizzo canonico');
-  assert.ok(questionnaire.includes('data-booking-kind="treatment"'));
+  // Un solo file per i due indirizzi: nessuna copia che possa divergere.
+  assert.ok(!existsSync(new URL('../src/pages/richiesta.astro', import.meta.url)));
+  assert.ok(!existsSync(new URL('../src/pages/richiedi-una-visita.astro', import.meta.url)));
+  const page = read('src/pages/[requestPage].astro');
+  assert.ok(page.includes("requestPagePaths.map((path) => ({ params: { requestPage: path.replaceAll('/', '') } }))"));
+  assert.ok(page.includes('canonicalPath={requestPagePath}'), 'la copia dichiara /richiesta/ come indirizzo canonico');
+  assert.ok(page.includes('data-booking-kind="treatment"'));
 });
 
 test('la copia per le schede Google resta fuori dalla sitemap e dai collegamenti del sito', () => {

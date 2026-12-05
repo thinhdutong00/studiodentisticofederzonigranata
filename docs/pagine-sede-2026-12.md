@@ -7,7 +7,7 @@ Ramo `sedi-modena-reggio-emilia`, unito a `main` e online dal 04/12/2026. Obiett
 - `src/data/officePages.ts`: testi, recapiti, domande frequenti, title e description, dati strutturati `Dentist` delle due sedi.
 - `src/components/OfficePage.astro`: struttura e stile della pagina sede. `ContentPage.astro` la richiama per `/modena/` e `/reggio-emilia/`.
 - `src/components/ContactForm.astro`: titolo, testo del pulsante e sede sono opzionali; senza parametri il modulo resta identico nelle altre pagine. Il tipo di richiesta resta `contact`, quindi il tracciamento delle conversioni non cambia.
-- `src/pages/richiesta.astro`: `?sede=` viene applicato anche senza `?trattamento=`.
+- `src/pages/[requestPage].astro` (già `richiesta.astro`): `?sede=` viene applicato anche senza `?trattamento=`.
 - Link verso le pagine sede: menu (gruppo Contatti), piè di pagina (colonna Informazioni e navigazione da cellulare), home e `/orari-e-sedi/` (riga "Studio di …" sotto l'elenco delle sedi). Nelle landing `LocationsSection` non mostra questi link.
 - `tests/office-pages.test.mjs`.
 
