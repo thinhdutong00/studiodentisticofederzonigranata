@@ -226,7 +226,13 @@ body .request-page.booking-questionnaire :is(.multistep-backbar, .booking-privac
 
 @media (max-width: 720px) {
   body .request-page.booking-questionnaire .booking-questionnaire-heading h1 {
-    font-size: clamp(30px, 10.5vw, 56px) !important;
-    line-height: 1 !important;
+    position: absolute;
+    width: 1px !important;
+    height: 1px;
+    margin: -1px !important;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }
