@@ -74,7 +74,7 @@
       "has": [
         {
           "type": "host",
-          "value": "studiodentisticofederzonigranata.vercel.app"
+          "value": "studiodentisticofederzonigranata\\.vercel\\.app"
         }
       ],
       "destination": "https://studiodentisticofederzonigranata.it/:path*",

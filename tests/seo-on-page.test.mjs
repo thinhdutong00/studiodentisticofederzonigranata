@@ -59,7 +59,7 @@ test('pulizia: residui di WordPress, pagina di prova, accenti e reindirizzamenti
   assert.ok(vercel.redirects.every((item) => item.permanent === true && !item.source.startsWith('/assets')));
   // The public vercel.app alias must send every path to the real domain, before any other rule.
   const [copy] = vercel.redirects;
-  assert.deepEqual(copy.has, [{ type: 'host', value: 'studiodentisticofederzonigranata.vercel.app' }]);
+  assert.deepEqual(copy.has, [{ type: 'host', value: 'studiodentisticofederzonigranata\\.vercel\\.app' }]);
   assert.equal(copy.source, '/:path*');
   assert.equal(copy.destination, 'https://studiodentisticofederzonigranata.it/:path*');
   assert.ok(vercel.redirects.slice(1).every((item) => !item.destination.startsWith('http')));
