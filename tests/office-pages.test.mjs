@@ -75,7 +75,7 @@ test('menu, piè di pagina, home e orari-e-sedi collegano le pagine sede', () =>
 });
 
 test('/richiesta/ conserva la sede anche senza trattamento', () => {
-  const request = read('src/pages/richiesta.astro');
+  const request = read('src/components/RequestQuestionnaire.astro');
   assert.ok(request.includes('const preselectOfficeFromUrl = () => {'));
   assert.equal(request.split('preselectOfficeFromUrl();').length - 1, 2);
 });

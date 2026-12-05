@@ -3,6 +3,7 @@ import { orthodonticAgeRanges, orthodonticBites, orthodonticConcerns, orthodonti
 import { periodontalAgeRanges, periodontalDurations, periodontalObjectives, periodontalSymptoms } from '../src/data/periodontalQuiz.js';
 import { getLandingBookingConfig, landingBookingAges, landingBookingTimes, landingBookingTreatments, validLandingBookingDays } from '../src/data/landingBooking.js';
 import { getLandingRoute } from '../src/data/landingRoutes.js';
+import { isBusinessProfileRequestPath } from '../src/data/requestPages.js';
 import { quizConsultationAges, quizConsultationFlows } from '../src/data/quizConsultation.js';
 
 export const RECIPIENT = 'info.federzonigranata@gmail.com';
@@ -283,6 +284,9 @@ export function classifyAttribution(data) {
   if (data.clickIdType || (source === 'google' && paidMedium.has(medium))) return 'Google Ads';
   if (mapsToken.has(source) || mapsToken.has(medium)) return 'Google Maps';
   if (source && source !== 'google') return 'Altro';
+  // Il link «Prenotazione» delle schede Google porta a una pagina dedicata: l'ingresso da lì è la scheda,
+  // anche senza referrer (app di Maps) o con il referrer generico della ricerca.
+  if (isBusinessProfileRequestPath(data.attributionLandingPage)) return 'Google Maps';
   if (source === 'google' && organicMedium.has(medium)) return 'Google organico';
   if (mapsHost || (searchHost && /^\/maps(?:\/|$)/.test(path))) return 'Google Maps';
 

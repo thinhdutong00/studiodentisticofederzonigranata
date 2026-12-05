@@ -58,6 +58,16 @@ Lo script crea e mantiene nascosta la colonna tecnica M, `ID richiesta`. Non va 
 
 `Provenienza` conserva il canale classificato dal sito: Google Ads, Google organico, Google Maps, Diretto, Altro o Non rilevata. Le vecchie etichette “Risultato organico” e “Ricerca organica” non costituiscono una prova della sorgente. `Annuncio` mostra il nome passato con un parametro dedicato oppure l’ID creativo Google Ads; per gli altri lead mostra il link completo della pagina di ingresso. Servizio, preferenze e messaggio del modulo confluiscono in `Comunicazioni`.
 
+## Pagina per le schede Google: `/richiedi-una-visita/`
+
+`/richiedi-una-visita/` mostra lo stesso questionario di `/richiesta/` (componente `RequestQuestionnaire.astro`, stesso tipo `treatment`, stessi parametri `trattamento`, `motivo`, `sede`). Serve come link «Prenotazione» delle schede Google (Google Business Profile): non è collegata dal sito, non è in sitemap e dichiara `/richiesta/` come indirizzo canonico. I percorsi sono in `src/data/requestPages.js`.
+
+- **Foglio**: chi entra dal sito da questa pagina viene registrato con `Provenienza = Google Maps` anche senza referrer (app di Maps) o con il referrer generico della ricerca; `Annuncio` riporta l’indirizzo della pagina. Restano prioritari un clic Google Ads e una sorgente UTM diversa da Google.
+- **Google Ads**: la richiesta confermata vale come conversione generale, come da `/richiesta/` (`BOOKING_PAGES` in `src/utils/googleAds.js`).
+- **Analytics**: visualizzazione di pagina con il proprio indirizzo ed evento `generate_lead` con `page_origin = /richiedi-una-visita/`.
+
+`tests/request-pages.test.mjs` verifica identità delle due pagine, esclusione dalla sitemap, provenienza e dati inviati al foglio.
+
 ## Collegamento con Google Ads e SEO
 
 Il sito riconosce automaticamente un clic Google Ads da un `gclid`, `gbraid` o `wbraid` valorizzato, oppure da un parametro Google Ads `gad_source` o `gad_campaignid` numerico positivo. Per compilare anche campagna, gruppo annunci, annuncio e parola chiave, configurare nell'account Google Ads dello Studio il seguente suffisso URL finale:

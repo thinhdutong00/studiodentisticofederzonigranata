@@ -95,7 +95,7 @@ for (const hostname of ['localhost', '127.0.0.1', 'example-preview.vercel.app'])
 for (const [service, lead, key, destination, kinds] of [
   ...[
     ['/', 'contact'], ['/modena/', 'contact'], ['/reggio-emilia/', 'contact'],
-    ['/richiesta/', 'treatment'], ['/prenota-prima-visita/', 'first-visit'],
+    ['/richiesta/', 'treatment'], ['/richiedi-una-visita/', 'treatment'], ['/prenota-prima-visita/', 'first-visit'],
     ['/prenota-urgenza/', 'urgent'], ['/modena', 'callback'],
   ].map(([source, kind]) => [source, { requestId, source }, generalReceiptKey, generalDestination, [kind]]),
   ['Modena to specialist', { ...confirmed, campaignId: '14399568427' }, generalReceiptKey, generalDestination, ['landing-consultation']],

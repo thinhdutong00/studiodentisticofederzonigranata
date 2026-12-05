@@ -10,7 +10,8 @@ const ORTHODONTIC_RECEIPT_KEY = 'fg-confirmed-orthodontic-lead-v1';
 const GENERAL_LEAD = { key: 'fg-confirmed-general-lead-v1', destination: 'AW-988575526/bwBrCKn8zLgZEKbusdcD' };
 // City search ads can lead to a specialist form through internal navigation.
 const CITY_CAMPAIGN_IDS = new Set(['14399568427', '14402173679']);
-const BOOKING_PAGES = { treatment: '/richiesta', 'first-visit': '/prenota-prima-visita', urgent: '/prenota-urgenza' };
+// treatment: /richiesta e la sua copia per le schede Google (src/data/requestPages.js).
+const BOOKING_PAGES = { treatment: ['/richiesta', '/richiedi-una-visita'], 'first-visit': ['/prenota-prima-visita'], urgent: ['/prenota-urgenza'] };
 const LEAD_EVENTS = [
   { key: RECEIPT_KEY, destination: ADS_LEAD_DESTINATION, treatment: 'parodontologia', quiz: 'periodontal-quiz' },
   { key: ORTHODONTIC_RECEIPT_KEY, destination: ADS_ORTHODONTIC_DESTINATION, treatment: 'ortodonzia', quiz: 'orthodontic-quiz' },
@@ -51,7 +52,7 @@ function conversionForForm(kind, source, campaignId) {
   }
   if (typeof source !== 'string' || !/^\/(?:[a-z0-9-]+\/)*[a-z0-9-]*$/.test(source)) return;
   const path = source.replace(/\/$/, '');
-  if (kind === 'contact' || kind === 'callback' || BOOKING_PAGES[kind] === path) return GENERAL_LEAD;
+  if (kind === 'contact' || kind === 'callback' || BOOKING_PAGES[kind]?.includes(path)) return GENERAL_LEAD;
 }
 
 // Called only after /api/booking has acknowledged this exact requestId.

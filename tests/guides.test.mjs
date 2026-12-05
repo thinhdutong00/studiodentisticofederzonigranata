@@ -18,7 +18,7 @@ import {
 
 const root = new URL('..', import.meta.url).pathname;
 const read = (file) => readFileSync(join(root, file), 'utf8');
-const requestPage = read('src/pages/richiesta.astro');
+const requestPage = read('src/components/RequestQuestionnaire.astro');
 const siteData = read('src/data/site.ts');
 
 const walk = (dir) =>
