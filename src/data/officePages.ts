@@ -98,7 +98,7 @@ export const officePages: Record<string, OfficePageConfig> = {
   '/modena/': {
     city: 'Modena',
     path: '/modena/',
-    seoTitle: `Dentista a Modena | ${site.name}`,
+    seoTitle: 'Dentista a Modena per tutta la famiglia | Federzoni Granata',
     seoDescription:
       'Studio dentistico a Modena, in Via Giovanni Segantini 25, per adulti e bambini. Aperto lun–ven 10:00–19:00. Prenota una visita o chiama lo 059 345557.',
     heroKicker: 'Studio dentistico a',
@@ -113,7 +113,7 @@ export const officePages: Record<string, OfficePageConfig> = {
       alt: 'Ambulatorio dello Studio Dentistico Federzoni Granata di Modena',
       position: '50% 50%',
     },
-    lead: 'A Modena, prima di iniziare una cura ricevi una diagnosi chiara e un piano con tempi e costi.',
+    lead: 'Dentista a Modena per tutta la famiglia.',
     copy: [
       'Lo studio segue adulti e bambini in tutte le principali aree dell’odontoiatria: dall’igiene e prevenzione all’ortodonzia, dall’implantologia alla cura delle gengive. Se non sai da dove partire, la <a href="/prima-visita/">prima visita</a> serve proprio a capire priorità e percorso.',
       'Lo studio è della Dott.ssa Chiara Federzoni e del Dott. Stefano Granata, con oltre 35 anni di esperienza. Prima di prenotare puoi conoscere <a href="/chi-siamo/">chi ti cura</a> e leggere le <a href="/recensioni/">recensioni dei pazienti</a>.',

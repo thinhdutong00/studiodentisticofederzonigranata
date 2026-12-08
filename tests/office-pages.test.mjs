@@ -9,7 +9,7 @@ const officePage = read('src/components/OfficePage.astro');
 const siteData = read('src/data/site.ts');
 
 test('le pagine sede hanno title e description riferiti alla città', () => {
-  assert.ok(officeData.includes('seoTitle: `Dentista a Modena | ${site.name}`'), 'title di Modena');
+  assert.ok(officeData.includes("seoTitle: 'Dentista a Modena per tutta la famiglia | Federzoni Granata'"), 'title di Modena');
   assert.ok(officeData.includes("seoTitle: 'Dentista a Reggio Emilia | Studio Federzoni Granata'"), 'title di Reggio Emilia');
   for (const city of ['Modena', 'Reggio Emilia']) {
     assert.ok(officeData.includes(`'Studio dentistico a ${city}, in Via`), `description di ${city}`);
