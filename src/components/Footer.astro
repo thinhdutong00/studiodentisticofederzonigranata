@@ -78,6 +78,9 @@ const footerHours = site.offices[0]?.hours.split(';').map((row) => {
 }) || [];
 
 const footerEmail = site.offices[0];
+// Ragione sociale e partita IVA come nelle fatture allo studio (09/12/2026).
+const legalName = 'Studio Federzoni Granata Odontoiatri Associati';
+const vatNumber = '02082850369';
 ---
 
 <footer id="footer" class="site-footer">
@@ -197,8 +200,8 @@ const footerEmail = site.offices[0];
   <div class="footer-bottom">
     <div class="container footer-bottom-inner">
       <span class="footer-copyright">
-        <span class="footer-copyright-desktop">© {new Date().getFullYear()} {site.name}</span>
-        <span class="footer-copyright-mobile">© {new Date().getFullYear()} Studio Odontoiatri Ass.ti Federzoni Granata | P. IVA 02082850369</span>
+        <span class="footer-copyright-desktop">© {new Date().getFullYear()} {legalName} | P. IVA {vatNumber}</span>
+        <span class="footer-copyright-mobile">© {new Date().getFullYear()} {legalName} | P. IVA {vatNumber}</span>
       </span>
       <span class="footer-note">{site.footerNote}</span>
       <span class="footer-legal">
