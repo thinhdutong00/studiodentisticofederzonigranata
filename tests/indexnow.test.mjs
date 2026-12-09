@@ -12,8 +12,9 @@ test('il file chiave IndexNow è nella cartella public e contiene la chiave', ()
 
 test("l'invio parte solo dopo le pubblicazioni di produzione riuscite", () => {
   const workflow = read('.github/workflows/indexnow.yml');
-  assert.ok(workflow.includes("github.event.deployment_status.state == 'success'"));
-  assert.ok(workflow.includes("startsWith(github.event.deployment.environment, 'Production')"));
+  assert.ok(workflow.includes('branches: [main]'));
+  assert.ok(workflow.includes('select(.environment | startswith("Production"))'));
+  assert.ok(workflow.includes('success)') && workflow.includes('skip=true'));
   assert.ok(workflow.includes('node scripts/indexnow.mjs'));
 });
 
