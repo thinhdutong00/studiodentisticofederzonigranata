@@ -24,3 +24,21 @@ test('il riquadro recensioni usa i numeri delle schede Google delle sedi', () =>
   assert.ok(badge.includes("import { officePages } from '../data/officePages';"));
   assert.ok(badge.includes('office.google.reviewCount') && badge.includes('office.google.rating'));
 });
+
+test("l'elenco nell'apertura delle pagine trattamento ha un'icona per voce, non i pallini", () => {
+  const iconsFile = read('src/data/trustIcons.ts');
+  const names = [...iconsFile.matchAll(/^  (\w+): /gm)].map((match) => match[1]);
+  const data = read('src/data/treatmentMarketing.ts') + read('src/pages/igiene-orale-prevenzione.astro');
+  const used = [...data.matchAll(/\{ icon: '(\w+)', text: '[^']+' \}/g)].map((match) => match[1]);
+  assert.equal(used.length, 39, '13 pagine × 3 voci');
+  for (const icon of used) assert.ok(names.includes(icon), `icona ${icon} disegnata`);
+  const whitening = read('src/pages/sbiancamento.astro');
+  for (const icon of [...whitening.matchAll(/<TreatmentTrustIcon name="(\w+)" \/>/g)].map((m) => m[1])) {
+    assert.ok(names.includes(icon), `icona ${icon} disegnata`);
+  }
+  for (const file of ['src/components/TreatmentMarketingPage.astro', 'src/pages/sbiancamento.astro']) {
+    const page = read(file);
+    assert.ok(page.includes('<TreatmentTrustIcon'), `${file}: icone`);
+    assert.ok(!/trust-list li::before/.test(page), `${file}: niente pallini`);
+  }
+});

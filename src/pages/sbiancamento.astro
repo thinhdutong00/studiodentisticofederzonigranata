@@ -2,6 +2,7 @@
 import BaseLayout from '../components/BaseLayout.astro';
 import CtaArrowIcon from '../components/CtaArrowIcon.astro';
 import GoogleReviewsBadge from '../components/GoogleReviewsBadge.astro';
+import TreatmentTrustIcon from '../components/TreatmentTrustIcon.astro';
 import TreatmentPathwayIcon from '../components/TreatmentPathwayIcon.astro';
 import TreatmentPrefooterCta from '../components/TreatmentPrefooterCta.astro';
 import { site } from '../data/site';
@@ -113,9 +114,9 @@ const pathwayCards = [
           </p>
           <GoogleReviewsBadge />
           <ul class="whitening-trust-list" aria-label="Caratteristiche del percorso">
-            <li>Valutazione clinica prima del trattamento</li>
-            <li>Piano personalizzato</li>
-            <li>Sedi a Modena e Reggio Emilia</li>
+            <li><TreatmentTrustIcon name="diagnosis" /><span>Valutazione clinica prima del trattamento</span></li>
+            <li><TreatmentTrustIcon name="blueprint" /><span>Piano personalizzato</span></li>
+            <li><TreatmentTrustIcon name="pin" /><span>Sedi a Modena e Reggio Emilia</span></li>
           </ul>
         </div>
 
@@ -287,7 +288,7 @@ const pathwayCards = [
   .whitening-trust-list {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px 28px;
+    gap: 14px 30px;
     margin: 34px 0 0;
     padding: 0;
     color: var(--surface-white);
@@ -298,19 +299,9 @@ const pathwayCards = [
   }
 
   .whitening-trust-list li {
-    position: relative;
-    padding-left: 17px;
-  }
-
-  .whitening-trust-list li::before {
-    content: "";
-    position: absolute;
-    top: 0.55em;
-    left: 0;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--whitening-accent);
+    display: flex;
+    align-items: center;
+    gap: 12px;
   }
 
   .whitening-form {
@@ -677,7 +668,7 @@ const pathwayCards = [
 
     .whitening-trust-list {
       display: grid;
-      gap: 8px;
+      gap: 10px;
       margin-top: 24px;
     }
 

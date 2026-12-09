@@ -2,6 +2,7 @@
 import ClinicalCasesCarousel from './ClinicalCasesCarousel.astro';
 import CtaArrowIcon from './CtaArrowIcon.astro';
 import GoogleReviewsBadge from './GoogleReviewsBadge.astro';
+import TreatmentTrustIcon from './TreatmentTrustIcon.astro';
 import TreatmentPathwayIcon from './TreatmentPathwayIcon.astro';
 import TreatmentPrefooterCta from './TreatmentPrefooterCta.astro';
 import { site } from '../data/site';
@@ -32,7 +33,12 @@ const heroTitleClass = config.heroTitle.length > 35 ? 'is-extra-long' : config.h
         <p class="treatment-lead">{config.lead}</p>
         <GoogleReviewsBadge />
         <ul class="treatment-trust-list" aria-label="Caratteristiche del percorso">
-          {config.trustItems.map((item) => <li>{item}</li>)}
+          {config.trustItems.map((item) => (
+            <li>
+              <TreatmentTrustIcon name={item.icon} />
+              <span>{item.text}</span>
+            </li>
+          ))}
         </ul>
       </div>
 
@@ -218,7 +224,7 @@ const heroTitleClass = config.heroTitle.length > 35 ? 'is-extra-long' : config.h
   .treatment-trust-list {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px 28px;
+    gap: 14px 30px;
     margin: 32px 0 0;
     padding: 0;
     color: var(--surface-white);
@@ -229,19 +235,9 @@ const heroTitleClass = config.heroTitle.length > 35 ? 'is-extra-long' : config.h
   }
 
   .treatment-trust-list li {
-    position: relative;
-    padding-left: 17px;
-  }
-
-  .treatment-trust-list li::before {
-    content: "";
-    position: absolute;
-    top: 0.55em;
-    left: 0;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--tm-accent);
+    display: flex;
+    align-items: center;
+    gap: 12px;
   }
 
   .treatment-form {
@@ -622,7 +618,7 @@ const heroTitleClass = config.heroTitle.length > 35 ? 'is-extra-long' : config.h
 
     .treatment-trust-list {
       display: grid;
-      gap: 8px;
+      gap: 10px;
       margin-top: 24px;
     }
 

@@ -1,3 +1,5 @@
+import type { TrustIconName } from './trustIcons';
+
 export type TreatmentMarketingSection = {
   title: string;
   paragraphs: string[];
@@ -47,7 +49,7 @@ export type TreatmentMarketingConfig = {
   heroTitle: string;
   kicker: string;
   lead: string;
-  trustItems: string[];
+  trustItems: Array<{ icon: TrustIconName; text: string }>;
   formOptions: string[];
   sections: TreatmentMarketingSection[];
   faqs: TreatmentMarketingFaq[];
@@ -88,9 +90,9 @@ export const treatmentMarketingPages = {
     lead:
       'Un approccio mirato per riparare il dente danneggiato e preservare quanto più tessuto sano possibile. Ogni restauro viene pianificato sul singolo caso.',
     trustItems: [
-      'Valutazione clinica e radiografica quando indicata',
-      'Approccio conservativo ai tessuti dentali',
-      'Restauri modellati sul singolo dente',
+      { icon: 'xray', text: 'Valutazione clinica e radiografica quando indicata' },
+      { icon: 'shield', text: 'Approccio conservativo ai tessuti dentali' },
+      { icon: 'tooth', text: 'Restauri modellati sul singolo dente' },
     ],
     formOptions: ['Carie o otturazione', 'Dente scheggiato o usurato', 'Controllo di un vecchio restauro'],
     sections: [
@@ -180,9 +182,9 @@ export const treatmentMarketingPages = {
     lead:
       'Il trattamento endodontico interviene quando la polpa dentale è infiammata o non più vitale. L’obiettivo è disinfettare i canali e mantenere il dente, quando possibile.',
     trustItems: [
-      'Diagnosi pulpare e radiografica',
-      'Disinfezione e sigillatura dei canali',
-      'Ricostruzione e controlli pianificati',
+      { icon: 'xray', text: 'Diagnosi pulpare e radiografica' },
+      { icon: 'canal', text: 'Disinfezione e sigillatura dei canali' },
+      { icon: 'calendar', text: 'Ricostruzione e controlli pianificati' },
     ],
     formOptions: ['Dolore o sensibilità persistente', 'Devitalizzazione consigliata', 'Controllo di un dente già trattato'],
     sections: [
@@ -271,9 +273,9 @@ export const treatmentMarketingPages = {
     lead:
       'Prevenzione e cure pensate per accompagnare la crescita del sorriso con gradualità, tenendo conto dell’età, della collaborazione e delle esigenze della famiglia.',
     trustItems: [
-      'Approccio graduale e linguaggio adatto all’età',
-      'Prevenzione calibrata sul rischio individuale',
-      'Famiglia coinvolta nel percorso',
+      { icon: 'child', text: 'Approccio graduale e linguaggio adatto all’età' },
+      { icon: 'shield', text: 'Prevenzione calibrata sul rischio individuale' },
+      { icon: 'family', text: 'Famiglia coinvolta nel percorso' },
     ],
     formOptions: ['Prima visita del bambino', 'Controllo o prevenzione', 'Dolore, carie o trauma'],
     sections: [
@@ -363,9 +365,9 @@ export const treatmentMarketingPages = {
     lead:
       'Un percorso per guidare l’allineamento dei denti e migliorare, quando possibile, l’equilibrio del morso. La tecnica viene scelta in base alla diagnosi.',
     trustItems: [
-      'Studio completo di denti, morso e tessuti',
-      'Soluzione scelta sul singolo caso',
-      'Controlli e contenzione programmati',
+      { icon: 'diagnosis', text: 'Studio completo di denti, morso e tessuti' },
+      { icon: 'target', text: 'Soluzione scelta sul singolo caso' },
+      { icon: 'calendar', text: 'Controlli e contenzione programmati' },
     ],
     formOptions: ['Valutazione ortodontica', 'Allineatori trasparenti', 'Controllo per bambino o ragazzo'],
     sections: [
@@ -455,9 +457,9 @@ export const treatmentMarketingPages = {
     lead:
       'Il composito permette di modificare direttamente forma, proporzioni e piccoli dettagli del sorriso con una tecnica adesiva. Il progetto parte da una valutazione completa.',
     trustItems: [
-      'Analisi di forma, colore e morso',
-      'Minima invasività quando possibile',
-      'Materiale riparabile e controllabile nel tempo',
+      { icon: 'palette', text: 'Analisi di forma, colore e morso' },
+      { icon: 'shield', text: 'Minima invasività quando possibile' },
+      { icon: 'layers', text: 'Materiale riparabile e controllabile nel tempo' },
     ],
     formOptions: ['Modificare forma o proporzioni', 'Dente scheggiato o usurato', 'Confrontare composito e ceramica'],
     sections: [
@@ -547,9 +549,9 @@ export const treatmentMarketingPages = {
     lead:
       'Un percorso per riconoscere e controllare le malattie che interessano gengive e sostegno dei denti, calibrato sul quadro clinico e sui fattori di rischio individuali.',
     trustItems: [
-      'Sondaggio e diagnosi parodontale',
-      'Terapia guidata da quadro clinico e rischio',
-      'Mantenimento personalizzato nel tempo',
+      { icon: 'probe', text: 'Sondaggio e diagnosi parodontale' },
+      { icon: 'pulse', text: 'Terapia guidata da quadro clinico e rischio' },
+      { icon: 'calendar', text: 'Mantenimento personalizzato nel tempo' },
     ],
     formOptions: ['Gengive che sanguinano', 'Recessioni o sensibilità', 'Controllo parodontale'],
     sections: [
@@ -639,9 +641,9 @@ export const treatmentMarketingPages = {
     lead:
       'Soluzioni fisse o rimovibili progettate per sostituire denti mancanti o ricostruire denti compromessi, con attenzione a masticazione, comfort ed estetica.',
     trustItems: [
-      'Progetto costruito sulla situazione clinica',
-      'Funzione ed estetica valutate insieme',
-      'Controlli e manutenzione nel tempo',
+      { icon: 'blueprint', text: 'Progetto costruito sulla situazione clinica' },
+      { icon: 'balance', text: 'Funzione ed estetica valutate insieme' },
+      { icon: 'calendar', text: 'Controlli e manutenzione nel tempo' },
     ],
     formOptions: ['Dente molto compromesso', 'Uno o più denti mancanti', 'Controllo di una vecchia protesi'],
     sections: [
@@ -731,9 +733,9 @@ export const treatmentMarketingPages = {
     lead:
       'Le faccette in ceramica permettono di armonizzare forma, proporzioni e colore attraverso un progetto personalizzato. Prima valutiamo smalto, gengive, occlusione e alternative.',
     trustItems: [
-      'Progetto estetico condiviso prima del trattamento',
-      'Conservazione del tessuto quando possibile',
-      'Forma e colore studiati sul volto',
+      { icon: 'dialogue', text: 'Progetto estetico condiviso prima del trattamento' },
+      { icon: 'shield', text: 'Conservazione del tessuto quando possibile' },
+      { icon: 'palette', text: 'Forma e colore studiati sul volto' },
     ],
     formOptions: ['Valutazione estetica del sorriso', 'Denti usurati o discromici', 'Confrontare composito e ceramica'],
     sections: [
@@ -822,9 +824,9 @@ export const treatmentMarketingPages = {
     lead:
       'Interventi del cavo orale pianificati dopo una valutazione clinica e radiologica mirata. Indicazioni, alternative e decorso vengono spiegati prima di procedere.',
     trustItems: [
-      'Valutazione clinica e radiologica mirata',
-      'Benefici, limiti e alternative condivisi',
-      'Indicazioni post-operatorie e controllo',
+      { icon: 'xray', text: 'Valutazione clinica e radiologica mirata' },
+      { icon: 'dialogue', text: 'Benefici, limiti e alternative condivisi' },
+      { icon: 'clipboard', text: 'Indicazioni post-operatorie e controllo' },
     ],
     formOptions: ['Dente del giudizio', 'Estrazione o residuo radicolare', 'Valutazione chirurgica'],
     sections: [
@@ -914,9 +916,9 @@ export const treatmentMarketingPages = {
     lead:
       'Gli impianti possono sostenere corone, ponti o protesi quando uno o più denti sono assenti. Tecnica tradizionale e guidata vengono scelte dopo avere progettato il risultato finale.',
     trustItems: [
-      'Protesi finale pianificata prima della chirurgia',
-      'Tecnica tradizionale o guidata scelta sul caso',
-      'Programma di mantenimento personalizzato',
+      { icon: 'blueprint', text: 'Protesi finale pianificata prima della chirurgia' },
+      { icon: 'implant', text: 'Tecnica tradizionale o guidata scelta sul caso' },
+      { icon: 'calendar', text: 'Programma di mantenimento personalizzato' },
     ],
     formOptions: ['Sostituire un dente', 'Più denti o intera arcata', 'Valutazione di un impianto esistente'],
     sections: [
@@ -1005,9 +1007,9 @@ export const treatmentMarketingPages = {
     lead:
       'Una valutazione dedicata a mandibola, muscoli masticatori e articolazioni quando dolore, rigidità o difficoltà nei movimenti interferiscono con la quotidianità.',
     trustItems: [
-      'Valutazione funzionale completa',
-      'Approccio iniziale conservativo e reversibile',
-      'Collaborazione multidisciplinare quando utile',
+      { icon: 'pulse', text: 'Valutazione funzionale completa' },
+      { icon: 'reversible', text: 'Approccio iniziale conservativo e reversibile' },
+      { icon: 'team', text: 'Collaborazione multidisciplinare quando utile' },
     ],
     formOptions: ['Dolore o rigidità mandibolare', 'Click, blocchi o apertura limitata', 'Controllo bite o bruxismo'],
     sections: [
@@ -1096,9 +1098,9 @@ export const treatmentMarketingPages = {
     lead:
       'Dispositivi intraorali su misura che possono contribuire alla gestione del russamento e, su indicazione medica, di alcuni casi di apnea ostruttiva.',
     trustItems: [
-      'Diagnosi del sonno prima del dispositivo',
-      'Dispositivo personalizzato e regolabile',
-      'Controllo odontoiatrico e verifica specialistica',
+      { icon: 'moon', text: 'Diagnosi del sonno prima del dispositivo' },
+      { icon: 'sliders', text: 'Dispositivo personalizzato e regolabile' },
+      { icon: 'calendar', text: 'Controllo odontoiatrico e verifica specialistica' },
     ],
     formOptions: ['Russamento già valutato dal medico', 'Apnea ostruttiva diagnosticata', 'Controllo di un dispositivo esistente'],
     sections: [
