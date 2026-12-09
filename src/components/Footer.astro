@@ -81,6 +81,8 @@ const footerEmail = site.offices[0];
 // Ragione sociale e partita IVA come nelle fatture allo studio (09/12/2026).
 const legalName = 'Studio Federzoni Granata Odontoiatri Associati';
 const vatNumber = '02082850369';
+// Spazi non separabili: «P. IVA» e il numero restano sulla stessa riga.
+const vatLabel = `P.\u00a0IVA\u00a0${vatNumber}`;
 ---
 
 <footer id="footer" class="site-footer">
@@ -200,8 +202,8 @@ const vatNumber = '02082850369';
   <div class="footer-bottom">
     <div class="container footer-bottom-inner">
       <span class="footer-copyright">
-        <span class="footer-copyright-desktop">© {new Date().getFullYear()} {legalName} | P. IVA {vatNumber}</span>
-        <span class="footer-copyright-mobile">© {new Date().getFullYear()} {legalName} | P. IVA {vatNumber}</span>
+        <span class="footer-copyright-desktop">© {new Date().getFullYear()} {legalName} | {vatLabel}</span>
+        <span class="footer-copyright-mobile">© {new Date().getFullYear()} {legalName} | {vatLabel}</span>
       </span>
       <span class="footer-note">{site.footerNote}</span>
       <span class="footer-legal">
