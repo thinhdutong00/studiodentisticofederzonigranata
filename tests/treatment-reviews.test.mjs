@@ -27,7 +27,7 @@ test('il riquadro recensioni usa i numeri delle schede Google delle sedi', () =>
 
 test("l'elenco nell'apertura delle pagine trattamento ha un'icona per voce, non i pallini", () => {
   const iconsFile = read('src/data/trustIcons.ts');
-  const names = [...iconsFile.matchAll(/^  (\w+): /gm)].map((match) => match[1]);
+  const names = [...iconsFile.matchAll(/^  (\w+):/gm)].map((match) => match[1]);
   const data = read('src/data/treatmentMarketing.ts') + read('src/pages/igiene-orale-prevenzione.astro');
   const used = [...data.matchAll(/\{ icon: '(\w+)', text: '[^']+' \}/g)].map((match) => match[1]);
   assert.equal(used.length, 39, '13 pagine × 3 voci');

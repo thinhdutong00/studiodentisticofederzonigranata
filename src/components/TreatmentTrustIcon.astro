@@ -1,5 +1,8 @@
 ---
-// Icona dell'elenco nell'apertura delle pagine trattamento (fondo scuro). Disegni in src/data/trustIcons.ts.
+// Icona dell'elenco nell'apertura delle pagine trattamento.
+// Stesso stile delle icone del menu «Casi clinici» (TreatmentIcon.astro e .clinical-mega-icon in BaseLayout):
+// disegno a linea su griglia 48, tessera azzurra chiara con angoli arrotondati, tratto blu CTA.
+// Disegni in src/data/trustIcons.ts.
 import { trustIcons, type TrustIconName } from '../data/trustIcons';
 
 interface Props {
@@ -11,10 +14,10 @@ const { name } = Astro.props;
 
 <span class="treatment-trust-icon" aria-hidden="true">
   <svg
-    viewBox="0 0 24 24"
+    viewBox="0 0 48 48"
     fill="none"
     stroke="currentColor"
-    stroke-width="1.5"
+    stroke-width="1.8"
     stroke-linecap="round"
     stroke-linejoin="round"
     focusable="false"
@@ -24,32 +27,34 @@ const { name } = Astro.props;
 
 <style>
   .treatment-trust-icon {
-    width: 36px;
-    height: 36px;
+    width: 48px;
+    height: 48px;
     display: inline-grid;
-    flex: 0 0 36px;
+    flex: 0 0 48px;
     place-items: center;
-    border: 1px solid rgba(var(--brand-blue-rgb), 0.45);
-    border-radius: 50%;
-    background: rgba(var(--brand-blue-rgb), 0.12);
-    color: var(--brand-blue);
+    border: 1px solid rgba(var(--brand-blue-rgb), 0.22);
+    border-radius: 14px;
+    background: var(--soft-blue-bg);
+    color: var(--brand-cta);
+    box-shadow: 0 8px 18px rgba(var(--brand-primary-dark-rgb), 0.18);
   }
 
   svg {
-    width: 20px;
-    height: 20px;
+    width: 34px;
+    height: 34px;
   }
 
   @media (max-width: 720px) {
     .treatment-trust-icon {
-      width: 32px;
-      height: 32px;
-      flex-basis: 32px;
+      width: 42px;
+      height: 42px;
+      flex-basis: 42px;
+      border-radius: 12px;
     }
 
     svg {
-      width: 18px;
-      height: 18px;
+      width: 30px;
+      height: 30px;
     }
   }
 </style>
