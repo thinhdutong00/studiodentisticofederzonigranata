@@ -1,13 +1,13 @@
 /*
   Tema per /richiesta/ e /richiedi-una-visita/ (solo queste due pagine).
   Stile Apple, come il modulo di prova del 09/12/2026 e il modulo Apple Business:
-  fondo grigio chiaro, scheda bianca, scelte con bordo sottile e testo regolare,
+  fondo bianco su tutta la pagina, scelte con bordo sottile e testo regolare,
   campi alti 56 px con etichetta piccola in alto, pulsanti blu Apple con angoli da 12 px.
   Layout e comportamento condivisi (booking-questionnaire.css e script della pagina) restano invariati.
   `:not(#rq)` serve solo ad alzare la priorità sopra le regole condivise con :has().
 */
 body:has(.request-page.booking-questionnaire) {
-  background: #f5f5f7 !important;
+  background: #fff !important;
 }
 
 body .request-page.booking-questionnaire {
@@ -26,7 +26,7 @@ body .request-page.booking-questionnaire {
   --rq-text: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --rq-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
   padding: 44px 16px 80px !important;
-  background: var(--rq-soft) !important;
+  background: #fff !important;
   color: var(--rq-ink) !important;
   font-family: var(--rq-text) !important;
   font-size: 17px !important;
@@ -37,7 +37,7 @@ body .request-page.booking-questionnaire {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Scheda bianca */
+/* Colonna centrale del modulo, sullo stesso fondo bianco della pagina */
 body .request-page.booking-questionnaire .request-shell {
   width: min(680px, 100%) !important;
 }
@@ -46,7 +46,7 @@ body .request-page.booking-questionnaire .request-form {
   padding: 40px 40px 32px !important;
   border-radius: 18px !important;
   background: #fff !important;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.035), 0 6px 24px rgba(0, 0, 0, 0.04) !important;
+  box-shadow: none !important;
   color: var(--rq-ink) !important;
 }
 
@@ -517,13 +517,13 @@ body .request-page.booking-questionnaire .request-error:empty {
   display: none;
 }
 
-/* Pulsanti: riga in fondo alla scheda, separata da una linea */
+/* Pulsanti: riga in fondo al modulo, separata da una linea */
 body .request-page.booking-questionnaire .request-actions:not(#rq) {
   width: auto;
   flex-direction: row;
   gap: 12px !important;
-  margin: 32px -40px -32px !important;
-  padding: 22px 40px 32px;
+  margin: 32px 0 -32px !important;
+  padding: 22px 0 32px;
   border-top: 1px solid var(--rq-hair);
 }
 
@@ -662,8 +662,8 @@ body .request-page.booking-questionnaire :is(.multistep-backbar, .booking-privac
   }
 
   body .request-page.booking-questionnaire .request-actions:not(#rq) {
-    margin: 26px -20px -20px !important;
-    padding: 18px 20px 22px;
+    margin: 26px 0 -20px !important;
+    padding: 18px 0 22px;
   }
 
   /* Primo passaggio su mobile: la scelta fa avanzare da sola e non c'è nessun pulsante da mostrare. */
