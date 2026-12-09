@@ -5,14 +5,22 @@ import test from 'node:test';
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 
 test('le pagine trattamento mostrano stelle e recensioni Google sotto la descrizione', () => {
-  const page = read('src/components/TreatmentMarketingPage.astro');
-  const lead = page.indexOf('<p class="treatment-lead">');
-  const reviews = page.indexOf('<a class="treatment-reviews" href="/recensioni/">');
-  const trust = page.indexOf('<ul class="treatment-trust-list"');
-  assert.ok(lead > 0 && reviews > lead && trust > reviews, 'recensioni tra descrizione ed elenco');
-  assert.ok(page.includes('Leggi le recensioni'));
-  assert.ok(page.includes('fill: #fbbc04;'), 'stelle gialle');
-  // Numeri presi dalle schede Google delle sedi, non scritti a mano nel componente.
-  assert.ok(page.includes("import { officePages } from '../data/officePages';"));
-  assert.ok(page.includes('office.google.reviewCount') && page.includes('office.google.rating'));
+  for (const [file, leadClass, trustClass] of [
+    ['src/components/TreatmentMarketingPage.astro', 'class="treatment-lead"', 'class="treatment-trust-list"'],
+    ['src/pages/sbiancamento.astro', 'class="whitening-lead"', 'class="whitening-trust-list"'],
+  ]) {
+    const page = read(file);
+    const lead = page.indexOf(leadClass);
+    const reviews = page.indexOf('<GoogleReviewsBadge />');
+    const trust = page.indexOf(trustClass);
+    assert.ok(lead > 0 && reviews > lead && trust > reviews, `${file}: recensioni tra descrizione ed elenco`);
+  }
+});
+
+test('il riquadro recensioni usa i numeri delle schede Google delle sedi', () => {
+  const badge = read('src/components/GoogleReviewsBadge.astro');
+  assert.ok(badge.includes('href="/recensioni/"') && badge.includes('Leggi le recensioni'));
+  assert.ok(badge.includes('fill: #fbbc04;'), 'stelle gialle');
+  assert.ok(badge.includes("import { officePages } from '../data/officePages';"));
+  assert.ok(badge.includes('office.google.reviewCount') && badge.includes('office.google.rating'));
 });
