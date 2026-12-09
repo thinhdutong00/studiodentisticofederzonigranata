@@ -1,7 +1,7 @@
 ---
 // Icona dell'elenco nell'apertura delle pagine trattamento.
 // Stesso stile delle icone del menu «Casi clinici» (TreatmentIcon.astro e .clinical-mega-icon in BaseLayout):
-// disegno a linea su griglia 48, tessera azzurra chiara con angoli arrotondati, tratto blu CTA.
+// disegno a linea su griglia 48, senza sfondo, nell'azzurro del brand (fondo scuro dell'apertura).
 // Disegni in src/data/trustIcons.ts.
 import { trustIcons, type TrustIconName } from '../data/trustIcons';
 
@@ -27,34 +27,29 @@ const { name } = Astro.props;
 
 <style>
   .treatment-trust-icon {
-    width: 48px;
-    height: 48px;
+    width: 36px;
+    height: 36px;
     display: inline-grid;
-    flex: 0 0 48px;
+    flex: 0 0 36px;
     place-items: center;
-    border: 1px solid rgba(var(--brand-blue-rgb), 0.22);
-    border-radius: 14px;
-    background: var(--soft-blue-bg);
-    color: var(--brand-cta);
-    box-shadow: 0 8px 18px rgba(var(--brand-primary-dark-rgb), 0.18);
+    color: var(--brand-blue);
   }
 
   svg {
-    width: 34px;
-    height: 34px;
+    width: 36px;
+    height: 36px;
   }
 
   @media (max-width: 720px) {
     .treatment-trust-icon {
-      width: 42px;
-      height: 42px;
-      flex-basis: 42px;
-      border-radius: 12px;
+      width: 32px;
+      height: 32px;
+      flex-basis: 32px;
     }
 
     svg {
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
     }
   }
 </style>
