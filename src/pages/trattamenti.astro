@@ -93,7 +93,7 @@ const treatments = site.treatmentMenu
             <details class="treatment-item" name="treatments-list">
               <summary>
                 <h3>{treatment.title}</h3>
-                <i aria-hidden="true"></i>
+                <span class="treatment-item-arrow" aria-hidden="true"><CtaArrowIcon /></span>
               </summary>
               <div class="treatment-item-content">
                 <p>{treatment.description}</p>
@@ -294,33 +294,28 @@ const treatments = site.treatmentMenu
     line-height: 1.08;
   }
 
-  .treatment-item i {
-    position: relative;
+  /* Freccia come in «Tutti i trattamenti» del menu (cerchio con ↗), a colori invertiti
+     perché qui il fondo è chiaro. Aperta, la freccia ruota verso il basso. */
+  .treatment-item-arrow {
     width: 36px;
     height: 36px;
+    display: grid;
+    place-items: center;
     border-radius: 50%;
     background: var(--brand-cta);
+    color: var(--surface-white);
+    font-size: 15px;
+    transition:
+      background-color 160ms ease,
+      transform 200ms ease;
   }
 
-  .treatment-item i::before,
-  .treatment-item i::after {
-    content: "";
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 15px;
-    height: 2px;
-    background: var(--surface-white);
-    transform: translate(-50%, -50%);
+  .treatment-item summary:hover .treatment-item-arrow {
+    background: var(--brand-cta-hover);
   }
 
-  .treatment-item i::after {
-    transform: translate(-50%, -50%) rotate(90deg);
-    transition: opacity 140ms ease;
-  }
-
-  .treatment-item[open] i::after {
-    opacity: 0;
+  .treatment-item[open] .treatment-item-arrow {
+    transform: rotate(90deg);
   }
 
   .treatment-item-content {
@@ -597,9 +592,10 @@ const treatments = site.treatmentMenu
       line-height: 30px;
     }
 
-    .treatment-item i {
+    .treatment-item-arrow {
       width: 30px;
       height: 30px;
+      font-size: 13px;
     }
 
     .treatment-item-content {
