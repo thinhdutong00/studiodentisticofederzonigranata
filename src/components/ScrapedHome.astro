@@ -2636,16 +2636,10 @@ const locationOffices = site.offices.map((office) => {
       line-height: 23.2px;
     }
 
+    /* Stesso filtro delle landing /visita-ortodonzia/ e /visita-parodontologia/ da cellulare
+       (LandingTreatmentHero.astro, .treatment-hero-portrait::after). Da computer era già uguale. */
     .scraped-hero-shade {
-      background: linear-gradient(
-        0deg,
-        rgba(var(--brand-primary-dark-rgb), 1) 0%,
-        rgba(var(--brand-primary-dark-rgb), 0.98) 12%,
-        rgba(var(--brand-primary-dark-rgb), 0.82) 25%,
-        rgba(var(--brand-primary-dark-rgb), 0.54) 39%,
-        rgba(var(--brand-primary-dark-rgb), 0.18) 52%,
-        rgba(var(--brand-primary-dark-rgb), 0) 64%
-      );
+      background: linear-gradient(180deg, rgb(29 29 29 / .2), rgb(29 29 29 / .8) 42%, var(--text-dark) 76%);
     }
 
     .scraped-pretitle {

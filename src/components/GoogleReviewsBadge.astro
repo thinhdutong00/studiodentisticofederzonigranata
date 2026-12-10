@@ -3,6 +3,20 @@
 // I numeri sono quelli delle schede Google delle due sedi, gli stessi delle pagine sede
 // (src/data/officePages.ts): si aggiornano lì.
 import { officePages } from '../data/officePages';
+import { orthodonticReviews } from '../data/orthodonticReviews';
+import { patientReviews } from '../data/reviews';
+
+// Riquadri con le persone che hanno lasciato una recensione Google, come nell'apertura
+// delle landing /visita-ortodonzia/ e /visita-parodontologia/ (LandingTreatmentHero.astro).
+const reviewerNames = ['Francesca Tassinari', 'Emilio Spanghero', 'Rosa Castelluccio'];
+const knownReviewers: { author: string; avatar?: string }[] = [...patientReviews, ...orthodonticReviews];
+const reviewers = reviewerNames
+  .map((name) => knownReviewers.find((review) => review.author === name))
+  .filter((review): review is { author: string; avatar?: string } => Boolean(review))
+  .map((review) => ({
+    avatar: review.avatar,
+    initial: Array.from(review.author.trim())[0]?.toLocaleUpperCase('it-IT') || 'P',
+  }));
 
 const googleProfiles = Object.values(officePages).map((office) => ({
   city: office.city,
@@ -14,6 +28,17 @@ const starPath = 'M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3
 ---
 
 <a class="treatment-reviews" href="/recensioni/">
+  <span class="treatment-reviews-avatars" aria-hidden="true">
+    {reviewers.map((reviewer) => (
+      <span>
+        {reviewer.avatar ? (
+          <img src={reviewer.avatar} alt="" width="72" height="72" loading="lazy" decoding="async" />
+        ) : (
+          reviewer.initial
+        )}
+      </span>
+    ))}
+  </span>
   <span class="treatment-reviews-stars" aria-hidden="true">
     {Array.from({ length: 5 }, () => (
       <svg viewBox="0 0 24 24" width="20" height="20" focusable="false"><path d={starPath} /></svg>
@@ -41,6 +66,44 @@ const starPath = 'M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3
     letter-spacing: -0.2px;
     line-height: 1.3;
     text-decoration: none;
+  }
+
+  .treatment-reviews-avatars {
+    display: inline-flex;
+    padding-left: 10px;
+  }
+
+  .treatment-reviews-avatars span {
+    display: grid;
+    place-items: center;
+    width: 37px;
+    height: 37px;
+    box-sizing: border-box;
+    margin-left: -10px;
+    overflow: hidden;
+    border: 2px solid var(--brand-primary-dark);
+    border-radius: 50%;
+    background: var(--soft-blue-bg);
+    color: var(--brand-cta);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .treatment-reviews-avatars span:nth-child(2) {
+    background: var(--brand-blue);
+    color: var(--brand-primary-dark);
+  }
+
+  .treatment-reviews-avatars span:nth-child(3) {
+    background: var(--border);
+  }
+
+  .treatment-reviews-avatars img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 
   .treatment-reviews-stars {
@@ -97,6 +160,11 @@ const starPath = 'M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3
     .treatment-reviews-stars svg {
       width: 18px;
       height: 18px;
+    }
+
+    .treatment-reviews-avatars span {
+      width: 34px;
+      height: 34px;
     }
   }
 </style>
