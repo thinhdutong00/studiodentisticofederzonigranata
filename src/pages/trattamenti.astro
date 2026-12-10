@@ -97,9 +97,17 @@ const treatments = site.treatmentMenu
               </summary>
               <div class="treatment-item-content">
                 <p>{treatment.description}</p>
-                <a class="treatment-item-link" href={treatment.href}>
-                  Scopri il trattamento <CtaArrowIcon className="ui-glyph" />
-                </a>
+                <div class="treatment-item-actions">
+                  <a class="treatment-item-link" href={treatment.href}>
+                    Scopri il trattamento <CtaArrowIcon className="ui-glyph" />
+                  </a>
+                  <a
+                    class="treatment-item-link treatment-item-link-request"
+                    href={`/richiesta/?trattamento=${encodeURIComponent(treatment.label)}`}
+                  >
+                    Richiedi una visita <CtaArrowIcon className="ui-glyph" />
+                  </a>
+                </div>
               </div>
             </details>
           ))}
@@ -329,17 +337,24 @@ const treatments = site.treatmentMenu
     line-height: 1.48;
   }
 
+  .treatment-item-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 28px;
+  }
+
+  /* «Scopri il trattamento» con bordo; «Richiedi una visita» pieno: più spazio al modulo. */
   .treatments-page .treatment-item-link {
     min-height: 60px;
     display: inline-flex;
     align-items: center;
     gap: 14px;
-    margin-top: 28px;
     border: 1px solid var(--brand-cta);
     border-radius: 8px;
     padding: 0 26px;
-    background: var(--brand-cta);
-    color: var(--surface-white);
+    background: var(--surface-white);
+    color: var(--brand-cta);
     font-size: 16px;
     font-weight: 500;
     letter-spacing: var(--treatments-letter-spacing);
@@ -351,6 +366,18 @@ const treatments = site.treatmentMenu
 
   .treatments-page .treatment-item-link:hover,
   .treatments-page .treatment-item-link:focus-visible {
+    border-color: var(--brand-cta-hover);
+    background: var(--soft-blue-bg);
+    color: var(--brand-cta-hover);
+  }
+
+  .treatments-page .treatment-item-link-request {
+    background: var(--brand-cta);
+    color: var(--surface-white);
+  }
+
+  .treatments-page .treatment-item-link-request:hover,
+  .treatments-page .treatment-item-link-request:focus-visible {
     border-color: var(--brand-cta-hover);
     background: var(--brand-cta-hover);
     color: var(--surface-white);
@@ -584,12 +611,17 @@ const treatments = site.treatmentMenu
       line-height: 25px;
     }
 
+    .treatment-item-actions {
+      display: grid;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
     .treatments-page .treatment-item-link {
       width: 100%;
       min-height: 56px;
       box-sizing: border-box;
       justify-content: space-between;
-      margin-top: 22px;
       padding: 0 24px;
     }
 
