@@ -20,8 +20,8 @@ const objectiveInvitations = Object.freeze({
 });
 
 const assessment = Object.freeze({
-  src: '/assets/optimized/parodontologia-controllo-gengive.webp',
-  alt: 'Controllo odontoiatrico delle gengive durante una visita',
+  src: '/assets/optimized/parodontologia-gengive-infiammate-1200.webp',
+  alt: 'Illustrazione di gengive infiammate con tartaro e perdita del sostegno del dente',
   width: 1200,
   height: 900,
 });

@@ -68,8 +68,8 @@ export const periodontalTopics = [
       'Alito cattivo o sapore sgradevole',
       'Infiammazione che si ripresenta',
     ],
-    image: '/assets/optimized/parodontologia-controllo-gengive.webp',
-    alt: 'Controllo delle gengive con strumenti odontoiatrici',
+    image: '/assets/optimized/parodontologia-gengive-infiammate-1200.webp',
+    alt: 'Illustrazione di gengive infiammate con tartaro e perdita del sostegno del dente',
     ctaLabel: 'Prenota una visita',
   },
   {
@@ -233,8 +233,8 @@ export const periodontalLandingAssets = {
     height: 480,
   },
   gumCheck: {
-    src: '/assets/optimized/parodontologia-controllo-gengive.webp',
-    alt: 'Controllo odontoiatrico delle gengive',
+    src: '/assets/optimized/parodontologia-gengive-infiammate-1200.webp',
+    alt: 'Illustrazione di gengive infiammate con tartaro e perdita del sostegno del dente',
     width: 1200,
     height: 900,
   },

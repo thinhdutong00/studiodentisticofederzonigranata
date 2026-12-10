@@ -112,7 +112,7 @@ test('bleeding, mobility, breath and generic answers show an assessment image wi
       assert.equal(result.caseId, '');
       assert.equal(result.before, null);
       assert.equal(result.after, null);
-      assert.equal(result.image.src, '/assets/optimized/parodontologia-controllo-gengive.webp');
+      assert.equal(result.image.src, '/assets/optimized/parodontologia-gengive-infiammate-1200.webp');
       assert.match(result.image.alt, /Controllo odontoiatrico delle gengive/);
       assert.equal(result.visualCaption, 'La visita permette di valutare le gengive e i tessuti che sostengono i denti.');
       assert.doesNotMatch(result.image.alt + result.visualCaption, /prima|dopo|esito|trattamento|risultato/);

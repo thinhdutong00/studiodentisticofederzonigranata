@@ -670,7 +670,7 @@ export const treatmentMarketingPages = {
     ],
     finalKicker: 'Gengive che chiedono attenzione?',
     finalTitle: 'La salute del sorriso comincia dalle gengive.',
-    ogImage: '/assets/menu/casi-clinici-parodontologia.png',
+    ogImage: '/assets/menu/casi-clinici-parodontologia-paziente.jpg',
   },
   '/protesi-fissa-mobile/': {
     seoTitle: 'Protesi fissa e mobile',
