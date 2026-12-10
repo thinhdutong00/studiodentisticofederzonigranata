@@ -87,8 +87,45 @@ const heroTitleClass = config.heroTitle.length > 35 ? 'is-extra-long' : config.h
             <span>{section.title}</span>
             <i aria-hidden="true"></i>
           </summary>
-          <div class="treatment-detail-content">
-            {'paragraphs' in section && section.paragraphs?.map((paragraph) => <p>{paragraph}</p>)}
+          <div class:list={['treatment-detail-content', { 'has-video': 'video' in section && section.video }]}>
+            {'video' in section && section.video ? (
+              <>
+                <div class="treatment-detail-text">
+                  {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+                </div>
+                <figure
+                  class="treatment-video"
+                  data-treatment-video
+                  data-video-id={section.video.youtubeId}
+                  data-video-title={section.video.title}
+                >
+                  <div class="treatment-video-frame" data-treatment-video-frame>
+                    <button
+                      class="treatment-video-poster"
+                      type="button"
+                      aria-label={`Riproduci il video: ${section.video.title}`}
+                      data-treatment-video-play
+                    >
+                      <img
+                        src={section.video.thumbnail}
+                        alt={section.video.thumbnailAlt}
+                        width="960"
+                        height="540"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <svg class="treatment-video-play" viewBox="0 0 68 48" aria-hidden="true">
+                        <path d="M66.6 7.5a8.3 8.3 0 0 0-5.8-5.9C55.6.2 34 .2 34 .2S12.4.2 7.2 1.6a8.3 8.3 0 0 0-5.8 5.9C0 12.7 0 24 0 24s0 11.3 1.4 16.5a8.3 8.3 0 0 0 5.8 5.9C12.4 47.8 34 47.8 34 47.8s21.6 0 26.8-1.4a8.3 8.3 0 0 0 5.8-5.9C68 35.3 68 24 68 24s0-11.3-1.4-16.5Z"></path>
+                        <path class="treatment-video-play-icon" d="m27.2 34.2 17.9-10.2-17.9-10.2v20.4Z"></path>
+                      </svg>
+                    </button>
+                  </div>
+                  <figcaption>Il video viene caricato da YouTube quando premi play.</figcaption>
+                </figure>
+              </>
+            ) : (
+              'paragraphs' in section && section.paragraphs?.map((paragraph) => <p>{paragraph}</p>)
+            )}
             {'faqs' in section && section.faqs && (
               <div class="treatment-faq-grid">
                 {section.faqs.map((item) => (
@@ -133,6 +170,44 @@ const heroTitleClass = config.heroTitle.length > 35 ? 'is-extra-long' : config.h
 
   <TreatmentPrefooterCta title={config.finalTitle} href={requestHref} />
 </article>
+
+<script>
+  // Video nella fisarmonica: l'anteprima è sul sito; il lettore YouTube
+  // (youtube-nocookie) si carica solo quando la persona preme play e resta nella pagina.
+  document.querySelectorAll<HTMLElement>('[data-treatment-video]').forEach((root) => {
+    const frame = root.querySelector<HTMLElement>('[data-treatment-video-frame]');
+    const poster = root.querySelector<HTMLButtonElement>('[data-treatment-video-play]');
+    const videoId = root.dataset.videoId;
+
+    if (!frame || !poster || !videoId) return;
+
+    const stopVideo = () => {
+      frame.querySelector('iframe')?.remove();
+      poster.hidden = false;
+    };
+
+    poster.addEventListener('click', () => {
+      if (frame.querySelector('iframe')) return;
+
+      const player = document.createElement('iframe');
+      player.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0&playsinline=1`;
+      player.title = root.dataset.videoTitle || 'Video dello studio';
+      player.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      player.allowFullscreen = true;
+      player.referrerPolicy = 'strict-origin-when-cross-origin';
+
+      poster.hidden = true;
+      frame.append(player);
+      player.focus();
+    });
+
+    // Se la sezione della fisarmonica si chiude, il video si ferma.
+    const details = root.closest('details');
+    details?.addEventListener('toggle', () => {
+      if (!details.open) stopVideo();
+    });
+  });
+</script>
 
 <style>
   .treatment-marketing {
@@ -431,7 +506,8 @@ const heroTitleClass = config.heroTitle.length > 35 ? 'is-extra-long' : config.h
     padding: 0 0 clamp(36px, 5vw, 70px);
   }
 
-  .treatment-detail-content > p {
+  .treatment-detail-content > p,
+  .treatment-detail-text > p {
     margin: 0;
     color: var(--text-dark);
     font-size: clamp(18px, 1.55vw, 24px);
@@ -440,8 +516,89 @@ const heroTitleClass = config.heroTitle.length > 35 ? 'is-extra-long' : config.h
     line-height: 1.48;
   }
 
-  .treatment-detail-content > p + p {
+  .treatment-detail-content > p + p,
+  .treatment-detail-text > p + p {
     margin-top: 18px;
+  }
+
+  .treatment-detail-content.has-video {
+    max-width: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: clamp(32px, 4vw, 72px);
+    align-items: start;
+  }
+
+  .treatment-video {
+    margin: 0;
+  }
+
+  .treatment-video-frame {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    border-radius: 8px;
+    background: var(--tm-dark);
+  }
+
+  .treatment-video-poster,
+  .treatment-video-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .treatment-video-poster {
+    display: block;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .treatment-video-poster[hidden] {
+    display: none;
+  }
+
+  .treatment-video-poster img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+
+  .treatment-video-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 68px;
+    height: 48px;
+    transform: translate(-50%, -50%);
+    fill: rgba(33, 33, 33, 0.8);
+    transition: fill 160ms ease;
+  }
+
+  .treatment-video-play .treatment-video-play-icon {
+    fill: var(--surface-white);
+  }
+
+  .treatment-video-poster:hover .treatment-video-play,
+  .treatment-video-poster:focus-visible .treatment-video-play {
+    fill: #ff0000;
+  }
+
+  .treatment-video-poster:focus-visible {
+    outline: 3px solid var(--tm-accent);
+    outline-offset: -3px;
+  }
+
+  .treatment-video figcaption {
+    margin-top: 10px;
+    color: var(--muted-text);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.4;
   }
 
   .treatment-faq-grid {
@@ -543,6 +700,15 @@ const heroTitleClass = config.heroTitle.length > 35 ? 'is-extra-long' : config.h
     .treatment-hero-grid {
       grid-template-columns: 1fr;
       gap: 50px;
+    }
+
+    .treatment-detail-content.has-video {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    .treatment-video {
+      width: min(100%, 720px);
     }
 
     .treatment-form {
@@ -659,7 +825,8 @@ const heroTitleClass = config.heroTitle.length > 35 ? 'is-extra-long' : config.h
       padding-bottom: 36px;
     }
 
-    .treatment-detail-content > p {
+    .treatment-detail-content > p,
+    .treatment-detail-text > p {
       font-size: 17px;
       line-height: 25px;
     }

@@ -1,8 +1,16 @@
 import type { TrustIconName } from './trustIcons';
 
+export type TreatmentMarketingSectionVideo = {
+  youtubeId: string;
+  title: string;
+  thumbnail: string;
+  thumbnailAlt: string;
+};
+
 export type TreatmentMarketingSection = {
   title: string;
   paragraphs: string[];
+  video?: TreatmentMarketingSectionVideo;
 };
 
 export type TreatmentMarketingFaq = {
@@ -561,6 +569,12 @@ export const treatmentMarketingPages = {
           'La parodontologia previene, diagnostica e tratta gengivite e parodontite, condizioni legate all’accumulo di biofilm e alla risposta infiammatoria dell’organismo. L’obiettivo è controllare l’infiammazione e preservare, quando possibile, i tessuti che sostengono i denti.',
           'Nella parodontite il supporto osseo già perso non torna automaticamente alla condizione iniziale. La terapia può stabilizzare la malattia e, in situazioni selezionate, includere procedure chirurgiche o rigenerative, senza poter garantire lo stesso esito per ogni dente.',
         ],
+        video: {
+          youtubeId: 'duQkrgi6-_c',
+          title: 'Parodontologia',
+          thumbnail: '/assets/video-thumbnails/duQkrgi6-_c-960.webp',
+          thumbnailAlt: 'Video sulla parodontologia dello Studio Dentistico Federzoni Granata',
+        },
       },
       {
         title: 'Per chi è indicato',
