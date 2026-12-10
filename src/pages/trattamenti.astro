@@ -95,6 +95,15 @@ const treatments = site.treatmentMenu
                 <h3>{treatment.title}</h3>
                 <span class="treatment-item-arrow" aria-hidden="true"><CtaArrowIcon /></span>
               </summary>
+              <img
+                class="treatment-item-media"
+                src={`/assets/trattamenti/${treatment.href.replaceAll('/', '')}-720.webp`}
+                alt={treatment.title}
+                width="720"
+                height="720"
+                loading="lazy"
+                decoding="async"
+              />
               <div class="treatment-item-content">
                 <p>{treatment.description}</p>
                 <div class="treatment-item-actions">
@@ -321,6 +330,84 @@ const treatments = site.treatmentMenu
   .treatment-item-content {
     max-width: 1040px;
     padding: 0 0 clamp(36px, 5vw, 70px);
+  }
+
+  /* Immagine quadrata con angoli smussati: compare quando la voce si apre. */
+  .treatment-item-media {
+    display: block;
+    width: min(100%, 420px);
+    height: auto;
+    aspect-ratio: 1;
+    margin: 0 0 24px;
+    border-radius: 20px;
+    object-fit: cover;
+    background: var(--soft-blue-bg);
+  }
+
+  .treatment-item[open] .treatment-item-media {
+    animation: treatment-media-in 320ms ease both;
+  }
+
+  @keyframes treatment-media-in {
+    from {
+      opacity: 0;
+      transform: scale(0.97);
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* Da computer: immagine a sinistra, alta dal titolo alla riga dei pulsanti.
+     La griglia sul <details> richiede ::details-content; senza, l'immagine resta sopra il testo. */
+  @supports selector(::details-content) {
+    @media (min-width: 981px) {
+      .treatment-item {
+        --treatment-media-size: clamp(280px, 24vw, 360px);
+        --treatment-summary-space: clamp(24px, 3vw, 42px);
+      }
+
+      .treatment-item[open] {
+        display: grid;
+        grid-template-columns: var(--treatment-media-size) minmax(0, 1fr);
+        grid-template-rows: auto 1fr;
+        column-gap: clamp(32px, 3.5vw, 56px);
+        padding-bottom: clamp(36px, 5vw, 70px);
+      }
+
+      .treatment-item[open]::details-content {
+        display: contents;
+      }
+
+      .treatment-item[open] summary {
+        grid-column: 2;
+        grid-row: 1;
+      }
+
+      .treatment-item[open] .treatment-item-media {
+        grid-column: 1;
+        grid-row: 1 / 3;
+        align-self: start;
+        width: var(--treatment-media-size);
+        height: var(--treatment-media-size);
+        margin: var(--treatment-summary-space) 0 0;
+      }
+
+      .treatment-item[open] .treatment-item-content {
+        grid-column: 2;
+        grid-row: 2;
+        display: flex;
+        flex-direction: column;
+        padding-bottom: 0;
+      }
+
+      .treatment-item[open] .treatment-item-actions {
+        margin-top: auto;
+        padding-top: 28px;
+      }
+    }
   }
 
   .treatment-item-content p {
