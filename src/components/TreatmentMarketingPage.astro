@@ -120,10 +120,10 @@ const heroTitleClass = config.heroTitle.length > 35 ? 'is-extra-long' : config.h
                       </svg>
                     </button>
                   </div>
-                  {section.video.speaker && (
+                  {section.video.caption && (
                     <figcaption>
-                      <strong>{section.video.speaker}</strong>
-                      {section.video.speakerRole && <span>{section.video.speakerRole}</span>}
+                      <strong>{section.video.caption}</strong>
+                      {section.video.captionDetail && <span>{section.video.captionDetail}</span>}
                     </figcaption>
                   )}
                 </figure>

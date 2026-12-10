@@ -5,8 +5,8 @@ export type TreatmentMarketingSectionVideo = {
   title: string;
   thumbnail: string;
   thumbnailAlt: string;
-  speaker?: string;
-  speakerRole?: string;
+  caption?: string;
+  captionDetail?: string;
 };
 
 export type TreatmentMarketingSection = {
@@ -387,6 +387,14 @@ export const treatmentMarketingPages = {
           'L’ortodonzia sposta gradualmente i denti per correggere affollamenti, spazi e alcune alterazioni del morso. Una posizione più favorevole può facilitare igiene e funzione, oltre a modificare l’armonia del sorriso nei limiti consentiti dall’anatomia individuale.',
           'Il trattamento non riguarda solo denti dritti: salute gengivale, supporto osseo, crescita, articolazioni e stabilità vanno considerate insieme. Apparecchi fissi, dispositivi rimovibili e allineatori hanno possibilità e limiti differenti.',
         ],
+        video: {
+          youtubeId: 'q5p5IeySR6Q',
+          title: 'Ortodonzia',
+          thumbnail: '/assets/video-thumbnails/q5p5IeySR6Q-960.webp',
+          thumbnailAlt: 'Allineatore trasparente nel video sull’ortodonzia dello studio',
+          caption: 'Ortodonzia tradizionale e invisibile',
+          captionDetail: 'Video dello Studio Dentistico Federzoni Granata',
+        },
       },
       {
         title: 'Per chi è indicato',
@@ -479,6 +487,14 @@ export const treatmentMarketingPages = {
           'Le ricostruzioni estetiche dirette e le faccette in composito possono correggere piccoli difetti di forma, bordi usurati o fratturati, spazi localizzati e alcune discromie. Il materiale viene applicato e modellato direttamente sul dente per integrarsi con il sorriso.',
           'Rispetto a soluzioni indirette, il composito consente spesso un intervento più conservativo e facilmente riparabile. Ha però limiti di resistenza, brillantezza e stabilità cromatica: indicazione e aspettative vanno condivise prima del trattamento.',
         ],
+        video: {
+          youtubeId: '5hZsvBc3gMI',
+          title: 'Faccette',
+          thumbnail: '/assets/video-thumbnails/5hZsvBc3gMI-960.webp',
+          thumbnailAlt: 'Il Dottor Stefano Granata nel video sulle faccette',
+          caption: 'Dottor Stefano Granata',
+          captionDetail: 'Odontoiatra, titolare dello Studio Dentistico Federzoni Granata',
+        },
       },
       {
         title: 'Per chi è indicato',
@@ -493,6 +509,14 @@ export const treatmentMarketingPages = {
           'Fotografie, analisi estetica e scelta del colore aiutano a definire il progetto; quando utile, una simulazione consente di discuterne forma e proporzioni. Il dente viene preparato solo quanto necessario, isolato e stratificato con compositi di tonalità differenti, quindi rifinito e lucidato.',
           'Prima di iniziare è importante stabilizzare salute orale e igiene. Se è previsto uno sbiancamento, la sequenza va pianificata perché il composito non cambia colore come lo smalto; eventuali abitudini di serramento vengono considerate per proteggere il restauro.',
         ],
+        video: {
+          youtubeId: 'n2BLaCjD0ig',
+          title: 'Previsualizzazione del sorriso',
+          thumbnail: '/assets/video-thumbnails/n2BLaCjD0ig-960.webp',
+          thumbnailAlt: 'Il Dottor Stefano Granata nel video sulla previsualizzazione del sorriso',
+          caption: 'Dottor Stefano Granata',
+          captionDetail: 'Odontoiatra, titolare dello Studio Dentistico Federzoni Granata',
+        },
       },
       {
         title: 'Dopo il trattamento',
@@ -576,8 +600,8 @@ export const treatmentMarketingPages = {
           title: 'Parodontologia',
           thumbnail: '/assets/video-thumbnails/duQkrgi6-_c-960.webp',
           thumbnailAlt: 'Il Dottor Stefano Granata nel video sulla parodontologia',
-          speaker: 'Dottor Stefano Granata',
-          speakerRole: 'Odontoiatra, titolare dello Studio Dentistico Federzoni Granata',
+          caption: 'Dottor Stefano Granata',
+          captionDetail: 'Odontoiatra, titolare dello Studio Dentistico Federzoni Granata',
         },
       },
       {
@@ -763,6 +787,14 @@ export const treatmentMarketingPages = {
           'Le faccette sono sottili restauri realizzati in laboratorio e applicati sulla superficie visibile dei denti anteriori. Possono modificare forma, proporzioni, colore, piccoli spazi o alcuni segni di usura, quando vi sono condizioni adeguate.',
           'La ceramica non è la risposta automatica a ogni richiesta estetica. Sbiancamento, restauri diretti in composito o ortodonzia possono essere più adatti quando permettono di raggiungere l’obiettivo con un intervento meno esteso.',
         ],
+        video: {
+          youtubeId: '5hZsvBc3gMI',
+          title: 'Faccette',
+          thumbnail: '/assets/video-thumbnails/5hZsvBc3gMI-960.webp',
+          thumbnailAlt: 'Il Dottor Stefano Granata nel video sulle faccette',
+          caption: 'Dottor Stefano Granata',
+          captionDetail: 'Odontoiatra, titolare dello Studio Dentistico Federzoni Granata',
+        },
       },
       {
         title: 'Per chi è indicato',
@@ -777,6 +809,14 @@ export const treatmentMarketingPages = {
           'La pianificazione comprende visita, fotografie, scansioni o impronte e analisi del sorriso. Quando utile, una simulazione o un mock-up consente di osservare forme e proporzioni prima di intervenire sui denti.',
           'La preparazione può essere molto contenuta, ma dipende dalla posizione, dal colore e dalla quantità di tessuto disponibile. Dopo le prove, le faccette vengono adesivamente cementate seguendo il progetto concordato.',
         ],
+        video: {
+          youtubeId: 'n2BLaCjD0ig',
+          title: 'Previsualizzazione del sorriso',
+          thumbnail: '/assets/video-thumbnails/n2BLaCjD0ig-960.webp',
+          thumbnailAlt: 'Il Dottor Stefano Granata nel video sulla previsualizzazione del sorriso',
+          caption: 'Dottor Stefano Granata',
+          captionDetail: 'Odontoiatra, titolare dello Studio Dentistico Federzoni Granata',
+        },
       },
       {
         title: 'Dopo il trattamento',
