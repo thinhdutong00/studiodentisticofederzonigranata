@@ -1030,11 +1030,13 @@ const locationOffices = site.offices.map((office) => {
     object-position: center;
   }
 
+  /* Filtro della hero come nelle landing /visita-ortodonzia/ e /visita-parodontologia/
+     (LandingTreatmentHero.astro, .treatment-hero-portrait::after), su tutte le larghezze. */
   .scraped-hero-shade {
     position: absolute;
     inset: 0;
     z-index: 1;
-    background: linear-gradient(180deg, rgb(29 29 29 / .38), rgb(29 29 29 / .78) 44%, rgb(29 29 29 / .98));
+    background: linear-gradient(180deg, rgb(29 29 29 / .2), rgb(29 29 29 / .8) 42%, var(--text-dark) 76%);
   }
 
   .scraped-hero-copy {
@@ -2636,11 +2638,6 @@ const locationOffices = site.offices.map((office) => {
       line-height: 23.2px;
     }
 
-    /* Stesso filtro delle landing /visita-ortodonzia/ e /visita-parodontologia/ da cellulare
-       (LandingTreatmentHero.astro, .treatment-hero-portrait::after). Da computer era già uguale. */
-    .scraped-hero-shade {
-      background: linear-gradient(180deg, rgb(29 29 29 / .2), rgb(29 29 29 / .8) 42%, var(--text-dark) 76%);
-    }
 
     .scraped-pretitle {
       display: block;
