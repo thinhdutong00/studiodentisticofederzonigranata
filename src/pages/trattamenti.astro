@@ -408,6 +408,63 @@ const treatments = site.treatmentMenu
         padding-top: 28px;
       }
     }
+
+    /* Da cellulare e tablet: immagine piccola a sinistra, a destra nome e descrizione,
+       sotto a entrambi i due pulsanti. */
+    @media (max-width: 980px) {
+      .treatment-item {
+        --treatment-media-size: clamp(88px, 26vw, 160px);
+        --treatment-summary-space: 24px;
+      }
+
+      .treatment-item[open] {
+        display: grid;
+        grid-template-columns: var(--treatment-media-size) minmax(0, 1fr);
+        grid-template-rows: auto auto auto;
+        column-gap: 14px;
+        padding-bottom: 36px;
+      }
+
+      .treatment-item[open]::details-content,
+      .treatment-item[open] .treatment-item-content {
+        display: contents;
+      }
+
+      .treatment-item[open] summary {
+        grid-column: 2;
+        grid-row: 1;
+        gap: 10px;
+        padding-bottom: 10px;
+      }
+
+      .treatment-item[open] h3 {
+        font-size: clamp(21px, 4vw, 32px);
+        line-height: 1.18;
+        hyphens: auto;
+        overflow-wrap: break-word;
+      }
+
+      .treatment-item[open] .treatment-item-media {
+        grid-column: 1;
+        grid-row: 1 / 3;
+        align-self: start;
+        width: var(--treatment-media-size);
+        height: var(--treatment-media-size);
+        margin: var(--treatment-summary-space) 0 0;
+        border-radius: 14px;
+      }
+
+      .treatment-item[open] .treatment-item-content p {
+        grid-column: 2;
+        grid-row: 2;
+      }
+
+      .treatment-item[open] .treatment-item-actions {
+        grid-column: 1 / -1;
+        grid-row: 3;
+        margin-top: 22px;
+      }
+    }
   }
 
   .treatment-item-content p {
