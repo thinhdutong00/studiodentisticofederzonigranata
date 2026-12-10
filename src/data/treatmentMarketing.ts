@@ -5,6 +5,8 @@ export type TreatmentMarketingSectionVideo = {
   title: string;
   thumbnail: string;
   thumbnailAlt: string;
+  speaker?: string;
+  speakerRole?: string;
 };
 
 export type TreatmentMarketingSection = {
@@ -573,7 +575,9 @@ export const treatmentMarketingPages = {
           youtubeId: 'duQkrgi6-_c',
           title: 'Parodontologia',
           thumbnail: '/assets/video-thumbnails/duQkrgi6-_c-960.webp',
-          thumbnailAlt: 'Video sulla parodontologia dello Studio Dentistico Federzoni Granata',
+          thumbnailAlt: 'Il Dottor Stefano Granata nel video sulla parodontologia',
+          speaker: 'Dottor Stefano Granata',
+          speakerRole: 'Odontoiatra, titolare dello Studio Dentistico Federzoni Granata',
         },
       },
       {
