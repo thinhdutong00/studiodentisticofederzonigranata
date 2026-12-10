@@ -80,17 +80,16 @@ test('/richiesta/ conserva la sede anche senza trattamento', () => {
   assert.equal(request.split('preselectOfficeFromUrl();').length - 1, 2);
 });
 
-test('ogni trattamento della pagina sede ha la propria icona, la stessa di /trattamenti/', () => {
+test('ogni trattamento della pagina sede ha la propria icona', () => {
   const icons = read('src/components/TreatmentIcon.astro');
   const map = officeData.slice(officeData.indexOf('const treatmentIconByHref'), officeData.indexOf('export const officeTreatments'));
   const pairs = Array.from(map.matchAll(/'(\/[^']+\/)': '([a-z]+)'/g), (match) => [match[1], match[2]]);
   assert.equal(pairs.length, 14);
   assert.equal(new Set(pairs.map(([, icon]) => icon)).size, 14, 'nessuna icona ripetuta');
-  const treatmentsPage = read('src/pages/trattamenti.astro');
+  // /trattamenti/ è una fisarmonica senza icone (10/12/2026): il riferimento delle icone è officePages.ts.
   for (const [href, icon] of pairs) {
     assert.ok(siteData.includes(`"href": "${href}"`), `${href} esiste nel menu dei trattamenti`);
     assert.ok(icons.includes(`icon === '${icon}'`), `icona ${icon} disponibile`);
-    assert.ok(treatmentsPage.includes(`'${href}': '${icon}'`), `${href} usa la stessa icona di /trattamenti/`);
   }
   assert.ok(officePage.includes('<TreatmentIcon icon={treatment.icon} />'));
 });

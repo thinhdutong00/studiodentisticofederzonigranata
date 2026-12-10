@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../components/BaseLayout.astro';
 import CtaArrowIcon from '../components/CtaArrowIcon.astro';
-import TreatmentIcon from '../components/TreatmentIcon.astro';
 import { site } from '../data/site';
 import { formatParentheticalDetail } from '../utils/formatParentheticalDetail';
 
@@ -48,23 +47,6 @@ const treatmentDescriptions: Record<string, string> = {
   'Dispositivi contro il russamento e le apnee notturne': 'Dispositivi intraorali personalizzati per contribuire alla gestione di russamento e apnee notturne.',
 };
 
-const iconByHref: Record<string, string> = {
-  '/igiene-orale-prevenzione/': 'hygiene',
-  '/sbiancamento/': 'whitening',
-  '/conservativa-otturazioni/': 'filling',
-  '/endodonzia-devitalizzazioni/': 'endodontics',
-  '/pedodonzia-odontoiatria-infantile/': 'pediatric',
-  '/ortodonzia-allineatori-invisibili/': 'orthodontics',
-  '/estetica-diretta-faccette-composito/': 'composite',
-  '/parodontologia-cure-gengivali/': 'periodontology',
-  '/protesi-fissa-mobile/': 'prosthesis',
-  '/estetica-indiretta-faccette-porcellana/': 'ceramic',
-  '/chirurgia-stomatologica/': 'surgery',
-  '/implantologia-tradizionale-computer-guidata/': 'implantology',
-  '/gnatologia-articolazione-temporo-mandibolare/': 'gnathology',
-  '/dispositivi-russamento-apnee-notturne/': 'sleep',
-};
-
 const treatmentRank = (label: string) => {
   const index = treatmentOrder.indexOf(label);
   return index === -1 ? Number.MAX_SAFE_INTEGER : index;
@@ -106,27 +88,34 @@ const treatments = site.treatmentMenu
           </div>
         </div>
 
-        <div class="treatment-grid">
+        <div class="treatment-accordion">
           {treatments.map((treatment) => (
-            <a class="treatment-card" href={treatment.href}>
-              <span class="treatment-icon-wrap">
-                <TreatmentIcon icon={iconByHref[treatment.href] || 'hygiene'} />
-              </span>
-              <h3>{treatment.title}</h3>
-              <p>{treatment.description}</p>
-            </a>
+            <details class="treatment-item" name="treatments-list">
+              <summary>
+                <h3>{treatment.title}</h3>
+                <i aria-hidden="true"></i>
+              </summary>
+              <div class="treatment-item-content">
+                <p>{treatment.description}</p>
+                <a class="treatment-item-link" href={treatment.href}>
+                  Scopri il trattamento <CtaArrowIcon className="ui-glyph" />
+                </a>
+              </div>
+            </details>
           ))}
+        </div>
 
-          <aside class="consult-card">
+        <aside class="consult-card">
+          <div class="consult-copy">
             <p class="consult-label">Valutazione clinica</p>
             <h3>Non sai da dove iniziare?</h3>
             <p>
               Raccontaci cosa ti serve: il team ti aiuta a individuare il percorso più adatto tra prevenzione,
               estetica, ortodonzia, chirurgia o riabilitazione.
             </p>
-            <a href="/richiesta/">Richiedi una visita <CtaArrowIcon className="ui-glyph" /></a>
-          </aside>
-        </div>
+          </div>
+          <a href="/richiesta/">Richiedi una visita <CtaArrowIcon className="ui-glyph" /></a>
+        </aside>
 
         <div class="directory-foot">
           <a href="/"><span aria-hidden="true">←</span> Torna alla Home</a>
@@ -256,94 +245,130 @@ const treatments = site.treatmentMenu
     color: var(--brand-blue);
   }
 
-  .treatment-grid {
+  .treatment-accordion {
+    margin: 0;
+  }
+
+  .treatment-item {
+    border-bottom: 2px solid rgba(var(--brand-cta-rgb), 0.72);
+  }
+
+  .treatment-item:first-child {
+    border-top: 2px solid rgba(var(--brand-cta-rgb), 0.72);
+  }
+
+  .treatment-item summary {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 28px;
+    grid-template-columns: minmax(0, 1fr) 40px;
+    gap: 24px;
+    align-items: center;
+    padding: clamp(24px, 3vw, 42px) 0;
+    cursor: pointer;
+    list-style: none;
   }
 
-  .treatment-card,
-  .consult-card {
-    min-height: 318px;
-    border-radius: 32px;
+  .treatment-item summary::-webkit-details-marker {
+    display: none;
   }
 
-  .treatment-card {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    border: 1px solid var(--border);
-    padding: 34px 36px 38px;
-    background: rgba(var(--surface-white-rgb), 0.94);
-    color: var(--brand-primary-dark);
+  .treatment-item summary:focus-visible {
+    outline: 3px solid rgba(var(--brand-cta-rgb), 0.24);
+    outline-offset: 7px;
+  }
+
+  .treatment-item h3 {
+    margin: 0;
+    color: var(--brand-cta-hover);
+    font-family: "Inter", sans-serif;
+    font-size: clamp(36px, 4vw, 64px);
+    font-weight: 500;
+    letter-spacing: var(--treatments-letter-spacing);
+    line-height: 1.08;
+  }
+
+  .treatment-item i {
+    position: relative;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--brand-cta);
+  }
+
+  .treatment-item i::before,
+  .treatment-item i::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 15px;
+    height: 2px;
+    background: var(--surface-white);
+    transform: translate(-50%, -50%);
+  }
+
+  .treatment-item i::after {
+    transform: translate(-50%, -50%) rotate(90deg);
+    transition: opacity 140ms ease;
+  }
+
+  .treatment-item[open] i::after {
+    opacity: 0;
+  }
+
+  .treatment-item-content {
+    max-width: 1040px;
+    padding: 0 0 clamp(36px, 5vw, 70px);
+  }
+
+  .treatment-item-content p {
+    margin: 0;
+    color: var(--text-dark);
+    font-size: clamp(18px, 1.55vw, 24px);
+    font-weight: 400;
+    letter-spacing: var(--treatments-letter-spacing);
+    line-height: 1.48;
+  }
+
+  .treatments-page .treatment-item-link {
+    min-height: 60px;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 28px;
+    border: 1px solid var(--brand-cta);
+    border-radius: 8px;
+    padding: 0 26px;
+    background: var(--brand-cta);
+    color: var(--surface-white);
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: var(--treatments-letter-spacing);
+    line-height: 16px;
     text-decoration: none;
-    box-shadow: 0 18px 44px rgba(var(--brand-primary-dark-rgb), 0.035);
-    transition:
-      border-color 180ms ease,
-      box-shadow 180ms ease,
-      transform 180ms ease;
+    text-transform: uppercase;
+    transition: background-color 160ms ease, border-color 160ms ease;
   }
 
-  .treatment-card:hover,
-  .treatment-card:focus-visible {
-    border-color: rgba(var(--brand-blue-rgb), 0.72);
-    box-shadow: 0 24px 58px rgba(var(--brand-primary-dark-rgb), 0.1);
-    transform: translateY(-4px);
+  .treatments-page .treatment-item-link:hover,
+  .treatments-page .treatment-item-link:focus-visible {
+    border-color: var(--brand-cta-hover);
+    background: var(--brand-cta-hover);
+    color: var(--surface-white);
   }
 
-  .treatment-card:focus-visible {
-    outline: 3px solid rgba(var(--brand-cta-rgb), 0.28);
+  .treatments-page .treatment-item-link:focus-visible {
+    outline: 3px solid var(--brand-blue);
     outline-offset: 4px;
   }
 
-  .treatment-icon-wrap {
-    width: 66px;
-    height: 66px;
-    display: grid;
-    place-items: center;
-    border: 1px solid rgba(var(--brand-blue-rgb), 0.12);
-    border-radius: 18px;
-    background: var(--background);
-    color: var(--brand-cta);
-    box-shadow: 0 4px 10px rgba(var(--brand-primary-dark-rgb), 0.09);
-    transition:
-      background-color 180ms ease,
-      color 180ms ease,
-      transform 180ms ease;
-  }
-
-  .treatment-card:hover .treatment-icon-wrap,
-  .treatment-card:focus-visible .treatment-icon-wrap {
-    background: var(--soft-blue-bg);
-    color: var(--brand-primary-dark);
-    transform: scale(1.04);
-  }
-
-  .treatment-card h3 {
-    margin: 36px 0 0;
-    color: var(--brand-primary-dark);
-    font-family: "Inter", sans-serif;
-    font-size: clamp(1.25rem, 1.55vw, 1.55rem);
-    font-weight: 500;
-    letter-spacing: var(--treatments-letter-spacing);
-    line-height: 1.15;
-  }
-
-  .treatment-card p {
-    margin: 18px 0 0;
-    color: var(--muted-text);
-    font-size: 16px;
-    font-weight: 400;
-    letter-spacing: var(--treatments-letter-spacing);
-    line-height: 1.5;
-  }
-
   .consult-card {
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    gap: 20px;
-    padding: 32px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 32px 48px;
+    align-items: center;
+    margin-top: clamp(52px, 5vw, 74px);
+    border-radius: 32px;
+    padding: clamp(32px, 4vw, 52px);
     background: var(--treatments-blue-dark);
     color: var(--surface-white);
     box-shadow: 0 24px 62px rgba(21, 90, 148, 0.24);
@@ -359,8 +384,13 @@ const treatments = site.treatmentMenu
     text-transform: uppercase;
   }
 
+  .consult-copy {
+    display: grid;
+    gap: 16px;
+    max-width: 760px;
+  }
+
   .consult-card h3 {
-    max-width: 10ch;
     margin: 0;
     color: var(--surface-white);
     font-family: "Inter", sans-serif;
@@ -440,8 +470,9 @@ const treatments = site.treatmentMenu
       font-size: 5.4rem;
     }
 
-    .treatment-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .consult-card {
+      grid-template-columns: 1fr;
+      justify-items: start;
     }
   }
 
@@ -528,37 +559,49 @@ const treatments = site.treatmentMenu
       text-align: center;
     }
 
-    .treatment-grid {
-      grid-template-columns: 1fr;
+    .treatment-item summary {
+      grid-template-columns: minmax(0, 1fr) 32px;
       gap: 16px;
+      padding: 24px 0;
     }
 
-    .treatment-card,
+    .treatment-item h3 {
+      font-size: 28px;
+      line-height: 30px;
+    }
+
+    .treatment-item i {
+      width: 30px;
+      height: 30px;
+    }
+
+    .treatment-item-content {
+      padding-bottom: 36px;
+    }
+
+    .treatment-item-content p {
+      font-size: 17px;
+      line-height: 25px;
+    }
+
+    .treatments-page .treatment-item-link {
+      width: 100%;
+      min-height: 56px;
+      box-sizing: border-box;
+      justify-content: space-between;
+      margin-top: 22px;
+      padding: 0 24px;
+    }
+
     .consult-card {
-      min-height: 0;
+      margin-top: 40px;
       border-radius: 24px;
       padding: 26px;
     }
 
-    .treatment-icon-wrap {
-      width: 58px;
-      height: 58px;
-      border-radius: 16px;
-    }
-
-    .treatment-card h3 {
-      margin-top: 28px;
-      font-size: 20px;
-      font-weight: 500;
-      letter-spacing: var(--treatments-letter-spacing);
-      line-height: 25px;
-    }
-
-    .treatment-card p {
-      margin-top: 14px;
-      font-size: 14px;
-      letter-spacing: var(--treatments-letter-spacing);
-      line-height: 20px;
+    .consult-card a {
+      width: 100%;
+      box-sizing: border-box;
     }
 
     .consult-card h3 {
