@@ -541,8 +541,9 @@ const heroTitleClass = config.heroTitle.length > 35 ? 'is-extra-long' : config.h
     background: var(--tm-dark);
   }
 
+  /* L'iframe è creato dallo script al clic: serve :global perché non ha l'attributo degli stili di Astro. */
   .treatment-video-poster,
-  .treatment-video-frame iframe {
+  .treatment-video-frame :global(iframe) {
     position: absolute;
     inset: 0;
     width: 100%;
