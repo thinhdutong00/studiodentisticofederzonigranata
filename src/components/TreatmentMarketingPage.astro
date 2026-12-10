@@ -725,7 +725,9 @@ const heroTitleClass = config.heroTitle.length > 35 ? 'is-extra-long' : config.h
       gap: 28px;
     }
 
+    /* Da cellulare e tablet il video va prima del testo. */
     .treatment-video {
+      order: -1;
       width: min(100%, 720px);
     }
 
