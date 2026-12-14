@@ -135,9 +135,8 @@ export const guides = [
       },
     ],
     treatments: [
-      { label: 'Allineatori trasparenti', href: '/visita-ortodonzia/allineatori-trasparenti/' },
-      { label: 'Apparecchio fisso', href: '/visita-ortodonzia/apparecchio-fisso/' },
       { label: 'Ortodonzia e allineatori', href: '/ortodonzia-allineatori-invisibili/' },
+      { label: 'Ortodonzia', href: '/ortodonzia/' },
     ],
     related: ['prima-visita-ortodontica-bambini'],
     sources: [
@@ -219,7 +218,7 @@ export const guides = [
     ],
     treatments: [
       { label: 'Odontoiatria per bambini', href: '/pedodonzia-odontoiatria-infantile/' },
-      { label: 'Ortodonzia per bambini e adolescenti', href: '/visita-ortodonzia/ortodonzia-bambini-adolescenti/' },
+      { label: 'Ortodonzia', href: '/ortodonzia/' },
     ],
     related: ['/carie-denti-da-latte/', 'trauma-dentale-cosa-fare'],
     sources: [

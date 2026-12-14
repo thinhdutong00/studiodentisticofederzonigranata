@@ -1,6 +1,5 @@
 ---
 import { site } from '../data/site';
-import { orthodonticAgeMenu } from '../data/orthodonticPaths';
 import OrthodonticMobileMenu from './OrthodonticMobileMenu.astro';
 
 interface Props {
@@ -49,9 +48,7 @@ const ageGroups = [
                 <details class="ortho-treatment-menu">
                   <summary>{unifiedConcept ? 'Ortodonzia' : 'Trattamenti ortodontici'} <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></summary>
                   <ul class="ortho-treatment-submenu">
-                    {unifiedConcept
-                      ? ageGroups.map(group => <li><button type="button" data-ortho-age-open={group.id} aria-haspopup="dialog" aria-controls="ortho-age-sheet" aria-expanded="false">{group.label}</button></li>)
-                      : orthodonticAgeMenu.map(item => <li><a href={item.href}>{item.label}</a></li>)}
+                    {ageGroups.map(group => <li><button type="button" data-ortho-age-open={group.id} aria-haspopup="dialog" aria-controls="ortho-age-sheet" aria-expanded="false">{group.label}</button></li>)}
                   </ul>
                 </details>
               </li>

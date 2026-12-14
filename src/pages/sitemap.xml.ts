@@ -1,6 +1,5 @@
 import { site } from '../data/site';
 import { publishedPages } from '../data/publishedPages';
-import { orthodonticPaths } from '../data/orthodonticPaths';
 import { guidesIndexPath, publishedGuidePaths } from '../data/guides.js';
 
 export async function GET({ site: astroSite }: { site: URL }) {
@@ -12,7 +11,6 @@ export async function GET({ site: astroSite }: { site: URL }) {
     '/richiesta/',
     '/prenota-prima-visita/',
     '/prenota-urgenza/',
-    ...orthodonticPaths.map(pathway => pathway.href),
     guidesIndexPath,
     ...publishedGuidePaths,
   ]

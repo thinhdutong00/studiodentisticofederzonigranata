@@ -70,6 +70,46 @@
   ],
   "redirects": [
     {
+      "source": "/visita-ortodonzia/ortodonzia-adulti",
+      "destination": "/ortodonzia/",
+      "permanent": true
+    },
+    {
+      "source": "/visita-ortodonzia/ortodonzia-adulti/",
+      "destination": "/ortodonzia/",
+      "permanent": true
+    },
+    {
+      "source": "/visita-ortodonzia/ortodonzia-bambini-adolescenti",
+      "destination": "/ortodonzia/",
+      "permanent": true
+    },
+    {
+      "source": "/visita-ortodonzia/ortodonzia-bambini-adolescenti/",
+      "destination": "/ortodonzia/",
+      "permanent": true
+    },
+    {
+      "source": "/visita-ortodonzia/allineatori-trasparenti",
+      "destination": "/ortodonzia-allineatori-invisibili/",
+      "permanent": true
+    },
+    {
+      "source": "/visita-ortodonzia/allineatori-trasparenti/",
+      "destination": "/ortodonzia-allineatori-invisibili/",
+      "permanent": true
+    },
+    {
+      "source": "/visita-ortodonzia/apparecchio-fisso",
+      "destination": "/ortodonzia/",
+      "permanent": true
+    },
+    {
+      "source": "/visita-ortodonzia/apparecchio-fisso/",
+      "destination": "/ortodonzia/",
+      "permanent": true
+    },
+    {
       "source": "/risultati-ortodonzia",
       "destination": "/ortodonzia/",
       "permanent": true

@@ -120,7 +120,7 @@ test('il layout genera i dati strutturati e le pagine con un grafo proprio li di
   assert.ok(read('src/pages/guide-e-consigli/[guide].astro').includes('schema={false}'));
   assert.ok(read('src/pages/guide-e-consigli/index.astro').includes('schema={false}'));
   assert.ok(read('src/pages/[...slug].astro').includes('const pageSchema: PageSchema | false = officePage\n  ? false'));
-  for (const file of ['src/components/PeriodontalVisitLanding.astro', 'src/components/OrthodonticVisitLanding.astro', 'src/components/OrthodonticPathLanding.astro']) {
+  for (const file of ['src/components/PeriodontalVisitLanding.astro', 'src/components/OrthodonticVisitLanding.astro']) {
     assert.ok(!read(file).includes('#organization\''), file);
   }
 });
