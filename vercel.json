@@ -71,22 +71,22 @@
   "redirects": [
     {
       "source": "/visita-ortodonzia/ortodonzia-adulti",
-      "destination": "/ortodonzia/",
+      "destination": "/ortodonzia-allineatori-invisibili/",
       "permanent": true
     },
     {
       "source": "/visita-ortodonzia/ortodonzia-adulti/",
-      "destination": "/ortodonzia/",
+      "destination": "/ortodonzia-allineatori-invisibili/",
       "permanent": true
     },
     {
       "source": "/visita-ortodonzia/ortodonzia-bambini-adolescenti",
-      "destination": "/ortodonzia/",
+      "destination": "/ortodonzia-allineatori-invisibili/",
       "permanent": true
     },
     {
       "source": "/visita-ortodonzia/ortodonzia-bambini-adolescenti/",
-      "destination": "/ortodonzia/",
+      "destination": "/ortodonzia-allineatori-invisibili/",
       "permanent": true
     },
     {
@@ -101,22 +101,22 @@
     },
     {
       "source": "/visita-ortodonzia/apparecchio-fisso",
-      "destination": "/ortodonzia/",
+      "destination": "/ortodonzia-allineatori-invisibili/",
       "permanent": true
     },
     {
       "source": "/visita-ortodonzia/apparecchio-fisso/",
-      "destination": "/ortodonzia/",
+      "destination": "/ortodonzia-allineatori-invisibili/",
       "permanent": true
     },
     {
       "source": "/risultati-ortodonzia",
-      "destination": "/ortodonzia/",
+      "destination": "/ortodonzia-allineatori-invisibili/",
       "permanent": true
     },
     {
       "source": "/risultati-ortodonzia/",
-      "destination": "/ortodonzia/",
+      "destination": "/ortodonzia-allineatori-invisibili/",
       "permanent": true
     },
     {

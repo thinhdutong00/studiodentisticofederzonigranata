@@ -8,10 +8,10 @@ export default defineConfig({
   site: 'https://studiodentisticofederzonigranata.it',
   integrations: [imageSitemap],
   redirects: {
-    '/ortodonzia-adulti/': '/ortodonzia/',
-    '/ortodonzia-bambini-adolescenti/': '/ortodonzia/',
+    '/ortodonzia-adulti/': '/ortodonzia-allineatori-invisibili/',
+    '/ortodonzia-bambini-adolescenti/': '/ortodonzia-allineatori-invisibili/',
     '/allineatori-trasparenti/': '/ortodonzia-allineatori-invisibili/',
-    '/apparecchio-fisso/': '/ortodonzia/',
+    '/apparecchio-fisso/': '/ortodonzia-allineatori-invisibili/',
   },
   build: {
     inlineStylesheets: 'always',
