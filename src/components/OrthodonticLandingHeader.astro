@@ -1,7 +1,6 @@
 ---
 import { site } from '../data/site';
 import { orthodonticAgeMenu } from '../data/orthodonticPaths';
-import { orthodonticResultsPath } from '../data/orthodonticResults';
 import OrthodonticMobileMenu from './OrthodonticMobileMenu.astro';
 
 interface Props {
@@ -57,7 +56,7 @@ const ageGroups = [
                 </details>
               </li>
               <li><a href="#sedi">Sedi</a></li>
-              <li><a href={unifiedConcept ? '#sorrisi-prima-dopo' : orthodonticResultsPath} aria-current={Astro.url.pathname === orthodonticResultsPath ? 'page' : undefined}>Risultati</a></li>
+              {unifiedConcept && <li><a href="#sorrisi-prima-dopo">Risultati</a></li>}
             </ul>
           </nav>
           <a class="landing-header-cta" href="#il-tuo-obiettivo" data-quiz-cta>Fai il test</a>

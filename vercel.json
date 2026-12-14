@@ -70,6 +70,16 @@
   ],
   "redirects": [
     {
+      "source": "/risultati-ortodonzia",
+      "destination": "/visita-ortodonzia/",
+      "permanent": true
+    },
+    {
+      "source": "/risultati-ortodonzia/",
+      "destination": "/visita-ortodonzia/",
+      "permanent": true
+    },
+    {
       "source": "/new-page",
       "destination": "/implantologia-tradizionale-computer-guidata/",
       "permanent": true

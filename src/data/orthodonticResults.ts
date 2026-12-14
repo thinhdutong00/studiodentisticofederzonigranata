@@ -1,5 +1,3 @@
-export const orthodonticResultsPath = '/risultati-ortodonzia/';
-
 // Foto e abbinamenti Prima/Dopo della pagina originale /ortodonzia/.
 // Conserviamo la documentazione senza attribuire età, tempi o terapie non indicati.
 export const orthodonticResults = [
