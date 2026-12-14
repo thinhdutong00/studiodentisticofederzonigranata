@@ -71,12 +71,12 @@
   "redirects": [
     {
       "source": "/risultati-ortodonzia",
-      "destination": "/visita-ortodonzia/",
+      "destination": "/ortodonzia/",
       "permanent": true
     },
     {
       "source": "/risultati-ortodonzia/",
-      "destination": "/visita-ortodonzia/",
+      "destination": "/ortodonzia/",
       "permanent": true
     },
     {

@@ -124,3 +124,11 @@ test('il layout genera i dati strutturati e le pagine con un grafo proprio li di
     assert.ok(!read(file).includes('#organization\''), file);
   }
 });
+
+test('le landing a pagamento di ortodonzia e parodontologia restano fuori da Google', () => {
+  for (const file of ['src/components/OrthodonticVisitLanding.astro', 'src/components/PeriodontalVisitLanding.astro']) {
+    assert.ok(read(file).includes('<meta name="robots" content="noindex,follow,noimageindex" />'), file);
+  }
+  const sitemap = read('src/pages/sitemap.xml.ts');
+  assert.ok(!sitemap.includes("'/visita-ortodonzia/'") && !sitemap.includes("'/visita-parodontologia/'"));
+});

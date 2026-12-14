@@ -32,7 +32,7 @@ const description =
   'Ortodonzia per adulti e bambini a Modena e Reggio Emilia: apparecchi e allineatori con un piano personalizzato. Richiedi una visita allo studio.';
 const heroImagePath = '/assets/optimized/ortodonzia-federzoni-hero-1200.webp';
 const heroImageAlt = 'La professionista dello Studio Dentistico Federzoni Granata';
-const isIndexable = !direct && import.meta.env.PROD && process.env.VERCEL_ENV !== 'preview';
+// Landing riservata alle campagne a pagamento: esclusa dai risultati di Google (pagine e immagini).
 const socialPreviewImage = new URL(heroImagePath, canonical).toString();
 
 const reviewAuthors = new Set(['Francesca Tassinari', 'Rosa Castelluccio', 'Nazareno Colamaria']);
@@ -190,7 +190,7 @@ const structuredData = {
     <link rel="preload" as="image" href="/assets/optimized/ortodonzia-federzoni-hero-720.webp" type="image/webp" media="(max-width: 720px)" fetchpriority="high" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="robots" content={isIndexable ? 'index,follow,max-image-preview:large' : 'noindex,follow'} />
+    <meta name="robots" content="noindex,follow,noimageindex" />
     <meta name="theme-color" content="#10283D" />
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="it-IT" href={canonical} />

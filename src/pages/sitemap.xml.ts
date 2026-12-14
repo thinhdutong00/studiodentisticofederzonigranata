@@ -12,8 +12,6 @@ export async function GET({ site: astroSite }: { site: URL }) {
     '/richiesta/',
     '/prenota-prima-visita/',
     '/prenota-urgenza/',
-    '/visita-ortodonzia/',
-    '/visita-parodontologia/',
     ...orthodonticPaths.map(pathway => pathway.href),
     guidesIndexPath,
     ...publishedGuidePaths,
