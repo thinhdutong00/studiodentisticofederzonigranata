@@ -1,7 +1,7 @@
 /**
  * Dati delle schede Google (Profilo dell'attività) nel foglio delle richieste dello studio.
  *
- * Scrive nella scheda «Scheda Google» del foglio «Federzoni Granata Thinh leads» una riga
+ * Scrive nella scheda «Scheda Google Modena» del foglio «Federzoni Granata Thinh leads» una riga
  * per giorno e per sede: visualizzazioni su Ricerca e su Maps, chiamate dalla scheda,
  * clic sul sito e richieste di indicazioni. La scheda «Riepilogo» le somma per mese.
  *
@@ -18,7 +18,7 @@
  * La prima esecuzione crea anche l'aggiornamento automatico di ogni mattina verso le 7.
  */
 const GBP_SPREADSHEET_ID_ = '1-0s-b13ufN6YzF9sEjz4BKDP0kvXPT_SLMLkx4IsXUU';
-const GBP_SHEET_NAME_ = 'Scheda Google';
+const GBP_SHEET_NAME_ = 'Scheda Google Modena';
 const GBP_TIME_ZONE_ = 'Europe/Rome';
 // Primo mese del Riepilogo.
 const GBP_START_ = { year: 2026, month: 9, day: 1 };
