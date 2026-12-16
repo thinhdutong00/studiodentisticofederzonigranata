@@ -72,9 +72,9 @@ function aggiornaSearchConsole() {
       ? [new Date(date.getTime()), row.clicks, row.impressions, row.ctr, row.position]
       : [new Date(date.getTime()), 0, 0, '', '']);
   }
-  writeTable_(spreadsheet, SC_SHEETS_.days, dailyRows,
+  writeTable_(spreadsheet, SC_SHEETS_.days, dailyRows.reverse(),
     'Fonte: Google Search Console, proprietà di dominio studiodentisticofederzonigranata.it. Google pubblica i dati con 2-3 giorni ' +
-    'di ritardo: l\'ultima riga è di ' + SC_DELAY_DAYS_ + ' giorni fa. La posizione media è vuota nei giorni senza impressioni.');
+    'di ritardo: la prima riga, la più recente, è di ' + SC_DELAY_DAYS_ + ' giorni fa. La posizione media è vuota nei giorni senza impressioni.');
 
   const topStart = addDays_(lastDay, -(SC_TOP_DAYS_ - 1));
   const range = { startDate: isoDate_(topStart), endDate: isoDate_(lastDay) };

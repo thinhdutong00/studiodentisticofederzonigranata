@@ -4,7 +4,7 @@ Lo script `integrations/google-apps-script/search-console-riepilogo.gs` (manifes
 
 | Scheda | Contenuto |
 | --- | --- |
-| Search Console - Giorni | una riga per giorno dal 01/09/2026: clic da Google, impressioni, CTR, posizione media |
+| Search Console - Giorni | una riga per giorno dal 01/09/2026, la più recente in alto: clic da Google, impressioni, CTR, posizione media |
 | Search Console - Ricerche | le 250 ricerche su Google con più clic (e poi più impressioni) negli ultimi 28 giorni disponibili |
 | Search Console - Pagine | le 100 pagine con più clic negli stessi giorni |
 
